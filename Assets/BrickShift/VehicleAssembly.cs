@@ -815,7 +815,7 @@ namespace BrickShift
         {
             // Sweep along X while preserving file order and instance IDs.
             float margin = PartSpec.PinReach * 2 + Tolerance * 4;
-            var ordered = parts.Select(part => (Part: part, Bounds: part.Bounds))
+            var ordered = parts.Select(part => (Part: part, Bounds: part.Bounds, Mounts: WorldMounts(part)))
                 .OrderBy(item => item.Bounds.min.x).ToArray();
             var links = new List<PartConnection>();
             for (int i = 0; i < ordered.Length; i++)
@@ -827,12 +827,19 @@ namespace BrickShift
                 if (a.Bounds.max.y + margin < b.Bounds.min.y || b.Bounds.max.y + margin < a.Bounds.min.y ||
                     a.Bounds.max.z + margin < b.Bounds.min.z || b.Bounds.max.z + margin < a.Bounds.min.z)
                     continue;
-                links.AddRange(FindConnections(a.Part, b.Part));
+                Bounds broad = a.Bounds;
+                broad.Expand(margin);
+                if (broad.Intersects(b.Bounds)) AppendConnections(a.Part, a.Mounts, b.Part, b.Mounts, links);
             }
             return links;
         }
 
-        public VehiclePart Find(int id) => parts.Find(part => part.Id == id);
+        public VehiclePart Find(int id)
+        {
+            foreach (VehiclePart part in parts)
+                if (part.Id == id) return part;
+            return null;
+        }
         public VehiclePart AxleFor(int wheelId) => AxleFor(wheelId, out _);
 
         internal VehiclePart AxleFor(int wheelId, out Mount pin)
@@ -915,22 +922,89 @@ namespace BrickShift
                     continue;
                 if (held.Spec.Shape == PartShape.Axle && Mathf.Abs((rotation * Vector3.right).y) > .01f)
                     continue;
-                var compatible = Enumerable.Range(0, held.Spec.Mounts.Count).Select(held.LocalMount)
-                    .Where(source => !source.Legacy && source.Accepts(destination) && source.Faces(destination, rotation) &&
-                        (!held.Spec.OpenSpokes || source.Kind != MountKind.WheelHub ||
-                            Vector3.Dot(source.Normal, held.LocalVector(Vector3.right)) > .99f)).ToArray();
-                if (compatible.Length == 0)
-                    continue;
-                foreach (Mount source in compatible)
+                bool found = false;
+                PartSpec spec = held.Spec;
+                for (int i = 0; i < spec.Mounts.Count; i++)
+                {
+                    Mount source = held.LocalMount(i);
+                    if (source.Legacy || !source.Accepts(destination) || !source.Faces(destination, rotation) ||
+                        (spec.OpenSpokes && source.Kind == MountKind.WheelHub &&
+                            Vector3.Dot(source.Normal, held.LocalVector(Vector3.right)) <= .99f)) continue;
+                    found = true;
                     yield return held.At(destination.Position - rotation * source.Position, rotation);
-                yield break;
+                }
+                if (found) yield break;
             }
         }
 
         public bool CanPlace(VehiclePart part) => CanPlace(part, null);
 
-        internal bool CanPlace(VehiclePart pivot, VehicleAssembly group, float? mirrorX = null) =>
-            TryPlacement(pivot, group, out _, out _, mirrorX);
+        // Geometry edits replace the lists. Paint and wheel roles do not move mounts.
+        sealed class PlacementIndex
+        {
+            public readonly List<PartConnection> Links;
+            public readonly HashSet<(int, int)> Occupied = new();
+            public readonly Bounds[] Boxes;
+            public readonly Mount[][] Mounts;
+            public readonly bool ConnectedBase;
+            public readonly List<PartConnection> Added = new();
+            public readonly HashSet<int> Used = new();
+
+            public PlacementIndex(List<VehiclePart> parts, List<PartConnection> links)
+            {
+                Links = links;
+                ConnectedBase = Connected(parts, links);
+                foreach (PartConnection link in links)
+                {
+                    Occupied.Add((link.PartA, link.MountA));
+                    Occupied.Add((link.PartB, link.MountB));
+                }
+                Boxes = new Bounds[parts.Count];
+                Mounts = new Mount[parts.Count][];
+                for (int i = 0; i < parts.Count; i++) Boxes[i] = parts[i].Bounds;
+            }
+        }
+
+        [NonSerialized] PlacementIndex placement;
+        PlacementIndex Placement => placement?.Links == connections ? placement :
+            placement = new PlacementIndex(parts, connections);
+
+        internal bool CanPlace(VehiclePart pivot, VehicleAssembly group, float? mirrorX = null)
+        {
+            if (pivot == null) return false;
+            if (group != null || mirrorX.HasValue || parts.Count == 0 || !Placement.ConnectedBase)
+                return TryPlacement(pivot, group, out _, out _, mirrorX);
+
+            // A single new vertex extends an already connected graph iff it makes at least
+            // one valid link. Existing wheels already have their one permitted connection.
+            PlacementIndex index = Placement;
+            if (Find(pivot.Id) != null || !Fits(pivot, parts, index.Boxes)) return false;
+            index.Added.Clear();
+            index.Used.Clear();
+            Mount[] sources = null;
+            Bounds target = pivot.Bounds;
+            for (int i = 0; i < parts.Count; i++)
+            {
+                Bounds broad = index.Boxes[i];
+                broad.Expand(PartSpec.PinReach * 2 + Tolerance * 4);
+                if (!broad.Intersects(target)) continue;
+                int before = index.Added.Count;
+                VehiclePart part = parts[i];
+                AppendConnections(part, index.Mounts[i] ??= WorldMounts(part), pivot,
+                    sources ??= WorldMounts(pivot), index.Added);
+                if (index.Added.Count != before && part.IsWheel) return false;
+                int lastMount = -1;
+                for (int j = before; j < index.Added.Count; j++)
+                {
+                    PartConnection link = index.Added[j];
+                    // AppendConnections emits the existing mount indices in ascending order.
+                    if (link.MountA == lastMount || index.Occupied.Contains((part.Id, link.MountA)) ||
+                        !index.Used.Add(link.MountB)) return false;
+                    lastMount = link.MountA;
+                }
+            }
+            return pivot.IsWheel ? index.Added.Count == 1 : index.Added.Count > 0;
+        }
 
         public bool Place(VehiclePart part) => Place(part, null);
 
@@ -960,9 +1034,7 @@ namespace BrickShift
             nextLinks = new List<PartConnection>(connections);
             if (group != null)
                 nextLinks.AddRange(group.connections);
-            foreach (VehiclePart part in moved)
-            foreach (VehiclePart existing in parts)
-                nextLinks.AddRange(FindConnections(existing, part));
+            foreach (VehiclePart part in moved) AppendConnections(parts, part, nextLinks);
             if (mirrorX.HasValue)
             {
                 int id = Mathf.Max(nextId, group?.nextId ?? pivot.Id + 1);
@@ -971,8 +1043,7 @@ namespace BrickShift
                     if (OnMirrorPlane(part, mirrorX.Value)) continue;
                     VehiclePart reflected = part.Reflected(id++, mirrorX.Value);
                     if (!Fits(reflected, nextParts)) return false;
-                    foreach (VehiclePart existing in nextParts)
-                        nextLinks.AddRange(FindConnections(existing, reflected));
+                    AppendConnections(nextParts, reflected, nextLinks);
                     nextParts.Add(reflected);
                 }
             }
@@ -1130,28 +1201,32 @@ namespace BrickShift
             return true;
         }
 
-        bool IsOccupied(int id, int mount) => connections.Exists(l =>
-            (l.PartA == id && l.MountA == mount) || (l.PartB == id && l.MountB == mount));
+        bool IsOccupied(int id, int mount) => Placement.Occupied.Contains((id, mount));
 
-        static bool Fits(VehiclePart candidate, List<VehiclePart> parts)
+        static bool Fits(VehiclePart candidate, List<VehiclePart> parts, Bounds[] boxes = null)
         {
             if ((candidate.IsWheel || candidate.Spec.Shape == PartShape.Axle) &&
                 Mathf.Abs((candidate.Rotation * Vector3.right).y) > .01f)
                 return false;
             Bounds broad = candidate.Bounds;
+            Bounds studs = broad;
+            studs.Expand(PartSpec.StudHeight * 2 + Tolerance);
             broad.Expand(-Tolerance * 2);
-            foreach (VehiclePart part in parts)
+            for (int i = 0; i < parts.Count; i++)
             {
+                VehiclePart part = parts[i];
                 if (part.Id == candidate.Id)
                     continue;
-                if (broad.Intersects(part.Bounds) && !InsertsIntoFrame(candidate, part))
+                Bounds other = boxes == null ? part.Bounds : boxes[i];
+                if (!studs.Intersects(other)) continue;
+                if (broad.Intersects(other) && !InsertsIntoFrame(candidate, part))
                 {
                     foreach (Bounds volume in candidate.Spec.Volumes)
                     {
                         Bounds bounds = candidate.WorldVolume(volume);
                         bounds.Expand(-Tolerance * 2);
-                        if (part.Spec.Volumes.Any(other => bounds.Intersects(part.WorldVolume(other))))
-                            return false;
+                        foreach (Bounds volumeB in part.Spec.Volumes)
+                            if (bounds.Intersects(part.WorldVolume(volumeB))) return false;
                     }
                 }
                 if (SideStudsIntersect(candidate, part) || SideStudsIntersect(part, candidate))
@@ -1216,24 +1291,36 @@ namespace BrickShift
             first.Accepts(second) && first.Faces(second, Quaternion.identity) &&
             (first.Position - second.Position).sqrMagnitude < Tolerance * Tolerance;
 
-        static IEnumerable<PartConnection> FindConnections(VehiclePart a, VehiclePart b)
+        static Mount[] WorldMounts(VehiclePart part)
         {
-            if (a.IsWheel && b.IsWheel)
-                yield break;
-            Bounds broad = a.Bounds;
-            broad.Expand(PartSpec.PinReach * 2 + Tolerance * 4);
-            if (!broad.Intersects(b.Bounds))
-                yield break;
-            for (int i = 0; i < a.Spec.Mounts.Count; i++)
+            var mounts = new Mount[part.Spec.Mounts.Count];
+            for (int i = 0; i < mounts.Length; i++) mounts[i] = part.WorldMount(i);
+            return mounts;
+        }
+
+        static void AppendConnections(VehiclePart a, Mount[] first, VehiclePart b, Mount[] second,
+            List<PartConnection> links)
+        {
+            if (a.IsWheel && b.IsWheel) return;
+            for (int i = 0; i < first.Length; i++)
             {
-                Mount first = a.WorldMount(i);
-                if (first.Legacy) continue;
-                for (int j = 0; j < b.Spec.Mounts.Count; j++)
-                {
-                    Mount second = b.WorldMount(j);
-                    if (!second.Legacy && Mates(first, second))
-                        yield return new PartConnection(a.Id, i, b.Id, j);
-                }
+                if (first[i].Legacy) continue;
+                for (int j = 0; j < second.Length; j++)
+                    if (!second[j].Legacy && Mates(first[i], second[j]))
+                        links.Add(new PartConnection(a.Id, i, b.Id, j));
+            }
+        }
+
+        static void AppendConnections(List<VehiclePart> existing, VehiclePart candidate, List<PartConnection> links)
+        {
+            Bounds target = candidate.Bounds;
+            Mount[] sources = null;
+            foreach (VehiclePart part in existing)
+            {
+                Bounds broad = part.Bounds;
+                broad.Expand(PartSpec.PinReach * 2 + Tolerance * 4);
+                if (broad.Intersects(target))
+                    AppendConnections(part, WorldMounts(part), candidate, sources ??= WorldMounts(candidate), links);
             }
         }
 
