@@ -815,13 +815,20 @@ namespace BrickShift
         Transform MeshObject(Transform parent, string name, Vector3 point, Mesh mesh, Color color,
             bool ghost, Quaternion rotation = default)
         {
+            Transform view = MeshObject(parent, name, point, mesh, MaterialFor(color, ghost, ghost), rotation);
+            if (ghost) view.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
+            return view;
+        }
+
+        static Transform MeshObject(Transform parent, string name, Vector3 point, Mesh mesh, Material material,
+            Quaternion rotation)
+        {
             var item = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer));
             item.transform.SetParent(parent, false);
             item.transform.SetLocalPositionAndRotation(point, rotation == default ? Quaternion.identity : rotation);
             item.GetComponent<MeshFilter>().sharedMesh = mesh;
             var renderer = item.GetComponent<MeshRenderer>();
-            renderer.sharedMaterial = MaterialFor(color, ghost, ghost);
-            if (ghost) renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.sharedMaterial = material;
             return item.transform;
         }
 

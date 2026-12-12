@@ -19,8 +19,7 @@ namespace BrickShift
             {
                 if (visual.Mesh == null) return Part(parent, brick, solid: true);
                 Transform view = MeshObject(parent, brick.Spec.Name, brick.Position, visual.Mesh,
-                    WorkshopPalette.Plastic(brick), false, brick.Rotation);
-                view.GetComponent<MeshRenderer>().sharedMaterial = visual.Material;
+                    visual.Material, brick.Rotation);
                 foreach (Bounds box in visual.Boxes) AddBox(view, box.center, box.size);
                 return view;
             }

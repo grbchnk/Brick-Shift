@@ -4,11 +4,9 @@ using UnityEngine;
 
 namespace BrickShift
 {
-    // Loose props and scripted debris use the sleep policy. Small graph fragments
-    // on the track also share a body budget.
+    // Sleep is reversible. Keep every body and its collision shapes until the run is reset.
     sealed class TrackDebrisSleep
     {
-        internal const int MaximumDebrisBodies = 128;
         const float SamplePeriod = .1f;
         const float StillTime = .8f;
         const float NearDistance = 25;
@@ -20,15 +18,18 @@ namespace BrickShift
         {
             public Rigidbody Body;
             public BoxCollider Shape;
-            public BoxCollider[] CompoundShapes;
+            public BoxCollider[] Compound;
+            public List<int> Parts;
+            public Collider[][] Shapes;
+            public float Radius;
             public Vector3 Position;
             public Quaternion Rotation;
             public float StillSince;
         }
 
-        readonly List<Piece> pieces = new();
-        readonly List<Piece> debris = new();
-        readonly Collider[] supports = new Collider[16];
+        readonly List<Piece> pieces = new(256);
+        readonly Dictionary<Rigidbody, int> graphIndices = new();
+        Collider[] supports = new Collider[16];
         float nextSample;
         float modeChangedAt;
         DebrisSleepMode lastMode = DebrisSleepMode.Standard;
@@ -40,42 +41,57 @@ namespace BrickShift
             {
                 Body = body,
                 Shape = shape,
-                Position = body.position,
+                Position = body.worldCenterOfMass,
                 Rotation = body.rotation,
                 StillSince = Time.fixedTime
             });
         }
 
-        internal void AddDebris(Rigidbody body)
+        internal void AddBlock(Rigidbody body)
         {
-            ForgetDebris(body);
-            for (int i = debris.Count - 1; i >= 0; i--)
-                if (!IsActive(debris[i].Body))
-                    debris.RemoveAt(i);
-            if (debris.Count == MaximumDebrisBodies)
+            BoxCollider[] shapes = body.GetComponentsInChildren<BoxCollider>();
+            if (shapes.Length == 0) return;
+            Bounds bounds = shapes[0].bounds;
+            for (int i = 1; i < shapes.Length; i++) bounds.Encapsulate(shapes[i].bounds);
+            pieces.Add(new Piece
             {
-                int oldest = debris.FindIndex(piece => piece.Body.IsSleeping());
-                if (oldest < 0) oldest = 0;
-                GameObject retired = debris[oldest].Body.gameObject;
-                debris.RemoveAt(oldest);
-                // Remove the shapes now, even when multiple physics steps run this frame.
-                retired.SetActive(false);
-                Object.Destroy(retired);
+                Body = body, Compound = shapes, Radius = bounds.extents.magnitude,
+                Position = body.worldCenterOfMass, Rotation = body.rotation, StillSince = Time.fixedTime
+            });
+        }
+
+        // The fragment owns the part list. Its membership is immutable until the next split.
+        internal void TrackFragment(Rigidbody body, List<int> parts, Collider[][] shapes, float radius)
+        {
+            if (!graphIndices.TryGetValue(body, out int index))
+            {
+                index = pieces.Count;
+                graphIndices.Add(body, index);
+                pieces.Add(default);
             }
-            debris.Add(new Piece
+            pieces[index] = new Piece
             {
-                Body = body,
-                CompoundShapes = body.GetComponentsInChildren<BoxCollider>(),
-                Position = body.position,
-                Rotation = body.rotation,
-                StillSince = Time.fixedTime
-            });
+                Body = body, Parts = parts, Shapes = shapes, Radius = radius,
+                Position = body.worldCenterOfMass, Rotation = body.rotation, StillSince = Time.fixedTime
+            };
         }
 
-        internal void ForgetDebris(Rigidbody body)
+        internal void ForgetFragment(Rigidbody body)
         {
-            int index = debris.FindIndex(piece => piece.Body == body);
-            if (index >= 0) debris.RemoveAt(index);
+            if (graphIndices.TryGetValue(body, out int index)) Remove(index);
+        }
+
+        void Remove(int index)
+        {
+            if (pieces[index].Parts != null) graphIndices.Remove(pieces[index].Body);
+            int last = pieces.Count - 1;
+            if (index != last)
+            {
+                Piece moved = pieces[last];
+                pieces[index] = moved;
+                if (moved.Parts != null) graphIndices[moved.Body] = index;
+            }
+            pieces.RemoveAt(last);
         }
 
         static bool IsActive(Rigidbody body) => body != null && body.gameObject.activeInHierarchy;
@@ -83,7 +99,7 @@ namespace BrickShift
         internal void Clear()
         {
             pieces.Clear();
-            debris.Clear();
+            graphIndices.Clear();
             nextSample = 0;
             modeChangedAt = 0;
         }
@@ -97,44 +113,48 @@ namespace BrickShift
                 lastMode = mode;
                 modeChangedAt = now;
             }
-            if (mode == DebrisSleepMode.Native) return;
-            if ((pieces.Count == 0 && debris.Count == 0) || now < nextSample) return;
+            if (pieces.Count == 0 || now < nextSample) return;
             nextSample = now + SamplePeriod;
+            if (mode == DebrisSleepMode.Native)
+            {
+                // A restart in place can discard a car while the rest of the track survives.
+                for (int i = pieces.Count - 1; i >= 0; i--)
+                    if (!IsActive(pieces[i].Body)) Remove(i);
+                return;
+            }
             Vector3 down = Physics.gravity.normalized;
             if (down == Vector3.zero) return;
             Vector3 playerPosition = player.position, cameraPosition = camera.transform.position;
             float requiredStillTime = mode == DebrisSleepMode.Earlier ? .4f : StillTime;
             using var scope = SampleMarker.Auto();
-            Sample(pieces, now, requiredStillTime, down, playerPosition, cameraPosition);
-            Sample(debris, now, requiredStillTime, down, playerPosition, cameraPosition);
-        }
-
-        void Sample(List<Piece> pieces, float now, float requiredStillTime, Vector3 down,
-            Vector3 playerPosition, Vector3 cameraPosition)
-        {
             for (int i = pieces.Count - 1; i >= 0; i--)
             {
                 Piece piece = pieces[i];
                 Rigidbody body = piece.Body;
                 if (!IsActive(body))
                 {
-                    pieces.RemoveAt(i);
+                    Remove(i);
                     continue;
                 }
 
                 if (body.IsSleeping())
                 {
+                    if (float.IsPositiveInfinity(piece.StillSince)) continue;
                     piece.StillSince = float.PositiveInfinity;
                     pieces[i] = piece;
                     continue;
                 }
 
-                Vector3 position = body.position;
+                Vector3 position = body.worldCenterOfMass;
                 Quaternion rotation = body.rotation;
-                if ((position - playerPosition).sqrMagnitude < NearDistance * NearDistance ||
-                    (position - cameraPosition).sqrMagnitude < NearDistance * NearDistance ||
+                float near = NearDistance + piece.Radius;
+                // Bound travel of the outer bricks as well as motion at the mass centre.
+                float dot = Mathf.Abs(Quaternion.Dot(piece.Rotation, rotation));
+                if ((position - playerPosition).sqrMagnitude < near * near ||
+                    (position - cameraPosition).sqrMagnitude < near * near ||
                     (position - piece.Position).sqrMagnitude > PositionTolerance * PositionTolerance ||
-                    Mathf.Abs(Quaternion.Dot(piece.Rotation, rotation)) < RotationToleranceDot ||
+                    dot < RotationToleranceDot ||
+                    4 * (1 - dot * dot) * piece.Radius * piece.Radius > PositionTolerance * PositionTolerance ||
                     body.linearVelocity.sqrMagnitude > .5f * .5f ||
                     body.angularVelocity.sqrMagnitude > 1 ||
                     float.IsPositiveInfinity(piece.StillSince))
@@ -158,15 +178,22 @@ namespace BrickShift
 
         bool IsSupported(Piece piece, Vector3 down)
         {
-            if (piece.CompoundShapes == null) return IsSupported(piece.Body, piece.Shape, down);
-            foreach (BoxCollider shape in piece.CompoundShapes)
-                if (IsSupported(piece.Body, shape, down)) return true;
+            if (piece.Compound != null)
+            {
+                foreach (BoxCollider shape in piece.Compound)
+                    if (IsSupported(piece.Body, shape, down)) return true;
+                return false;
+            }
+            if (piece.Parts == null) return IsSupported(piece.Body, piece.Shape, down);
+            foreach (int index in piece.Parts)
+            foreach (Collider shape in piece.Shapes[index])
+                if (shape is BoxCollider box && IsSupported(piece.Body, box, down)) return true;
             return false;
         }
 
         bool IsSupported(Rigidbody body, BoxCollider shape, Vector3 down)
         {
-            if (!body.useGravity || shape == null || !shape.enabled) return false;
+            if (!body.useGravity || shape == null || !shape.enabled || shape.isTrigger || shape.attachedRigidbody != body) return false;
             // Test a slight shift along gravity. Unlike a sweep, this also
             // recognizes a resting contact whose boxes already overlap.
             Transform view = shape.transform;
@@ -174,11 +201,14 @@ namespace BrickShift
             Vector3 position = body.position + delta * (view.position - body.transform.position) +
                 down * shape.contactOffset * 2;
             Quaternion rotation = delta * view.rotation;
-            Vector3 scale = shape.transform.lossyScale;
+            Vector3 scale = view.lossyScale;
             Vector3 center = position + rotation * Vector3.Scale(shape.center, scale);
             Vector3 half = Vector3.Scale(shape.size, scale) * .5f;
-            int count = Physics.OverlapBoxNonAlloc(center, half, supports, rotation,
-                Physics.AllLayers, QueryTriggerInteraction.Ignore);
+            half = new Vector3(Mathf.Abs(half.x), Mathf.Abs(half.y), Mathf.Abs(half.z));
+            int count;
+            while ((count = Physics.OverlapBoxNonAlloc(center, half, supports, rotation,
+                Physics.AllLayers, QueryTriggerInteraction.Ignore)) == supports.Length)
+                supports = new Collider[supports.Length * 2];
             bool supported = false;
             for (int i = 0; i < count; i++)
             {

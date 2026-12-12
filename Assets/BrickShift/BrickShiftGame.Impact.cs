@@ -107,7 +107,8 @@ namespace BrickShift
                 impactVisibleContactAt = Time.unscaledTime;
                 hud.RefreshRampControls();
             }
-            if (impactBlend == 0 && impactPlayback.Lead <= Time.fixedDeltaTime * .75)
+            // The first attack frame has zero blend and only one sample. It still needs to build its lead.
+            if (!reserveFrames && impactBlend == 0 && impactPlayback.Lead <= Time.fixedDeltaTime * .75)
                 StopBufferedImpact(finishSounds: true);
         }
 

@@ -149,6 +149,7 @@ namespace BrickShift
         const float MaximumSeatingLoss = .18f;
         static readonly ProfilerMarker GraphMarker = new("BrickShift.SolveFastenerGraph");
         readonly Wrench[] solution, residual, product, diagonal;
+        readonly float[] masses;
         readonly Vector3[] centers, freeSpin;
         readonly MassTensor[] inertia;
         readonly Fastener[] hubs;
@@ -162,6 +163,9 @@ namespace BrickShift
         readonly List<int> component = new();
         readonly List<Fastener> recovering = new();
         LoopSolve loopBuffers;
+        // A fragment keeps the same member list until it splits. Only reuse the last
+        // connected loop, whose ordering and matrix still occupy the scratch buffers.
+        List<int> cachedLoop;
 
         public readonly IReadOnlyList<VehiclePart> Parts;
         public readonly Fastener[] Fasteners;
@@ -172,6 +176,7 @@ namespace BrickShift
             StudRelease = SimulationScale.Active.StudRelease;
             Parts = assembly.Parts;
             int count = Parts.Count;
+            masses = new float[count];
             solution = new Wrench[count];
             residual = new Wrench[count];
             product = new Wrench[count];
@@ -189,6 +194,7 @@ namespace BrickShift
             {
                 neighbors[i] = new List<int>();
                 VehiclePart part = Parts[i];
+                masses[i] = part.Mass;
                 centers[i] = part.MassCenter / PartSpec.Stud;
                 inertia[i] = part.UnitInertia.Rotate(part.Rotation) * (part.Mass / (PartSpec.Stud * PartSpec.Stud));
                 if (!Parts[i].IsWheel) continue;
@@ -241,6 +247,7 @@ namespace BrickShift
         {
             Fastener hub = hubs[wheel];
             if (hub == null || hub.Failed) return;
+            cachedLoop = null;
             int mount = hub.A == wheel ? hub.MountA : hub.MountB;
             Mount socket = Parts[wheel].WorldMount(mount);
             Quaternion steer = Quaternion.FromToRotation(Parts[wheel].Rotation * Vector3.right, spinAxis);
@@ -274,23 +281,35 @@ namespace BrickShift
             using var scope = GraphMarker.Auto();
             // These loads were measured on the intact topology for one physics sample.
             // After a break, wait for a fresh sample before loading the new topology.
+            if (members == cachedLoop)
+            {
+                ResolveComponent(members, loads, loadScale, time, duration, broken, struckParts, false, true);
+                return;
+            }
+            cachedLoop = null;
             foreach (int i in members) visited[i] = false;
             foreach (int seed in members)
             {
                 if (visited[seed]) continue;
                 bool tree = Collect(seed, component, componentLinks);
                 if (componentLinks.Count == 0) continue;
-                if (PrepareLoads(loads, loadScale))
-                {
-                    if (tree) SolveTree();
-                    else SolveLoop();
-                    if (struckParts != null) ResolveSeatingOverload(tree, time, duration, broken, struckParts);
-                    else if (StudRelease == StudReleaseMode.Individual) BreakIndividualMounts(broken);
-                    else if (ProgressiveStudRelease) ReleaseProgressively(tree, time, duration, broken);
-                    else ResolveSeatingOverload(tree, time, duration, broken);
-                }
-                foreach (int i in component) residual[i] = default;
+                ResolveComponent(members, loads, loadScale, time, duration, broken, struckParts, tree, false);
             }
+        }
+
+        void ResolveComponent(List<int> members, List<Load> loads, float loadScale, double time, float duration,
+            List<Fastener> broken, HashSet<int> struckParts, bool tree, bool reuseLoop)
+        {
+            if (!PrepareLoads(loads, loadScale)) return;
+            int before = broken.Count;
+            if (tree) SolveTree();
+            else SolveLoop(reuseLoop);
+            if (struckParts != null) ResolveSeatingOverload(tree, time, duration, broken, struckParts);
+            else if (StudRelease == StudReleaseMode.Individual) BreakIndividualMounts(broken);
+            else if (ProgressiveStudRelease) ReleaseProgressively(tree, time, duration, broken);
+            else ResolveSeatingOverload(tree, time, duration, broken);
+            cachedLoop = !tree && before == broken.Count && members.Count == component.Count ? members : null;
+            foreach (int i in component) residual[i] = default;
         }
 
         public void Partition(List<int> members, List<List<int>> groups)
@@ -368,8 +387,8 @@ namespace BrickShift
             Vector3 center = Vector3.zero;
             foreach (int i in component)
             {
-                mass += Parts[i].Mass;
-                center += centers[i] * Parts[i].Mass;
+                mass += masses[i];
+                center += centers[i] * masses[i];
             }
             center /= mass;
             Vector3 total = Vector3.zero, moment = Vector3.zero;
@@ -379,12 +398,12 @@ namespace BrickShift
                 Vector3 r = centers[i] - center;
                 total += residual[i].Linear;
                 moment += residual[i].Angular + Vector3.Cross(r, residual[i].Linear);
-                tensor += inertia[i] + MassTensor.Offset(r) * Parts[i].Mass;
+                tensor += inertia[i] + MassTensor.Offset(r) * masses[i];
             }
             Vector3 omega = tensor.Solve(moment);
             foreach (int i in component)
             {
-                Vector3 rigid = (total / mass + Vector3.Cross(omega, centers[i] - center)) * Parts[i].Mass;
+                Vector3 rigid = (total / mass + Vector3.Cross(omega, centers[i] - center)) * masses[i];
                 residual[i] -= new Wrench(rigid, inertia[i].Multiply(omega));
             }
             return true;
@@ -455,14 +474,8 @@ namespace BrickShift
             return motion;
         }
 
-        void SolveLoop()
+        void SolveLoop(bool reuseLoop)
         {
-            foreach (int edge in componentLinks)
-            {
-                Fastener f = Fasteners[edge];
-                diagonal[f.A] += DiagonalAt(f.ArmA);
-                diagonal[f.B] += DiagonalAt(f.ArmB);
-            }
             if (!loopBuffers.Seams.IsCreated)
             {
                 loopBuffers.Seams = new NativeArray<LoopSeam>(bundles.Count, Allocator.Persistent);
@@ -482,13 +495,36 @@ namespace BrickShift
                 Product = loopBuffers.Product.GetSubArray(0, count),
                 Solution = loopBuffers.Solution.GetSubArray(0, count)
             };
+            if (!reuseLoop) BuildLoopMatrix(job);
+            for (int j = 0; j < count; j++)
+            {
+                int i = component[j];
+                job.Residual[j] = residual[i];
+                job.Solution[j] = default;
+            }
+            job.Run();
+            for (int j = 0; j < count; j++) solution[component[j]] = job.Solution[j];
+
+            foreach (int edge in componentLinks)
+            {
+                Fastener f = Fasteners[edge];
+                stress[edge] = Stress(f, Extension(f, solution));
+            }
+        }
+
+        void BuildLoopMatrix(LoopSolve job)
+        {
+            foreach (int edge in componentLinks)
+            {
+                Fastener f = Fasteners[edge];
+                diagonal[f.A] += DiagonalAt(f.ArmA);
+                diagonal[f.B] += DiagonalAt(f.ArmB);
+            }
             for (int j = 0; j < component.Count; j++)
             {
                 int i = component[j];
                 componentIndex[i] = j;
                 job.Diagonal[j] = diagonal[i];
-                job.Residual[j] = residual[i];
-                job.Solution[j] = default;
             }
             for (int j = 0; j < componentSeams.Count; j++)
             {
@@ -503,14 +539,6 @@ namespace BrickShift
                     Normal = single?.Normal ?? Vector3.zero, Hub = single?.Hub ?? false,
                     Single = single != null, Stiffness = seam.Stiffness
                 };
-            }
-            job.Run();
-            for (int j = 0; j < component.Count; j++) solution[component[j]] = job.Solution[j];
-
-            foreach (int edge in componentLinks)
-            {
-                Fastener f = Fasteners[edge];
-                stress[edge] = Stress(f, Extension(f, solution));
             }
         }
 
@@ -636,6 +664,7 @@ namespace BrickShift
                     }
                     seam.Remaining = 0;
                     seam.Dirty = true;
+                    if (ProgressiveStudRelease) openingTopologyRevision++;
                 }
                 else
                 {

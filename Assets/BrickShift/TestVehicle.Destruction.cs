@@ -12,7 +12,6 @@ namespace BrickShift
         const float ImpactResponseTime = .0035f;
         const float LegacyContactContinuationTime = .010f;
         const float SplitPenetrationTolerance = .05f * PartSpec.Millimeter;
-        const int MaximumSmallFragmentParts = 2;
         static readonly ProfilerMarker ResolveMarker = new("BrickShift.ResolveImpact");
         static readonly ProfilerMarker SplitMarker = new("BrickShift.SplitFragments");
 
@@ -188,6 +187,8 @@ namespace BrickShift
         void InitializeStrength(VehicleAssembly assembly)
         {
             int count = assembly.Parts.Count;
+            partIndex.EnsureCapacity(count);
+            colliderParts.EnsureCapacity(count);
             main = new Fragment { Parts = new List<int>(count), Mass = assembly.Mass };
             fragments.Add(main);
             partViews = new Transform[count];
@@ -335,37 +336,48 @@ namespace BrickShift
             Rigidbody body = collision.thisRigidbody;
             Component otherBody = collision.body;
             var pairKey = (body, otherBody ?? collision.collider);
-            var motion = new ContactMotion(body, collision.thisLinearVelocity, collision.thisAngularVelocity);
-            var otherMotion = new ContactMotion(otherBody, collision.linearVelocity, collision.angularVelocity);
+            ContactMotion motion = default, otherMotion = default;
+            Fragment current = null;
+            PairLoad pair = null;
+            Quaternion local = default;
+            Vector3 origin = default;
             float inverseMassScale = 1 / SimulationScale.Active.MassFactor;
-            for (int j = 0; j < collision.contactCount; j++)
+            for (int j = 0, count = collision.contactCount; j < count; j++)
             {
                 ContactPoint contact = collision.GetContact(j);
+                Vector3 impulse = contact.impulse * inverseMassScale;
+                if (impulse.sqrMagnitude < 1e-10f) continue;
                 if (!colliderParts.TryGetValue(contact.thisCollider, out int i)) continue;
                 Fragment fragment = partFragments[i];
                 if (fragment.Parts.Count <= 1 ||
                     (colliderParts.TryGetValue(contact.otherCollider, out int other) && partFragments[other] == fragment)) continue;
-                Vector3 impulse = contact.impulse * inverseMassScale;
-                if (impulse.sqrMagnitude < 1e-10f) continue;
-                if (!fragment.Pairs.TryGetValue(pairKey, out PairLoad pair))
+                if (current != fragment)
                 {
-                    pair = freePairs.Count > 0 ? freePairs.Pop() : new PairLoad();
-                    fragment.Pairs.Add(pairKey, pair);
+                    if (current == null)
+                    {
+                        motion = new ContactMotion(body, collision.thisLinearVelocity, collision.thisAngularVelocity);
+                        otherMotion = new ContactMotion(otherBody, collision.linearVelocity, collision.angularVelocity);
+                    }
+                    current = fragment;
+                    local = Quaternion.Inverse(fragment.Body.rotation);
+                    origin = fragment.Body.position;
+                    if (!fragment.Pairs.TryGetValue(pairKey, out pair))
+                    {
+                        pair = freePairs.Count > 0 ? freePairs.Pop() : new PairLoad();
+                        fragment.Pairs.Add(pairKey, pair);
+                    }
                 }
                 float normalImpulse = Vector3.Dot(impulse, contact.normal);
                 Vector3 relative = otherMotion.AtPoint(contact.point) - motion.AtPoint(contact.point);
                 pair.NormalImpulse += Mathf.Abs(normalImpulse);
                 pair.ClosingSpeed = Mathf.Max(pair.ClosingSpeed, Vector3.Dot(relative, contact.normal));
                 if (normalImpulse < 0) impulse = -impulse;
-                Quaternion local = Quaternion.Inverse(fragment.Body.rotation);
-                pair.Loads.Add(VehicleStrength.Load.AtPoint(i, local * impulse,
-                    local * (contact.point - fragment.Body.position)));
+                pair.Loads.Add(VehicleStrength.Load.AtPoint(i, local * impulse, local * (contact.point - origin)));
             }
         }
 
         internal void ResolvePendingImpacts()
         {
-            if (DebrisSleep != null) RemoveRetiredFragments();
             RestoreSeparatedContacts();
             if (StudRelease == StudReleaseMode.Individual)
             {
@@ -379,7 +391,6 @@ namespace BrickShift
             for (int i = 0, count = fragments.Count; i < count; i++)
             {
                 Fragment fragment = fragments[i];
-                if (fragment.Body == null || !fragment.Body.gameObject.activeInHierarchy) continue;
                 if (fragment.Pairs.Count != 0 || fragment.SupportedParts.Count != 0)
                     ResolveContacts(fragment, step, samplePressure);
             }
@@ -528,7 +539,6 @@ namespace BrickShift
             foreach (PairLoad pair in original.Pairs.Values) RecyclePair(pair);
             original.Pairs.Clear();
             Rigidbody source = original.Body;
-            DebrisSleep?.ForgetDebris(source);
             Vector3 position = source.position, center = source.worldCenterOfMass;
             Quaternion rotation = source.rotation.normalized;
             Vector3 linear = source.linearVelocity, angular = source.angularVelocity;
@@ -559,12 +569,19 @@ namespace BrickShift
                 else if (fragment != original)
                 {
                     fragment.Body = JointBody("Detached fragment", Vector3.zero, Quaternion.identity, .001f);
+                    if (IsTrackStructure)
+                    {
+                        fragment.Body.automaticCenterOfMass = false;
+                        fragment.Body.automaticInertiaTensor = false;
+                    }
                     fragment.Body.transform.SetPositionAndRotation(position, rotation);
                     fragment.Body.position = position;
                     fragment.Body.rotation = rotation;
                     fragment.Body.solverIterations = 10;
                     fragment.Body.solverVelocityIterations = 4;
-                    Listen(fragment.Body);
+                    // A standalone track brick has no seam to load and no vehicle event subscribers.
+                    if (IsTrackStructure && group.Count == 1) fragment.Body.gameObject.AddComponent<BrickImpactAudio>();
+                    else Listen(fragment.Body);
                 }
 
                 foreach (int i in group)
@@ -608,43 +625,27 @@ namespace BrickShift
             UpdateChaseBounds();
             if (DebrisSleep != null)
             {
-                DebrisSleep.ForgetDebris(main.Body);
-                foreach (List<int> group in groups) RegisterSmallDebris(partFragments[group[0]]);
-                if (previousMain != original) RegisterSmallDebris(previousMain);
+                foreach (List<int> group in groups) TrackFragment(partFragments[group[0]]);
+                if (previousMain != original && previousMain != main) TrackFragment(previousMain);
+                if (!IsTrackStructure) DebrisSleep.ForgetFragment(main.Body);
             }
         }
 
-        void RegisterSmallDebris(Fragment fragment)
+        void TrackFragment(Fragment fragment)
         {
-            if (fragment == main || fragment.Parts.Count > MaximumSmallFragmentParts ||
-                fragment.Body == null || !fragment.Body.gameObject.activeInHierarchy) return;
-            foreach (int part in fragment.Parts)
-                if (wheelsByPart[part] != null) return;
+            // Leave wheel contacts, articulated joints and the driven chassis to PhysX.
+            if (fragment == main && !IsTrackStructure) return;
             foreach (ArticulatedMember member in articulated)
                 if (partFragments[member.Part] == fragment) return;
-            DebrisSleep.AddDebris(fragment.Body);
-        }
-
-        void RemoveRetiredFragments()
-        {
-            for (int i = fragments.Count - 1; i >= 0; i--)
+            Vector3 center = fragment.Body.centerOfMass;
+            float radius = 0;
+            foreach (int index in fragment.Parts)
             {
-                Fragment fragment = fragments[i];
-                if (fragment == main || (fragment.Body != null && fragment.Body.gameObject.activeInHierarchy)) continue;
-                ClearSupport(fragment);
-                legacyPending.Remove(fragment);
-                foreach (PairLoad pair in fragment.Pairs.Values) RecyclePair(pair);
-                fragment.Pairs.Clear();
-                foreach (int part in fragment.Parts)
-                {
-                    foreach (Collider shape in solidColliders[part])
-                        colliderParts.Remove(shape);
-                    partViews[part] = null;
-                    openingVisuals.Remove(part);
-                    activeOpeningVisuals.Remove(part);
-                }
-                fragments.RemoveAt(i);
+                if (wheelsByPart[index] != null) return;
+                Bounds box = strength.Parts[index].Bounds;
+                radius = Mathf.Max(radius, (box.center - center).magnitude + box.extents.magnitude);
             }
+            DebrisSleep.TrackFragment(fragment.Body, fragment.Parts, solidColliders, radius);
         }
 
         bool HasControlRoot => controlRootPart >= 0 && partViews[controlRootPart] != null &&

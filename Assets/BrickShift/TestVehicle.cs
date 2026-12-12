@@ -99,6 +99,12 @@ namespace BrickShift
             VehiclePart[] structure = assembly.Parts.Where(part => !part.IsWheel).ToArray();
             float structureMass = structure.Sum(part => part.Mass);
             Rigidbody body = JointBody("Chassis", Vector3.zero, Quaternion.identity, SimulationScale.Active.Kilograms(structureMass));
+            if (IsTrackStructure)
+            {
+                // SetMassProperties supplies both from the part tensors after the last shape is attached.
+                body.automaticCenterOfMass = false;
+                body.automaticInertiaTensor = false;
+            }
             body.linearDamping = .02f;
             body.angularDamping = .27f;
             main.Body = body;
@@ -109,9 +115,10 @@ namespace BrickShift
                     ? art.TrackBrick(body.transform, part) : art.Part(body.transform, part, solid: true));
 
             BuildArticulations();
-            Collider[] chassisColliders = body.GetComponentsInChildren<Collider>();
+            Collider[] chassisColliders = null;
             foreach (VehiclePart part in assembly.Parts.Where(part => part.IsWheel))
             {
+                chassisColliders ??= body.GetComponentsInChildren<Collider>();
                 VehiclePart axle = assembly.AxleFor(part.Id, out Mount pin);
                 RunningWheel wheel = AttachWheel(part.WithRole(assembly.ResolveWheelRole(part)), axle?.Spec.AxleTuning ?? default,
                     axle == null ? part.Position : pin.Position);
@@ -130,6 +137,8 @@ namespace BrickShift
 
             UpdateWheelGeometry();
             SetMassProperties(main);
+            stackPlacementPending = IsTrackStructure;
+            if (IsTrackStructure && DebrisSleep != null) TrackFragment(main);
         }
 
         RunningWheel AttachWheel(VehiclePart part, AxleProfile tuning, Vector3 pin)
@@ -248,8 +257,42 @@ namespace BrickShift
             }
         }
 
+        bool stackPlacementPending;
+
+        // Only generated upright masonry is eligible. Wait until the track transforms
+        // have been synchronized, then verify the complete footprint on one static slab.
+        void RestPlacedStack()
+        {
+            stackPlacementPending = false;
+            Rigidbody body = main.Body;
+            if (fragments.Count != 1 || body.linearVelocity != Vector3.zero ||
+                body.angularVelocity != Vector3.zero || Physics.gravity.normalized != Vector3.down) return;
+            Bounds bounds = solidColliders[0][0].bounds;
+            foreach (Collider[] shapes in solidColliders)
+            foreach (Collider shape in shapes) bounds.Encapsulate(shape.bounds);
+            Vector3 point = bounds.center;
+            point.y = bounds.min.y + .03f;
+            if (!Physics.Raycast(point, Vector3.down, out RaycastHit hit, .065f,
+                Physics.AllLayers, QueryTriggerInteraction.Ignore) ||
+                hit.collider is not BoxCollider floor || hit.rigidbody != null ||
+                hit.normal.y < .99999f || Physics.GetIgnoreLayerCollision(body.gameObject.layer, floor.gameObject.layer))
+                return;
+            float offset = hit.point.y - bounds.min.y;
+            if (offset > .0005f) return;
+            for (int corner = 0; corner < 4; corner++)
+            {
+                point.x = (corner & 1) == 0 ? bounds.min.x : bounds.max.x;
+                point.z = (corner & 2) == 0 ? bounds.min.z : bounds.max.z;
+                if (!floor.Raycast(new Ray(point, Vector3.down), out RaycastHit edge, .065f) ||
+                    Mathf.Abs(edge.point.y - hit.point.y) > .0005f) return;
+            }
+            body.position += Vector3.up * offset;
+            body.Sleep();
+        }
+
         void FixedUpdate()
         {
+            if (stackPlacementPending) RestPlacedStack();
             if (SimulatedSeparately || frozenAtStart) return;
             ResolvePendingImpacts();
             if (!playerControlled)

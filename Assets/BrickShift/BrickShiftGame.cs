@@ -403,7 +403,7 @@ namespace BrickShift
         {
             VehiclePart brick = new(0, kind, position, rotation, WheelRole.Free, color);
             Vector3 rest = position + Vector3.up * (position.y - brick.Bounds.min.y);
-            Transform item = art.Part(looseParts, brick.At(rest, rotation), solid: true);
+            Transform item = art.TrackBrick(looseParts, brick.At(rest, rotation));
             var physics = item.gameObject.AddComponent<Rigidbody>();
             item.gameObject.AddComponent<BrickImpactAudio>();
             physics.mass = SimulationScale.Active.Kilograms(brick.Mass);
@@ -432,7 +432,7 @@ namespace BrickShift
                         Vector3 offset = new(row + 1 - studs / 2f, (layer + .5f) * PartSpec.Height / PartSpec.Stud,
                             start + length / 2f - studs / 2f);
                         var brick = new VehiclePart(++id, kind, rotation * (offset * PartSpec.Stud), rotation, WheelRole.Free);
-                        art.Part(block, brick, solid: true);
+                        art.TrackBrick(block, brick);
                         grams += brick.Mass;
                         start += length;
                     }
@@ -443,6 +443,7 @@ namespace BrickShift
             physics.mass = SimulationScale.Active.Kilograms(grams);
             physics.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
             physics.interpolation = RigidbodyInterpolation.Interpolate;
+            trackDebrisSleep.AddBlock(physics);
         }
 
         public void ReturnToBench()
