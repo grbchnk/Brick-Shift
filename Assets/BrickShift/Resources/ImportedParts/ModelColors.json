@@ -1,0 +1,1292 @@
+{
+  "colors": [
+    {
+      "code": 0,
+      "rgba": "1b2a34ff"
+    },
+    {
+      "code": 1,
+      "rgba": "1e5aa8ff"
+    },
+    {
+      "code": 2,
+      "rgba": "00852bff"
+    },
+    {
+      "code": 3,
+      "rgba": "069d9fff"
+    },
+    {
+      "code": 4,
+      "rgba": "b40000ff"
+    },
+    {
+      "code": 5,
+      "rgba": "d3359dff"
+    },
+    {
+      "code": 6,
+      "rgba": "543324ff"
+    },
+    {
+      "code": 7,
+      "rgba": "8a928dff"
+    },
+    {
+      "code": 8,
+      "rgba": "545955ff"
+    },
+    {
+      "code": 9,
+      "rgba": "97cbd9ff"
+    },
+    {
+      "code": 10,
+      "rgba": "58ab41ff"
+    },
+    {
+      "code": 11,
+      "rgba": "00aaa4ff"
+    },
+    {
+      "code": 12,
+      "rgba": "f06d61ff"
+    },
+    {
+      "code": 13,
+      "rgba": "f6a9bbff"
+    },
+    {
+      "code": 14,
+      "rgba": "fac80aff"
+    },
+    {
+      "code": 15,
+      "rgba": "f4f4f4ff"
+    },
+    {
+      "code": 16,
+      "rgba": "ffff80ff"
+    },
+    {
+      "code": 17,
+      "rgba": "add9a8ff"
+    },
+    {
+      "code": 18,
+      "rgba": "ffd67fff"
+    },
+    {
+      "code": 19,
+      "rgba": "d7ba8cff"
+    },
+    {
+      "code": 20,
+      "rgba": "afbed6ff"
+    },
+    {
+      "code": 21,
+      "rgba": "e0ffb0f5"
+    },
+    {
+      "code": 22,
+      "rgba": "671f81ff"
+    },
+    {
+      "code": 23,
+      "rgba": "0e3e9aff"
+    },
+    {
+      "code": 24,
+      "rgba": "7f7f7fff"
+    },
+    {
+      "code": 25,
+      "rgba": "d67923ff"
+    },
+    {
+      "code": 26,
+      "rgba": "901f76ff"
+    },
+    {
+      "code": 27,
+      "rgba": "a5ca18ff"
+    },
+    {
+      "code": 28,
+      "rgba": "897d62ff"
+    },
+    {
+      "code": 29,
+      "rgba": "ff9ecdff"
+    },
+    {
+      "code": 30,
+      "rgba": "a06eb9ff"
+    },
+    {
+      "code": 31,
+      "rgba": "cda4deff"
+    },
+    {
+      "code": 32,
+      "rgba": "000000f5"
+    },
+    {
+      "code": 33,
+      "rgba": "0020a080"
+    },
+    {
+      "code": 34,
+      "rgba": "23784180"
+    },
+    {
+      "code": 35,
+      "rgba": "56e64680"
+    },
+    {
+      "code": 36,
+      "rgba": "c91a0980"
+    },
+    {
+      "code": 37,
+      "rgba": "df669580"
+    },
+    {
+      "code": 38,
+      "rgba": "ff800d80"
+    },
+    {
+      "code": 39,
+      "rgba": "c1dff080"
+    },
+    {
+      "code": 40,
+      "rgba": "635f5280"
+    },
+    {
+      "code": 41,
+      "rgba": "559ab780"
+    },
+    {
+      "code": 42,
+      "rgba": "c0ff0080"
+    },
+    {
+      "code": 43,
+      "rgba": "aee9ef80"
+    },
+    {
+      "code": 44,
+      "rgba": "96709f80"
+    },
+    {
+      "code": 45,
+      "rgba": "fc97ac80"
+    },
+    {
+      "code": 46,
+      "rgba": "f5cd2f80"
+    },
+    {
+      "code": 47,
+      "rgba": "fcfcfc80"
+    },
+    {
+      "code": 52,
+      "rgba": "a5a5cb80"
+    },
+    {
+      "code": 54,
+      "rgba": "dab00080"
+    },
+    {
+      "code": 57,
+      "rgba": "f08f1c80"
+    },
+    {
+      "code": 60,
+      "rgba": "645a4cff"
+    },
+    {
+      "code": 61,
+      "rgba": "6c96bfff"
+    },
+    {
+      "code": 62,
+      "rgba": "3cb371ff"
+    },
+    {
+      "code": 63,
+      "rgba": "aa4d8eff"
+    },
+    {
+      "code": 64,
+      "rgba": "1b2a34ff"
+    },
+    {
+      "code": 65,
+      "rgba": "fac80aff"
+    },
+    {
+      "code": 66,
+      "rgba": "f5cd2f80"
+    },
+    {
+      "code": 67,
+      "rgba": "fcfcfc80"
+    },
+    {
+      "code": 68,
+      "rgba": "fdc383ff"
+    },
+    {
+      "code": 69,
+      "rgba": "8a12a8ff"
+    },
+    {
+      "code": 70,
+      "rgba": "5f3109ff"
+    },
+    {
+      "code": 71,
+      "rgba": "969696ff"
+    },
+    {
+      "code": 72,
+      "rgba": "646464ff"
+    },
+    {
+      "code": 73,
+      "rgba": "7396c8ff"
+    },
+    {
+      "code": 74,
+      "rgba": "7fc475ff"
+    },
+    {
+      "code": 75,
+      "rgba": "000000ff"
+    },
+    {
+      "code": 76,
+      "rgba": "635f61ff"
+    },
+    {
+      "code": 77,
+      "rgba": "fecccfff"
+    },
+    {
+      "code": 78,
+      "rgba": "ffc995ff"
+    },
+    {
+      "code": 79,
+      "rgba": "eeeeeef0"
+    },
+    {
+      "code": 80,
+      "rgba": "767676ff"
+    },
+    {
+      "code": 81,
+      "rgba": "c2c06fff"
+    },
+    {
+      "code": 82,
+      "rgba": "dbac34ff"
+    },
+    {
+      "code": 83,
+      "rgba": "0a1327ff"
+    },
+    {
+      "code": 84,
+      "rgba": "aa7d55ff"
+    },
+    {
+      "code": 85,
+      "rgba": "441a91ff"
+    },
+    {
+      "code": 86,
+      "rgba": "7b5d41ff"
+    },
+    {
+      "code": 87,
+      "rgba": "3e3c39ff"
+    },
+    {
+      "code": 89,
+      "rgba": "1c58a7ff"
+    },
+    {
+      "code": 92,
+      "rgba": "bb805aff"
+    },
+    {
+      "code": 100,
+      "rgba": "f9b7a5ff"
+    },
+    {
+      "code": 110,
+      "rgba": "26469aff"
+    },
+    {
+      "code": 112,
+      "rgba": "4861acff"
+    },
+    {
+      "code": 114,
+      "rgba": "df669580"
+    },
+    {
+      "code": 115,
+      "rgba": "b7d425ff"
+    },
+    {
+      "code": 117,
+      "rgba": "eeeeee80"
+    },
+    {
+      "code": 118,
+      "rgba": "9cd6ccff"
+    },
+    {
+      "code": 120,
+      "rgba": "deea92ff"
+    },
+    {
+      "code": 121,
+      "rgba": "f89a39ff"
+    },
+    {
+      "code": 123,
+      "rgba": "ee5434ff"
+    },
+    {
+      "code": 125,
+      "rgba": "f9a777ff"
+    },
+    {
+      "code": 128,
+      "rgba": "ad6140ff"
+    },
+    {
+      "code": 129,
+      "rgba": "64006180"
+    },
+    {
+      "code": 132,
+      "rgba": "000000ff"
+    },
+    {
+      "code": 133,
+      "rgba": "000000ff"
+    },
+    {
+      "code": 134,
+      "rgba": "764d3bff"
+    },
+    {
+      "code": 135,
+      "rgba": "a0a0a0ff"
+    },
+    {
+      "code": 137,
+      "rgba": "5b7590ff"
+    },
+    {
+      "code": 142,
+      "rgba": "deac66ff"
+    },
+    {
+      "code": 147,
+      "rgba": "83724fff"
+    },
+    {
+      "code": 148,
+      "rgba": "484d48ff"
+    },
+    {
+      "code": 150,
+      "rgba": "989b99ff"
+    },
+    {
+      "code": 151,
+      "rgba": "c8c8c8ff"
+    },
+    {
+      "code": 158,
+      "rgba": "f18ebb80"
+    },
+    {
+      "code": 176,
+      "rgba": "945148ff"
+    },
+    {
+      "code": 178,
+      "rgba": "ab673aff"
+    },
+    {
+      "code": 179,
+      "rgba": "898788ff"
+    },
+    {
+      "code": 180,
+      "rgba": "dd982eff"
+    },
+    {
+      "code": 183,
+      "rgba": "f6f2dfff"
+    },
+    {
+      "code": 184,
+      "rgba": "d60026ff"
+    },
+    {
+      "code": 185,
+      "rgba": "0059a3ff"
+    },
+    {
+      "code": 186,
+      "rgba": "008e3cff"
+    },
+    {
+      "code": 187,
+      "rgba": "57392cff"
+    },
+    {
+      "code": 189,
+      "rgba": "ac8247ff"
+    },
+    {
+      "code": 191,
+      "rgba": "fcac00ff"
+    },
+    {
+      "code": 200,
+      "rgba": "708224ff"
+    },
+    {
+      "code": 212,
+      "rgba": "9dc3f7ff"
+    },
+    {
+      "code": 213,
+      "rgba": "476fb6ff"
+    },
+    {
+      "code": 216,
+      "rgba": "872b17ff"
+    },
+    {
+      "code": 218,
+      "rgba": "8e5597ff"
+    },
+    {
+      "code": 219,
+      "rgba": "564e9dff"
+    },
+    {
+      "code": 220,
+      "rgba": "9195caff"
+    },
+    {
+      "code": 225,
+      "rgba": "faa964ff"
+    },
+    {
+      "code": 226,
+      "rgba": "ffec6cff"
+    },
+    {
+      "code": 227,
+      "rgba": "b5d96c80"
+    },
+    {
+      "code": 231,
+      "rgba": "fcb76d80"
+    },
+    {
+      "code": 232,
+      "rgba": "77c9d8ff"
+    },
+    {
+      "code": 234,
+      "rgba": "fbe89080"
+    },
+    {
+      "code": 256,
+      "rgba": "1b2a34ff"
+    },
+    {
+      "code": 272,
+      "rgba": "19325aff"
+    },
+    {
+      "code": 273,
+      "rgba": "1e5aa8ff"
+    },
+    {
+      "code": 284,
+      "rgba": "c281a580"
+    },
+    {
+      "code": 285,
+      "rgba": "7dc29180"
+    },
+    {
+      "code": 288,
+      "rgba": "00451aff"
+    },
+    {
+      "code": 293,
+      "rgba": "6babe480"
+    },
+    {
+      "code": 294,
+      "rgba": "bdc6adc8"
+    },
+    {
+      "code": 295,
+      "rgba": "ff94c2ff"
+    },
+    {
+      "code": 296,
+      "rgba": "adadadff"
+    },
+    {
+      "code": 297,
+      "rgba": "aa7f2eff"
+    },
+    {
+      "code": 300,
+      "rgba": "c27f53ff"
+    },
+    {
+      "code": 302,
+      "rgba": "aee9ef80"
+    },
+    {
+      "code": 308,
+      "rgba": "352100ff"
+    },
+    {
+      "code": 313,
+      "rgba": "abd9ffff"
+    },
+    {
+      "code": 315,
+      "rgba": "8c8c8cff"
+    },
+    {
+      "code": 316,
+      "rgba": "3e3c39ff"
+    },
+    {
+      "code": 320,
+      "rgba": "720012ff"
+    },
+    {
+      "code": 321,
+      "rgba": "469bc3ff"
+    },
+    {
+      "code": 322,
+      "rgba": "68c3e2ff"
+    },
+    {
+      "code": 323,
+      "rgba": "d3f2eaff"
+    },
+    {
+      "code": 324,
+      "rgba": "b40000ff"
+    },
+    {
+      "code": 326,
+      "rgba": "e2f99aff"
+    },
+    {
+      "code": 329,
+      "rgba": "f5f3d7f5"
+    },
+    {
+      "code": 330,
+      "rgba": "77774eff"
+    },
+    {
+      "code": 332,
+      "rgba": "d06d4fff"
+    },
+    {
+      "code": 333,
+      "rgba": "dbea7aff"
+    },
+    {
+      "code": 334,
+      "rgba": "dfc176ff"
+    },
+    {
+      "code": 335,
+      "rgba": "88605eff"
+    },
+    {
+      "code": 339,
+      "rgba": "c0ff0080"
+    },
+    {
+      "code": 341,
+      "rgba": "f08f1c80"
+    },
+    {
+      "code": 342,
+      "rgba": "3e3c39ff"
+    },
+    {
+      "code": 346,
+      "rgba": "803d07ff"
+    },
+    {
+      "code": 350,
+      "rgba": "d67923ff"
+    },
+    {
+      "code": 351,
+      "rgba": "f785b1ff"
+    },
+    {
+      "code": 353,
+      "rgba": "ff6d77ff"
+    },
+    {
+      "code": 360,
+      "rgba": "fcfcfcf0"
+    },
+    {
+      "code": 362,
+      "rgba": "aee9efc8"
+    },
+    {
+      "code": 363,
+      "rgba": "635f52c8"
+    },
+    {
+      "code": 364,
+      "rgba": "df6695c8"
+    },
+    {
+      "code": 365,
+      "rgba": "671f81c8"
+    },
+    {
+      "code": 366,
+      "rgba": "d86d2cff"
+    },
+    {
+      "code": 367,
+      "rgba": "56e646c8"
+    },
+    {
+      "code": 368,
+      "rgba": "edff21ff"
+    },
+    {
+      "code": 370,
+      "rgba": "755945ff"
+    },
+    {
+      "code": 371,
+      "rgba": "cca373ff"
+    },
+    {
+      "code": 373,
+      "rgba": "75657dff"
+    },
+    {
+      "code": 375,
+      "rgba": "8a928dff"
+    },
+    {
+      "code": 376,
+      "rgba": "f5cd2fc8"
+    },
+    {
+      "code": 378,
+      "rgba": "708e7cff"
+    },
+    {
+      "code": 379,
+      "rgba": "70819aff"
+    },
+    {
+      "code": 383,
+      "rgba": "cececeff"
+    },
+    {
+      "code": 402,
+      "rgba": "ca4c0bff"
+    },
+    {
+      "code": 406,
+      "rgba": "19325aff"
+    },
+    {
+      "code": 422,
+      "rgba": "915c3cff"
+    },
+    {
+      "code": 423,
+      "rgba": "543f33ff"
+    },
+    {
+      "code": 424,
+      "rgba": "dd9e47ff"
+    },
+    {
+      "code": 430,
+      "rgba": "f79b9bff"
+    },
+    {
+      "code": 431,
+      "rgba": "665ea7ff"
+    },
+    {
+      "code": 449,
+      "rgba": "671f81ff"
+    },
+    {
+      "code": 450,
+      "rgba": "d27744ff"
+    },
+    {
+      "code": 462,
+      "rgba": "f58624ff"
+    },
+    {
+      "code": 484,
+      "rgba": "91501cff"
+    },
+    {
+      "code": 490,
+      "rgba": "a5ca18ff"
+    },
+    {
+      "code": 493,
+      "rgba": "656761ff"
+    },
+    {
+      "code": 494,
+      "rgba": "d0d0d0ff"
+    },
+    {
+      "code": 495,
+      "rgba": "ae7a59ff"
+    },
+    {
+      "code": 496,
+      "rgba": "969696ff"
+    },
+    {
+      "code": 503,
+      "rgba": "bcb4a5ff"
+    },
+    {
+      "code": 504,
+      "rgba": "898788ff"
+    },
+    {
+      "code": 507,
+      "rgba": "fa9c1cff"
+    },
+    {
+      "code": 508,
+      "rgba": "c65127ff"
+    },
+    {
+      "code": 509,
+      "rgba": "cf8a47ff"
+    },
+    {
+      "code": 510,
+      "rgba": "ace35aff"
+    },
+    {
+      "code": 511,
+      "rgba": "f4f4f4ff"
+    },
+    {
+      "code": 10002,
+      "rgba": "00852bff"
+    },
+    {
+      "code": 10003,
+      "rgba": "069d9fff"
+    },
+    {
+      "code": 10005,
+      "rgba": "d3359dff"
+    },
+    {
+      "code": 10008,
+      "rgba": "545955ff"
+    },
+    {
+      "code": 10010,
+      "rgba": "58ab41ff"
+    },
+    {
+      "code": 10015,
+      "rgba": "fff230ff"
+    },
+    {
+      "code": 10017,
+      "rgba": "ff9494ff"
+    },
+    {
+      "code": 10019,
+      "rgba": "d7ba8cff"
+    },
+    {
+      "code": 10022,
+      "rgba": "d05098ff"
+    },
+    {
+      "code": 10026,
+      "rgba": "901f76ff"
+    },
+    {
+      "code": 10028,
+      "rgba": "897d62ff"
+    },
+    {
+      "code": 10029,
+      "rgba": "ff9ecdff"
+    },
+    {
+      "code": 10030,
+      "rgba": "a06eb9ff"
+    },
+    {
+      "code": 10031,
+      "rgba": "cda4deff"
+    },
+    {
+      "code": 10035,
+      "rgba": "56e64680"
+    },
+    {
+      "code": 10036,
+      "rgba": "c91a0980"
+    },
+    {
+      "code": 10043,
+      "rgba": "aee9ef80"
+    },
+    {
+      "code": 10045,
+      "rgba": "97cbd9ff"
+    },
+    {
+      "code": 10046,
+      "rgba": "ad659aff"
+    },
+    {
+      "code": 10047,
+      "rgba": "ffffff10"
+    },
+    {
+      "code": 10049,
+      "rgba": "fecccfff"
+    },
+    {
+      "code": 10057,
+      "rgba": "f08f1c80"
+    },
+    {
+      "code": 10070,
+      "rgba": "5f3109ff"
+    },
+    {
+      "code": 10072,
+      "rgba": "646464ff"
+    },
+    {
+      "code": 10073,
+      "rgba": "7396c8ff"
+    },
+    {
+      "code": 10078,
+      "rgba": "ffc995ff"
+    },
+    {
+      "code": 10079,
+      "rgba": "eeeeeef0"
+    },
+    {
+      "code": 10084,
+      "rgba": "aa7d55ff"
+    },
+    {
+      "code": 10085,
+      "rgba": "441a91ff"
+    },
+    {
+      "code": 10092,
+      "rgba": "bb805aff"
+    },
+    {
+      "code": 10135,
+      "rgba": "a0a0a0ff"
+    },
+    {
+      "code": 10137,
+      "rgba": "5b7590ff"
+    },
+    {
+      "code": 10147,
+      "rgba": "83724fff"
+    },
+    {
+      "code": 10148,
+      "rgba": "484d48ff"
+    },
+    {
+      "code": 10150,
+      "rgba": "989b99ff"
+    },
+    {
+      "code": 10151,
+      "rgba": "c8c8c8ff"
+    },
+    {
+      "code": 10189,
+      "rgba": "ac8247ff"
+    },
+    {
+      "code": 10191,
+      "rgba": "fcac00ff"
+    },
+    {
+      "code": 10200,
+      "rgba": "708224ff"
+    },
+    {
+      "code": 10212,
+      "rgba": "9dc3f7ff"
+    },
+    {
+      "code": 10226,
+      "rgba": "ffec6cff"
+    },
+    {
+      "code": 10288,
+      "rgba": "00451aff"
+    },
+    {
+      "code": 10297,
+      "rgba": "aa7f2eff"
+    },
+    {
+      "code": 10308,
+      "rgba": "352100ff"
+    },
+    {
+      "code": 10320,
+      "rgba": "720012ff"
+    },
+    {
+      "code": 10321,
+      "rgba": "469bc3ff"
+    },
+    {
+      "code": 10322,
+      "rgba": "68c3e2ff"
+    },
+    {
+      "code": 10323,
+      "rgba": "d3f2eaff"
+    },
+    {
+      "code": 10326,
+      "rgba": "e2f99aff"
+    },
+    {
+      "code": 10330,
+      "rgba": "77774eff"
+    },
+    {
+      "code": 10351,
+      "rgba": "56e64680"
+    },
+    {
+      "code": 10366,
+      "rgba": "0020a0c8"
+    },
+    {
+      "code": 10375,
+      "rgba": "21212180"
+    },
+    {
+      "code": 10378,
+      "rgba": "708e7cff"
+    },
+    {
+      "code": 10484,
+      "rgba": "91501cff"
+    },
+    {
+      "code": 11015,
+      "rgba": "f4f4f4ae"
+    },
+    {
+      "code": 11019,
+      "rgba": "d7ba8c80"
+    },
+    {
+      "code": 20000,
+      "rgba": "1b2a34ff"
+    },
+    {
+      "code": 20001,
+      "rgba": "1e5aa8ff"
+    },
+    {
+      "code": 20002,
+      "rgba": "00852bff"
+    },
+    {
+      "code": 20004,
+      "rgba": "b40000ff"
+    },
+    {
+      "code": 20006,
+      "rgba": "543324ff"
+    },
+    {
+      "code": 20007,
+      "rgba": "8a928dff"
+    },
+    {
+      "code": 20010,
+      "rgba": "58ab41ff"
+    },
+    {
+      "code": 20014,
+      "rgba": "fac80aff"
+    },
+    {
+      "code": 20015,
+      "rgba": "f4f4f4ff"
+    },
+    {
+      "code": 20019,
+      "rgba": "d7ba8cff"
+    },
+    {
+      "code": 20022,
+      "rgba": "671f81ff"
+    },
+    {
+      "code": 20028,
+      "rgba": "897d62ff"
+    },
+    {
+      "code": 20070,
+      "rgba": "5f3109ff"
+    },
+    {
+      "code": 20071,
+      "rgba": "969696ff"
+    },
+    {
+      "code": 20072,
+      "rgba": "646464ff"
+    },
+    {
+      "code": 20086,
+      "rgba": "7b5d41ff"
+    },
+    {
+      "code": 20288,
+      "rgba": "00451aff"
+    },
+    {
+      "code": 20320,
+      "rgba": "720012ff"
+    },
+    {
+      "code": 20335,
+      "rgba": "88605eff"
+    },
+    {
+      "code": 20500,
+      "rgba": "f8f3e4ff"
+    },
+    {
+      "code": 30000,
+      "rgba": "fcfcfc80"
+    },
+    {
+      "code": 30001,
+      "rgba": "f4f4f4ff"
+    },
+    {
+      "code": 30002,
+      "rgba": "8a928dff"
+    },
+    {
+      "code": 30003,
+      "rgba": "34434dff"
+    },
+    {
+      "code": 30004,
+      "rgba": "d27744ff"
+    },
+    {
+      "code": 30005,
+      "rgba": "d7ba8cff"
+    },
+    {
+      "code": 30006,
+      "rgba": "fed557ff"
+    },
+    {
+      "code": 30007,
+      "rgba": "7c9051ff"
+    },
+    {
+      "code": 30008,
+      "rgba": "467083ff"
+    },
+    {
+      "code": 30009,
+      "rgba": "907450ff"
+    },
+    {
+      "code": 30010,
+      "rgba": "b40000ff"
+    },
+    {
+      "code": 30011,
+      "rgba": "abd9ffff"
+    },
+    {
+      "code": 30012,
+      "rgba": "d86d2cff"
+    },
+    {
+      "code": 30013,
+      "rgba": "c65127ff"
+    },
+    {
+      "code": 30014,
+      "rgba": "78fc78ff"
+    },
+    {
+      "code": 30015,
+      "rgba": "fff230ff"
+    },
+    {
+      "code": 30016,
+      "rgba": "f785b1ff"
+    },
+    {
+      "code": 30032,
+      "rgba": "afb5c7ff"
+    },
+    {
+      "code": 30033,
+      "rgba": "f45c40ff"
+    },
+    {
+      "code": 30034,
+      "rgba": "27867eff"
+    },
+    {
+      "code": 30035,
+      "rgba": "ffe371ff"
+    },
+    {
+      "code": 30037,
+      "rgba": "bd7d85ff"
+    },
+    {
+      "code": 30038,
+      "rgba": "61afffff"
+    },
+    {
+      "code": 30039,
+      "rgba": "f7ad63ff"
+    },
+    {
+      "code": 30040,
+      "rgba": "595d60ff"
+    },
+    {
+      "code": 30054,
+      "rgba": "330000ff"
+    },
+    {
+      "code": 30080,
+      "rgba": "f4f4f4ff"
+    },
+    {
+      "code": 30081,
+      "rgba": "34434dff"
+    },
+    {
+      "code": 30082,
+      "rgba": "595d60ff"
+    },
+    {
+      "code": 30083,
+      "rgba": "9c9c9cff"
+    },
+    {
+      "code": 30084,
+      "rgba": "006400ff"
+    },
+    {
+      "code": 30085,
+      "rgba": "7db538ff"
+    },
+    {
+      "code": 30086,
+      "rgba": "0057a6ff"
+    },
+    {
+      "code": 30087,
+      "rgba": "68aeceff"
+    },
+    {
+      "code": 30088,
+      "rgba": "4b0082ff"
+    },
+    {
+      "code": 30089,
+      "rgba": "8b0000ff"
+    },
+    {
+      "code": 30090,
+      "rgba": "fed557ff"
+    },
+    {
+      "code": 30091,
+      "rgba": "f7ad63ff"
+    },
+    {
+      "code": 31000,
+      "rgba": "6b5a5aff"
+    },
+    {
+      "code": 31001,
+      "rgba": "0057a6ff"
+    },
+    {
+      "code": 31002,
+      "rgba": "d9d5ccff"
+    }
+  ]
+}

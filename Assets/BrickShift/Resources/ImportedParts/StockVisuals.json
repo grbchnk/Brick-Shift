@@ -1,0 +1,1866 @@
+{
+  "parts": [
+    {
+      "kind": "Chassis",
+      "item": {
+        "id": "3035",
+        "officialName": "Plate 4 x 8",
+        "mesh": "Meshes/stock3035-0b9924b5189a",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 3.2,
+            "y": 0.16,
+            "z": 1.6
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 3.2,
+            "y": 0.16,
+            "z": 1.6
+          }
+        },
+        "dimensionsMm": {
+          "x": 64.0,
+          "y": 3.2,
+          "z": 32.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": 0.08,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 1,
+      "rebuildConnectors": true
+    },
+    {
+      "kind": "Ballast",
+      "item": {
+        "id": "3005",
+        "officialName": "Brick 1 x 1",
+        "mesh": "Meshes/stock3005-e7fb92212848",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.4,
+            "y": 0.48,
+            "z": 0.4
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.4,
+            "y": 0.48,
+            "z": 0.4
+          }
+        },
+        "dimensionsMm": {
+          "x": 8.0,
+          "y": 9.6,
+          "z": 8.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": 0.24,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": true
+    },
+    {
+      "kind": "Wheel",
+      "item": {
+        "id": "51377c02",
+        "officialName": "Wheel Centre Large Wide with 8 Spokes with Tyre 30.4 x 14",
+        "mesh": "Meshes/stock51377c02-8734ee72a9ef",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.74,
+            "y": 1.52,
+            "z": 1.52
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.74,
+            "y": 1.52,
+            "z": 1.52
+          }
+        },
+        "dimensionsMm": {
+          "x": 14.8,
+          "y": 30.4,
+          "z": 30.4
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 2,
+        "modelOrigin": {
+          "x": -0.03,
+          "y": -0.0,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": false
+    },
+    {
+      "kind": "Plate12",
+      "item": {
+        "id": "3023b",
+        "officialName": "Plate 1 x 2",
+        "mesh": "Meshes/stock3023b-a34b348396a4",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": -0.04,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 0.16,
+            "z": 0.4
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 0.24,
+            "z": 0.4
+          }
+        },
+        "dimensionsMm": {
+          "x": 16.0,
+          "y": 4.8,
+          "z": 8.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": 0.04,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 1,
+      "rebuildConnectors": false
+    },
+    {
+      "kind": "Round",
+      "item": {
+        "id": "3062b",
+        "officialName": "Brick 1 x 1 Round with Hollow Stud",
+        "mesh": "Meshes/stock3062b-ddb8f2f9cfe0",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.4,
+            "y": 0.56,
+            "z": 0.4
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.4,
+            "y": 0.56,
+            "z": 0.4
+          }
+        },
+        "dimensionsMm": {
+          "x": 8.0,
+          "y": 11.2,
+          "z": 8.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": 0.2,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": false
+    },
+    {
+      "kind": "TallRound",
+      "item": {
+        "id": "3062b",
+        "officialName": "Brick 1 x 1 Round with Hollow Stud",
+        "mesh": "Meshes/stock3062b-ddb8f2f9cfe0",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.4,
+            "y": 0.56,
+            "z": 0.4
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.4,
+            "y": 0.56,
+            "z": 0.4
+          }
+        },
+        "dimensionsMm": {
+          "x": 8.0,
+          "y": 11.2,
+          "z": 8.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": 0.2,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": true
+    },
+    {
+      "kind": "Round22",
+      "item": {
+        "id": "3941",
+        "officialName": "Brick 2 x 2 Round without Reinforcement",
+        "mesh": "Meshes/stock3941-4ae0848e76d6",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.80002,
+            "y": 0.56,
+            "z": 0.80002
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.80002,
+            "y": 0.56,
+            "z": 0.80002
+          }
+        },
+        "dimensionsMm": {
+          "x": 16.000404,
+          "y": 11.2,
+          "z": 16.000404
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": 0.2,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": false
+    },
+    {
+      "kind": "SideBrick",
+      "item": {
+        "id": "87087",
+        "officialName": "Brick 1 x 1 with Stud on 1 Side",
+        "mesh": "Meshes/stock87087-b6fc7abe2e19",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.4,
+            "y": 0.48,
+            "z": 0.48
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.4,
+            "y": 0.48,
+            "z": 0.48
+          }
+        },
+        "dimensionsMm": {
+          "x": 8.0,
+          "y": 9.6,
+          "z": 9.6
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": 0.24,
+          "z": -0.04
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": true
+    },
+    {
+      "kind": "SideBrick12",
+      "item": {
+        "id": "11211",
+        "officialName": "Brick 1 x 2 with Two Studs on One Side",
+        "mesh": "Meshes/stock11211-13198f5c8e78",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 0.48,
+            "z": 0.48
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 0.48,
+            "z": 0.48
+          }
+        },
+        "dimensionsMm": {
+          "x": 16.0,
+          "y": 9.6,
+          "z": 9.6
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": 0.24,
+          "z": -0.04
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": true
+    },
+    {
+      "kind": "Corner",
+      "item": {
+        "id": "2420",
+        "officialName": "Plate 2 x 2 Corner",
+        "mesh": "Meshes/stock2420-459ea3cedf9e",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": -0.04,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 0.16,
+            "z": 0.8
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 0.24,
+            "z": 0.8
+          }
+        },
+        "dimensionsMm": {
+          "x": 16.0,
+          "y": 4.8,
+          "z": 16.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.2,
+          "y": 0.04,
+          "z": 0.2
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": false
+    },
+    {
+      "kind": "Seat",
+      "item": {
+        "id": "4079",
+        "officialName": "Minifig Seat 2 x 2",
+        "mesh": "Meshes/stock4079-3cbc61e7b597",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 0.96,
+            "z": 0.9
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 0.96,
+            "z": 0.9
+          }
+        },
+        "dimensionsMm": {
+          "x": 16.0,
+          "y": 19.2,
+          "z": 18.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": -0.32,
+          "z": 0.05
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": false
+    },
+    {
+      "kind": "Axle",
+      "item": {
+        "id": "2926",
+        "officialName": "Plate 1 x 4 with 2 Wheel Pins",
+        "mesh": "Meshes/stock2926-ca9ef0a16b17",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 1.6,
+            "y": 0.16,
+            "z": 0.4
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 1.6,
+            "y": 0.16,
+            "z": 0.4
+          }
+        },
+        "dimensionsMm": {
+          "x": 32.0,
+          "y": 3.2,
+          "z": 8.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": 0.08,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": true
+    },
+    {
+      "kind": "NarrowAxle",
+      "item": {
+        "id": "4600",
+        "officialName": "Plate 2 x 2 with 2 Wheel Pins",
+        "mesh": "Meshes/stock4600-024057b8a773",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 0.16,
+            "z": 0.8
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 0.16,
+            "z": 0.8
+          }
+        },
+        "dimensionsMm": {
+          "x": 16.0,
+          "y": 3.2,
+          "z": 16.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": 0.08,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": true
+    },
+    {
+      "kind": "SmallWheel",
+      "item": {
+        "id": "18976c01",
+        "officialName": "Wheel Rim 11 x 18 with Vented Disc Brake with Tyre 11.2/ 28 x 17.6 Intermediate",
+        "mesh": "Meshes/stock18976c01-a33d3565554b",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.6,
+            "y": 1.2,
+            "z": 1.2
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.6,
+            "y": 1.2,
+            "z": 1.2
+          }
+        },
+        "dimensionsMm": {
+          "x": 12.0,
+          "y": 24.0,
+          "z": 24.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 2,
+        "modelOrigin": {
+          "x": -0.02,
+          "y": -0.0,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": false
+    },
+    {
+      "kind": "OffroadWheel",
+      "item": {
+        "id": "56145c01",
+        "officialName": "Wheel Rim 20 x 30, 6 Spokes, Ribs with Tyre 43.2 x 26 Balloon Small",
+        "mesh": "Meshes/stock56145c01-5db4f6eea596",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 1.32,
+            "y": 2.160035,
+            "z": 2.160035
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 1.32,
+            "y": 2.160035,
+            "z": 2.160035
+          }
+        },
+        "dimensionsMm": {
+          "x": 26.4,
+          "y": 43.200705,
+          "z": 43.200705
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 2,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": false
+    },
+    {
+      "kind": "SlickWheel",
+      "item": {
+        "id": "55981c05",
+        "officialName": "Wheel Rim 14 x 18 with Holes on Both Sides with Tyre 14/ 26 x 18 Shallow Staggered Treads with Middle Band",
+        "mesh": "Meshes/stock55981c05-444e546934a4",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 1.2,
+            "z": 1.2
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 1.2,
+            "z": 1.2
+          }
+        },
+        "dimensionsMm": {
+          "x": 16.0,
+          "y": 24.0,
+          "z": 24.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 2,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": false
+    },
+    {
+      "kind": "GravelWheel",
+      "item": {
+        "id": "55981c03",
+        "officialName": "Wheel Rim 14 x 18 with Holes on Both Sides with Tyre 14/ 54 x 15 VR",
+        "mesh": "Meshes/stock55981c03-afacd84f26f3",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 1.52,
+            "z": 1.52
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 1.52,
+            "z": 1.52
+          }
+        },
+        "dimensionsMm": {
+          "x": 16.0,
+          "y": 30.4,
+          "z": 30.4
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 2,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": false
+    },
+    {
+      "kind": "LightAxle",
+      "item": {
+        "id": "2926",
+        "officialName": "Plate 1 x 4 with 2 Wheel Pins",
+        "mesh": "Meshes/stock2926-ca9ef0a16b17",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 1.6,
+            "y": 0.16,
+            "z": 0.4
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 1.6,
+            "y": 0.16,
+            "z": 0.4
+          }
+        },
+        "dimensionsMm": {
+          "x": 32.0,
+          "y": 3.2,
+          "z": 8.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": 0.08,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": true
+    },
+    {
+      "kind": "PowerAxle",
+      "item": {
+        "id": "6157",
+        "officialName": "Plate 2 x 2 with 2 Wheel Pins Extended without Wishbones",
+        "mesh": "Meshes/stock6157-ee844f2f5408",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 1.28,
+            "y": 0.32,
+            "z": 0.8
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 1.28,
+            "y": 0.32,
+            "z": 0.8
+          }
+        },
+        "dimensionsMm": {
+          "x": 25.6,
+          "y": 6.4,
+          "z": 16.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": 0.16,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": true
+    },
+    {
+      "kind": "RoundPlate11",
+      "item": {
+        "id": "6141",
+        "officialName": "Plate 1 x 1 Round",
+        "mesh": "Meshes/stock6141-09802a4cc0e6",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": -0.04,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.4,
+            "y": 0.16,
+            "z": 0.4
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.4,
+            "y": 0.24,
+            "z": 0.4
+          }
+        },
+        "dimensionsMm": {
+          "x": 8.0,
+          "y": 4.8,
+          "z": 8.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": 0.04,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": false
+    },
+    {
+      "kind": "RoundPlate22",
+      "item": {
+        "id": "4032a",
+        "officialName": "Plate 2 x 2 Round with Axlehole",
+        "mesh": "Meshes/stock4032a-c8f2121b000c",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.800021,
+            "y": 0.24,
+            "z": 0.800021
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.800021,
+            "y": 0.24,
+            "z": 0.800021
+          }
+        },
+        "dimensionsMm": {
+          "x": 16.000421,
+          "y": 4.8,
+          "z": 16.000421
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": 0.04,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": false
+    },
+    {
+      "kind": "MicroSlick",
+      "item": {
+        "id": "74967c01",
+        "officialName": "Wheel Rim 8 x 8 Notched Hole, Reinforced Back with Tyre 8/ 40 x 8 Slick Smooth",
+        "mesh": "Meshes/stock74967c01-eaff67b3b979",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.4,
+            "y": 0.72,
+            "z": 0.72
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.4,
+            "y": 0.72,
+            "z": 0.72
+          }
+        },
+        "dimensionsMm": {
+          "x": 8.0,
+          "y": 14.4,
+          "z": 14.4
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 2,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": false
+    },
+    {
+      "kind": "ClassicWheel",
+      "item": {
+        "id": "6014bc01",
+        "officialName": "Wheel Rim 12 x 11 with Notched Hole with Tyre 12/ 40 x 11 Wide",
+        "mesh": "Meshes/stock6014bc01-63a827005afc",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.56,
+            "y": 1.0,
+            "z": 1.0
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.56,
+            "y": 1.0,
+            "z": 1.0
+          }
+        },
+        "dimensionsMm": {
+          "x": 11.2,
+          "y": 20.000008,
+          "z": 20.000002
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 2,
+        "modelOrigin": {
+          "x": 0.12,
+          "y": -0.0,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": false
+    },
+    {
+      "kind": "BareRim",
+      "item": {
+        "id": "6014b",
+        "officialName": "Wheel Rim 12 x 11 with Notched Hole",
+        "mesh": "Meshes/stock6014b-69c437d2ecb2",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.56,
+            "y": 0.520013,
+            "z": 0.520013
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.56,
+            "y": 0.520013,
+            "z": 0.520013
+          }
+        },
+        "dimensionsMm": {
+          "x": 11.2,
+          "y": 10.400261,
+          "z": 10.400261
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 2,
+        "modelOrigin": {
+          "x": 0.12,
+          "y": -0.0,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": false
+    },
+    {
+      "kind": "SmallWagonWheel",
+      "item": {
+        "id": "2470",
+        "officialName": "Wheel 2.8 x 27 with 8 Spokes",
+        "mesh": "Meshes/stock2470-343f6116dd46",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.4,
+            "y": 1.36,
+            "z": 1.36
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.4,
+            "y": 1.36,
+            "z": 1.36
+          }
+        },
+        "dimensionsMm": {
+          "x": 8.0,
+          "y": 27.2,
+          "z": 27.2
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 2,
+        "modelOrigin": {
+          "x": 0.04,
+          "y": -0.0,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": false
+    },
+    {
+      "kind": "LargeWagonWheel",
+      "item": {
+        "id": "4489a",
+        "officialName": "Wheel 2.8 x 34 with 8 Spokes with Round Hole for Wheel Holding Pin",
+        "mesh": "Meshes/stock4489a-e177f687cc98",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.4,
+            "y": 1.68,
+            "z": 1.68
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.4,
+            "y": 1.68,
+            "z": 1.68
+          }
+        },
+        "dimensionsMm": {
+          "x": 8.0,
+          "y": 33.6,
+          "z": 33.6
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 2,
+        "modelOrigin": {
+          "x": 0.04,
+          "y": -0.0,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": false
+    },
+    {
+      "kind": "SingleHolder12",
+      "item": {
+        "id": "21445",
+        "officialName": "Plate 1 x 2 with 1 Wheel Pin",
+        "mesh": "Meshes/stock21445-e81e9073385f",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": -0.04,
+            "z": -0.12
+          },
+          "size": {
+            "x": 0.8,
+            "y": 0.199843,
+            "z": 0.44
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 0.279843,
+            "z": 0.68
+          }
+        },
+        "dimensionsMm": {
+          "x": 16.0,
+          "y": 5.59685,
+          "z": 13.6
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": 0.059921,
+          "z": -0.14
+        }
+      },
+      "quarterTurns": 1,
+      "rebuildConnectors": false
+    },
+    {
+      "kind": "SingleHolder22",
+      "item": {
+        "id": "4488",
+        "officialName": "Plate 2 x 2 with 1 Wheel Pin",
+        "mesh": "Meshes/stock4488-b5bef0cc90d1",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.84,
+            "y": 0.32,
+            "z": 0.8
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.84,
+            "y": 0.32,
+            "z": 0.8
+          }
+        },
+        "dimensionsMm": {
+          "x": 16.8,
+          "y": 6.4,
+          "z": 16.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.02,
+          "y": 0.16,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": true
+    },
+    {
+      "kind": "TwinHolder22",
+      "item": {
+        "id": "4600",
+        "officialName": "Plate 2 x 2 with 2 Wheel Pins",
+        "mesh": "Meshes/stock4600-024057b8a773",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 0.16,
+            "z": 0.8
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 0.16,
+            "z": 0.8
+          }
+        },
+        "dimensionsMm": {
+          "x": 16.0,
+          "y": 3.2,
+          "z": 16.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": 0.08,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": true
+    },
+    {
+      "kind": "TwinHolder14",
+      "item": {
+        "id": "2926",
+        "officialName": "Plate 1 x 4 with 2 Wheel Pins",
+        "mesh": "Meshes/stock2926-ca9ef0a16b17",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 1.6,
+            "y": 0.16,
+            "z": 0.4
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 1.6,
+            "y": 0.16,
+            "z": 0.4
+          }
+        },
+        "dimensionsMm": {
+          "x": 32.0,
+          "y": 3.2,
+          "z": 8.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": 0.08,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": true
+    },
+    {
+      "kind": "CompactMotorAxle",
+      "item": {
+        "id": "4600",
+        "officialName": "Plate 2 x 2 with 2 Wheel Pins",
+        "mesh": "Meshes/stock4600-024057b8a773",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 0.16,
+            "z": 0.8
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 0.16,
+            "z": 0.8
+          }
+        },
+        "dimensionsMm": {
+          "x": 16.0,
+          "y": 3.2,
+          "z": 16.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": 0.08,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": true
+    },
+    {
+      "kind": "SprintAxle",
+      "item": {
+        "id": "2926",
+        "officialName": "Plate 1 x 4 with 2 Wheel Pins",
+        "mesh": "Meshes/stock2926-ca9ef0a16b17",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 1.6,
+            "y": 0.16,
+            "z": 0.4
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 1.6,
+            "y": 0.16,
+            "z": 0.4
+          }
+        },
+        "dimensionsMm": {
+          "x": 32.0,
+          "y": 3.2,
+          "z": 8.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": 0.08,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": true
+    },
+    {
+      "kind": "SingleBrickHolder22",
+      "item": {
+        "id": "4488",
+        "officialName": "Plate 2 x 2 with 1 Wheel Pin",
+        "mesh": "Meshes/stock4488-b5bef0cc90d1",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.84,
+            "y": 0.32,
+            "z": 0.8
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.84,
+            "y": 0.32,
+            "z": 0.8
+          }
+        },
+        "dimensionsMm": {
+          "x": 16.8,
+          "y": 6.4,
+          "z": 16.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.02,
+          "y": 0.16,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": true
+    },
+    {
+      "kind": "GentleAxle14",
+      "item": {
+        "id": "2926",
+        "officialName": "Plate 1 x 4 with 2 Wheel Pins",
+        "mesh": "Meshes/stock2926-ca9ef0a16b17",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 1.6,
+            "y": 0.16,
+            "z": 0.4
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 1.6,
+            "y": 0.16,
+            "z": 0.4
+          }
+        },
+        "dimensionsMm": {
+          "x": 32.0,
+          "y": 3.2,
+          "z": 8.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": 0.08,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": true
+    },
+    {
+      "kind": "GentleAxle12",
+      "item": {
+        "id": "4600",
+        "officialName": "Plate 2 x 2 with 2 Wheel Pins",
+        "mesh": "Meshes/stock4600-024057b8a773",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 0.16,
+            "z": 0.8
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 0.16,
+            "z": 0.8
+          }
+        },
+        "dimensionsMm": {
+          "x": 16.0,
+          "y": 3.2,
+          "z": 16.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": 0.08,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": true
+    },
+    {
+      "kind": "Curved12",
+      "item": {
+        "id": "11477",
+        "officialName": "Slope Brick Curved 2 x 1",
+        "mesh": "Meshes/stock11477-8142f07fa2de",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.4,
+            "y": 0.320001,
+            "z": 0.8
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.4,
+            "y": 0.320001,
+            "z": 0.8
+          }
+        },
+        "dimensionsMm": {
+          "x": 8.0,
+          "y": 6.400024,
+          "z": 16.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": -0.160001,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": false
+    },
+    {
+      "kind": "Curved22",
+      "item": {
+        "id": "15068",
+        "officialName": "Slope Brick Curved 2 x 2 x 0.667",
+        "mesh": "Meshes/stock15068-009a22307573",
+        "rgba": "00000000",
+        "bounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 0.320001,
+            "z": 0.8
+          }
+        },
+        "visualBounds": {
+          "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "size": {
+            "x": 0.8,
+            "y": 0.320001,
+            "z": 0.8
+          }
+        },
+        "dimensionsMm": {
+          "x": 16.0,
+          "y": 6.400024,
+          "z": 16.0
+        },
+        "massSource": "estimate",
+        "modelFrame": true,
+        "modelAxis": 0,
+        "modelOrigin": {
+          "x": -0.0,
+          "y": -0.160001,
+          "z": -0.0
+        }
+      },
+      "quarterTurns": 0,
+      "rebuildConnectors": false
+    }
+  ],
+  "stud": {
+    "id": "stud",
+    "officialName": "Stud",
+    "mesh": "Meshes/stockstud-10c9570328b2",
+    "rgba": "00000000",
+    "bounds": {
+      "center": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "size": {
+        "x": 0.24,
+        "y": 0.08,
+        "z": 0.24
+      }
+    },
+    "visualBounds": {
+      "center": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "size": {
+        "x": 0.24,
+        "y": 0.08,
+        "z": 0.24
+      }
+    },
+    "dimensionsMm": {
+      "x": 4.8,
+      "y": 1.6,
+      "z": 4.8
+    },
+    "massSource": "estimate",
+    "modelFrame": true,
+    "modelAxis": 0,
+    "modelOrigin": {
+      "x": -0.0,
+      "y": -0.04,
+      "z": -0.0
+    }
+  },
+  "pin": {
+    "id": "wpin",
+    "officialName": "Wheel Holding Pin",
+    "mesh": "Meshes/stockwpin-5d22e09c4782",
+    "rgba": "00000000",
+    "bounds": {
+      "center": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "size": {
+        "x": 0.168027,
+        "y": 0.24,
+        "z": 0.173338
+      }
+    },
+    "visualBounds": {
+      "center": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "size": {
+        "x": 0.168027,
+        "y": 0.24,
+        "z": 0.173338
+      }
+    },
+    "dimensionsMm": {
+      "x": 3.360536,
+      "y": 4.8,
+      "z": 3.466755
+    },
+    "massSource": "estimate",
+    "modelFrame": true,
+    "modelAxis": 0,
+    "modelOrigin": {
+      "x": -0.0,
+      "y": -0.12,
+      "z": -0.0
+    }
+  }
+}

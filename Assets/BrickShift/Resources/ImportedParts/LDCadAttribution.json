@@ -1,0 +1,4612 @@
+{
+  "source": "https://github.com/RolandMelkert/LDCadShadowLibrary",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "archiveSha256": "1ee3963fa3f2a7ebde03d0fdba41b13efb5ad037ddfd82a5ee2190a2453c01fd",
+  "changes": "Adapted snapping data for Brick Shift. Adapted snapping dataset is licensed CC BY-SA 4.0.",
+  "parts": {
+    "11208": [
+      "parts/11208.dat"
+    ],
+    "11208c01": [
+      "parts/11208.dat"
+    ],
+    "11212": [
+      "p/stud.dat",
+      "parts/11212.dat"
+    ],
+    "11215": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/s/79180s01.dat"
+    ],
+    "11290": [
+      "p/connhol3.dat",
+      "p/stud2.dat",
+      "parts/11290.dat"
+    ],
+    "11301": [
+      "p/stud2.dat",
+      "p/stud2a.dat",
+      "parts/11301.dat"
+    ],
+    "11477": [
+      "parts/s/11477s01.dat"
+    ],
+    "12939": [
+      "p/stud.dat",
+      "parts/12939.dat"
+    ],
+    "13269": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/13269.dat"
+    ],
+    "13547": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/13547.dat"
+    ],
+    "13548": [
+      "p/stud.dat",
+      "parts/s/13548s01.dat"
+    ],
+    "13760": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/s/6567s02.dat"
+    ],
+    "13760c01": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/s/6567s02.dat"
+    ],
+    "13760c02": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/s/6567s02.dat"
+    ],
+    "13965": [
+      "p/stud.dat",
+      "parts/13965.dat"
+    ],
+    "14395": [
+      "p/stud.dat",
+      "parts/14395.dat"
+    ],
+    "14520": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/14520.dat"
+    ],
+    "14707": [
+      "p/stud.dat",
+      "parts/14707.dat"
+    ],
+    "14716": [
+      "p/stud.dat",
+      "parts/14716.dat"
+    ],
+    "15068": [
+      "p/stud3.dat",
+      "parts/s/15068s01.dat"
+    ],
+    "15254": [
+      "p/stud.dat",
+      "parts/15254.dat"
+    ],
+    "15571": [
+      "parts/15571.dat"
+    ],
+    "15625": [
+      "p/stud.dat",
+      "parts/s/15625s01.dat"
+    ],
+    "15672": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/15672.dat"
+    ],
+    "16477": [
+      "p/connhole.dat",
+      "p/stud.dat",
+      "p/stud2.dat",
+      "parts/16477.dat"
+    ],
+    "16577": [
+      "p/stud.dat",
+      "parts/16577.dat"
+    ],
+    "17454": [
+      "p/stud2.dat",
+      "p/stud3.dat"
+    ],
+    "17454c01": [
+      "p/stud2.dat",
+      "p/stud3.dat"
+    ],
+    "17454c02": [
+      "p/stud2.dat",
+      "p/stud3.dat"
+    ],
+    "1846": [
+      "p/stud.dat",
+      "p/stud3.dat"
+    ],
+    "18653": [
+      "p/stud.dat",
+      "parts/18653.dat"
+    ],
+    "18671": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/18671.dat",
+      "parts/s/18671s01.dat"
+    ],
+    "1874": [
+      "p/stud.dat"
+    ],
+    "18759": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/18759.dat"
+    ],
+    "18838": [
+      "p/stud.dat",
+      "parts/18838.dat"
+    ],
+    "18892": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "p/wpin.dat",
+      "p/wpin2.dat",
+      "parts/18892.dat"
+    ],
+    "18972": [
+      "p/stud.dat",
+      "parts/18972.dat"
+    ],
+    "18973": [
+      "p/stud.dat",
+      "parts/18973.dat",
+      "parts/s/18973s01.dat"
+    ],
+    "18974": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "parts/18974.dat"
+    ],
+    "18986": [
+      "p/stud2.dat"
+    ],
+    "19063": [
+      "p/stud2a.dat",
+      "p/stud3.dat",
+      "parts/s/30613s01.dat"
+    ],
+    "20309": [
+      "p/stud3.dat",
+      "parts/20309.dat"
+    ],
+    "20455": [
+      "p/axl3hol8.dat",
+      "p/stud2.dat"
+    ],
+    "20684": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/20684.dat"
+    ],
+    "2145": [
+      "p/stud2a.dat",
+      "parts/2145.dat"
+    ],
+    "21849": [
+      "p/stud2.dat",
+      "parts/s/21849s01.dat"
+    ],
+    "22388": [
+      "parts/22388.dat"
+    ],
+    "22483": [
+      "parts/22483.dat"
+    ],
+    "22889": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/22889.dat"
+    ],
+    "2310": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/2310.dat"
+    ],
+    "2337": [
+      "p/stud.dat",
+      "parts/2337.dat"
+    ],
+    "2339": [
+      "p/stud.dat",
+      "parts/2339.dat"
+    ],
+    "2341": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/s/2341s01.dat"
+    ],
+    "2352": [
+      "p/stud2.dat",
+      "parts/2352.dat"
+    ],
+    "2356": [
+      "p/stud.dat",
+      "parts/2356.dat"
+    ],
+    "2377": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/2377.dat"
+    ],
+    "23800c01": [
+      "p/connhole.dat",
+      "p/stud2.dat",
+      "parts/23800.dat"
+    ],
+    "23949": [
+      "p/stud.dat",
+      "parts/23949.dat"
+    ],
+    "24054": [
+      "p/stud2.dat",
+      "parts/24054.dat"
+    ],
+    "24055": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "p/wpin.dat",
+      "p/wpin2.dat",
+      "parts/24055.dat"
+    ],
+    "24151": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/24151.dat"
+    ],
+    "2418a": [
+      "p/stud.dat",
+      "parts/s/2418s01.dat"
+    ],
+    "2418b": [
+      "p/axlehole.dat",
+      "p/stud.dat",
+      "parts/s/2418s01.dat"
+    ],
+    "24201": [
+      "p/stud2a.dat"
+    ],
+    "2422": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "parts/2422.dat"
+    ],
+    "24248": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/24248.dat"
+    ],
+    "24309": [
+      "parts/s/24309s01.dat"
+    ],
+    "2431": [
+      "p/stud3.dat",
+      "parts/s/2431s01.dat"
+    ],
+    "24326": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "p/wpin.dat",
+      "parts/24326.dat"
+    ],
+    "2436a": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/2436a.dat"
+    ],
+    "2436b": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/2436a.dat",
+      "parts/2436b.dat"
+    ],
+    "2437": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/2437.dat"
+    ],
+    "2445": [
+      "p/stud.dat",
+      "parts/2445.dat"
+    ],
+    "2449": [
+      "p/stud2.dat",
+      "parts/2449.dat"
+    ],
+    "2456": [
+      "p/stud.dat",
+      "parts/2456.dat"
+    ],
+    "2465": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/s/2465s01.dat"
+    ],
+    "2483": [
+      "parts/s/2483s01.dat"
+    ],
+    "2493a": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/s/2493s01.dat"
+    ],
+    "2493b": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/s/2493s01.dat"
+    ],
+    "2513": [
+      "p/stud.dat",
+      "parts/s/2513s01.dat"
+    ],
+    "2554": [
+      "p/stud2.dat",
+      "parts/2554.dat"
+    ],
+    "2634c01": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/s/2634s01.dat"
+    ],
+    "2634c02": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/s/2634s01.dat"
+    ],
+    "2657": [
+      "p/stud2a.dat",
+      "parts/2657.dat"
+    ],
+    "26603": [
+      "parts/s/26603s01.dat"
+    ],
+    "27165": [
+      "p/stud.dat",
+      "parts/s/27165s01.dat"
+    ],
+    "281": [
+      "p/stud3.dat",
+      "parts/281.dat"
+    ],
+    "28192": [
+      "parts/s/28192s01.dat"
+    ],
+    "2826": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/2826.dat"
+    ],
+    "28326": [
+      "p/stud.dat",
+      "parts/28326.dat"
+    ],
+    "28327": [
+      "p/stud2.dat",
+      "parts/28327.dat"
+    ],
+    "2875": [
+      "p/stud.dat",
+      "parts/2875.dat"
+    ],
+    "2876": [
+      "p/stud.dat",
+      "parts/2876.dat"
+    ],
+    "28802": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/28802.dat"
+    ],
+    "28964": [
+      "p/stud.dat",
+      "parts/s/6087s01.dat"
+    ],
+    "28974a": [
+      "p/stud2.dat"
+    ],
+    "29119": [
+      "parts/29120.dat"
+    ],
+    "29120": [
+      "parts/29120.dat"
+    ],
+    "2937": [
+      "p/stud2.dat",
+      "p/stud2a.dat"
+    ],
+    "3001": [
+      "p/stud.dat",
+      "parts/s/3001s01.dat"
+    ],
+    "3002": [
+      "p/stud.dat",
+      "parts/s/3002s01.dat"
+    ],
+    "30027a": [
+      "parts/30027a.dat",
+      "parts/4624.dat",
+      "parts/s/30027s01.dat"
+    ],
+    "30027ac01": [
+      "parts/30027a.dat",
+      "parts/4624.dat",
+      "parts/s/30027s01.dat"
+    ],
+    "3003": [
+      "p/stud.dat",
+      "parts/3003.dat",
+      "parts/s/3003s01.dat",
+      "parts/s/3003s02.dat"
+    ],
+    "3004": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/3004.dat",
+      "parts/s/3004s01.dat"
+    ],
+    "30044": [
+      "p/stud2a.dat",
+      "parts/30044.dat"
+    ],
+    "3005": [
+      "p/stud.dat",
+      "parts/s/3005s01.dat"
+    ],
+    "3006": [
+      "p/stud.dat",
+      "parts/3006.dat"
+    ],
+    "3007": [
+      "p/stud.dat",
+      "parts/s/3007s01.dat"
+    ],
+    "30072": [
+      "p/stud.dat",
+      "parts/30072.dat"
+    ],
+    "30073": [
+      "p/stud2.dat",
+      "parts/s/30073s01.dat"
+    ],
+    "30074": [
+      "p/stud2.dat",
+      "parts/s/30073s01.dat"
+    ],
+    "3008": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/s/3008s01.dat"
+    ],
+    "3009": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/s/3009s01.dat"
+    ],
+    "30099": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/30099.dat"
+    ],
+    "3010": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/s/3010s01.dat"
+    ],
+    "30144": [
+      "p/stud.dat",
+      "parts/30144.dat"
+    ],
+    "30145": [
+      "p/stud.dat",
+      "parts/30145.dat"
+    ],
+    "30179": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/30179.dat"
+    ],
+    "30180": [
+      "p/stud.dat",
+      "parts/s/30180s01.dat"
+    ],
+    "30182": [
+      "p/stud.dat",
+      "parts/30182.dat"
+    ],
+    "30183": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/30183.dat"
+    ],
+    "30185": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/30185.dat"
+    ],
+    "30185c01": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/30185.dat"
+    ],
+    "30185c02": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/30185.dat"
+    ],
+    "30185c03": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/30185.dat"
+    ],
+    "30185c04": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/30185.dat"
+    ],
+    "30185c05": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/30185.dat"
+    ],
+    "3020": [
+      "p/stud.dat",
+      "parts/3020.dat"
+    ],
+    "30209": [
+      "p/axlehol5.dat",
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "p/stud3.dat",
+      "parts/30209.dat"
+    ],
+    "3021": [
+      "p/stud.dat",
+      "parts/3021.dat"
+    ],
+    "3022": [
+      "p/stud.dat",
+      "parts/3022.dat"
+    ],
+    "30223": [
+      "p/stud2.dat"
+    ],
+    "3024": [
+      "p/stud.dat",
+      "parts/3024.dat",
+      "parts/s/3024s01.dat"
+    ],
+    "30249": [
+      "p/stud2.dat",
+      "p/stud2a.dat",
+      "parts/s/30249s01.dat"
+    ],
+    "30250": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/30250.dat",
+      "parts/s/30250s01.dat"
+    ],
+    "30251": [
+      "p/stud2.dat",
+      "parts/30251.dat"
+    ],
+    "3026": [
+      "p/stud.dat",
+      "parts/3026.dat"
+    ],
+    "30263": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/30263.dat"
+    ],
+    "3027": [
+      "p/stud.dat",
+      "parts/3027.dat"
+    ],
+    "30272": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "p/stud3.dat",
+      "parts/30272.dat"
+    ],
+    "3028": [
+      "p/stud.dat",
+      "parts/3028.dat"
+    ],
+    "30283": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/30283.dat"
+    ],
+    "3029": [
+      "p/stud.dat",
+      "parts/3029.dat"
+    ],
+    "30296": [
+      "p/stud.dat",
+      "parts/s/30296s01.dat",
+      "parts/s/30296s02.dat"
+    ],
+    "3030": [
+      "p/stud.dat",
+      "parts/3030.dat"
+    ],
+    "3031": [
+      "p/stud.dat",
+      "parts/3031.dat"
+    ],
+    "3032": [
+      "p/stud.dat",
+      "parts/3032.dat"
+    ],
+    "3033": [
+      "p/stud.dat",
+      "parts/3033.dat"
+    ],
+    "3034": [
+      "p/stud.dat",
+      "parts/3034.dat"
+    ],
+    "3036": [
+      "p/stud.dat",
+      "parts/3036.dat"
+    ],
+    "30363": [
+      "p/stud.dat",
+      "parts/s/30363s01.dat"
+    ],
+    "30366": [
+      "p/stud2.dat",
+      "parts/s/30366s01.dat"
+    ],
+    "3037": [
+      "p/stud.dat",
+      "parts/s/3037s01.dat"
+    ],
+    "30373": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/30373.dat"
+    ],
+    "3038": [
+      "p/stud.dat",
+      "parts/3038.dat",
+      "parts/s/3038s01.dat"
+    ],
+    "30384": [
+      "parts/s/30384s02.dat"
+    ],
+    "3039": [
+      "p/stud.dat",
+      "parts/s/3039s01.dat"
+    ],
+    "30390": [
+      "p/axlehole.dat",
+      "p/connect.dat",
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/30390.dat"
+    ],
+    "3040b": [
+      "p/stud.dat",
+      "parts/s/3040s01.dat"
+    ],
+    "3041": [
+      "parts/3041.dat",
+      "parts/s/3041s01.dat"
+    ],
+    "3042": [
+      "parts/3042.dat"
+    ],
+    "3043": [
+      "parts/3043.dat"
+    ],
+    "3044a": [
+      "parts/3044a.dat"
+    ],
+    "3044b": [
+      "parts/s/3044bs01.dat"
+    ],
+    "3044c": [
+      "parts/3044c.dat"
+    ],
+    "3045": [
+      "p/stud.dat",
+      "parts/3045.dat"
+    ],
+    "3046": [
+      "p/stud.dat",
+      "parts/3046.dat"
+    ],
+    "30485": [
+      "p/stud.dat",
+      "parts/s/30485s01.dat"
+    ],
+    "3048b": [
+      "parts/3048a.dat",
+      "parts/3048b.dat"
+    ],
+    "3049a": [
+      "parts/3049a.dat"
+    ],
+    "3049b": [
+      "parts/3049b.dat"
+    ],
+    "3049c": [
+      "parts/3049c.dat"
+    ],
+    "3049d": [
+      "parts/3049d.dat"
+    ],
+    "30528": [
+      "p/connhole.dat",
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/30528.dat"
+    ],
+    "30536": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/30536.dat"
+    ],
+    "30601": [
+      "parts/30601.dat"
+    ],
+    "30602": [
+      "parts/30602.dat"
+    ],
+    "30613": [
+      "p/stud2a.dat",
+      "p/stud3.dat",
+      "parts/s/30613s01.dat"
+    ],
+    "3068b": [
+      "parts/s/3068bs01.dat"
+    ],
+    "3069b": [
+      "parts/s/3069bs01.dat"
+    ],
+    "3070b": [
+      "parts/3070b.dat",
+      "parts/s/3070bs01.dat"
+    ],
+    "30741": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/s/62576s01.dat"
+    ],
+    "3081ac01": [
+      "p/stud.dat",
+      "parts/3081a.dat"
+    ],
+    "3081bc01": [
+      "p/stud2.dat",
+      "parts/3081b.dat"
+    ],
+    "3081cc01": [
+      "p/stud2.dat",
+      "parts/3081c.dat"
+    ],
+    "30841": [
+      "p/stud.dat",
+      "parts/s/30841s01.dat"
+    ],
+    "3087ac01": [
+      "p/stud.dat",
+      "parts/3087a.dat"
+    ],
+    "3087bc01": [
+      "p/stud2.dat",
+      "parts/3087b.dat"
+    ],
+    "3087c": [
+      "p/stud2.dat",
+      "parts/3087c.dat"
+    ],
+    "3087cc01": [
+      "p/stud2.dat",
+      "parts/3087c.dat"
+    ],
+    "3188": [
+      "p/stud.dat",
+      "parts/3188.dat"
+    ],
+    "3189": [
+      "p/stud.dat",
+      "parts/3189.dat"
+    ],
+    "3190": [
+      "p/stud.dat",
+      "parts/s/3191s01.dat"
+    ],
+    "3191": [
+      "p/stud.dat",
+      "parts/s/3191s01.dat"
+    ],
+    "3192a": [
+      "p/stud.dat",
+      "parts/s/3193as01.dat"
+    ],
+    "3193a": [
+      "p/stud.dat",
+      "parts/s/3193as01.dat"
+    ],
+    "3194": [
+      "p/stud.dat",
+      "parts/s/3195s01.dat"
+    ],
+    "3195": [
+      "p/stud.dat",
+      "parts/s/3195s01.dat"
+    ],
+    "32083": [
+      "p/stud.dat",
+      "parts/32083.dat"
+    ],
+    "3245a": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/3245a.dat"
+    ],
+    "32739": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/32739.dat"
+    ],
+    "32802": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "p/stud3.dat",
+      "parts/32802.dat"
+    ],
+    "32803": [
+      "p/stud2a.dat"
+    ],
+    "3297": [
+      "p/stud.dat",
+      "parts/s/3297s01.dat"
+    ],
+    "3298": [
+      "p/stud.dat",
+      "parts/s/3298s01.dat"
+    ],
+    "3299": [
+      "parts/3299.dat"
+    ],
+    "3300": [
+      "parts/3300.dat"
+    ],
+    "3307": [
+      "p/stud.dat",
+      "parts/3307.dat"
+    ],
+    "3308a": [
+      "p/stud.dat",
+      "parts/s/3308as01.dat"
+    ],
+    "3383": [
+      "p/stud.dat"
+    ],
+    "3384": [
+      "p/stud.dat"
+    ],
+    "3387": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "p/stud3.dat"
+    ],
+    "3417": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/3417.dat",
+      "parts/s/42205s01.dat"
+    ],
+    "34337": [
+      "parts/34337.dat"
+    ],
+    "3455": [
+      "p/stud.dat",
+      "parts/3455.dat"
+    ],
+    "3456": [
+      "p/stud.dat",
+      "parts/3456.dat"
+    ],
+    "3460": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/3460.dat"
+    ],
+    "35464": [
+      "parts/35464.dat"
+    ],
+    "3572": [
+      "p/stud.dat",
+      "parts/3572.dat"
+    ],
+    "3573": [
+      "parts/3573.dat"
+    ],
+    "35789": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/35789.dat"
+    ],
+    "3579": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/3579.dat"
+    ],
+    "3622": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/s/3622s01.dat"
+    ],
+    "3623": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/3623.dat",
+      "parts/s/3623s01.dat"
+    ],
+    "3659": [
+      "p/stud.dat",
+      "parts/3659.dat"
+    ],
+    "3660b": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/s/3660bs01.dat"
+    ],
+    "3665a": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/s/3665as01.dat"
+    ],
+    "3665b": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/s/3665bs01.dat"
+    ],
+    "3666": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/3666.dat"
+    ],
+    "3675": [
+      "p/stud.dat",
+      "parts/3675.dat"
+    ],
+    "3676": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/3676.dat"
+    ],
+    "3678a": [
+      "p/stud.dat",
+      "parts/s/3678as01.dat"
+    ],
+    "3678b": [
+      "p/stud.dat",
+      "parts/s/3678bs01.dat"
+    ],
+    "36840": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "parts/36840.dat"
+    ],
+    "36841": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "parts/36841.dat"
+    ],
+    "3684a": [
+      "p/stud2.dat",
+      "parts/s/3684s01.dat"
+    ],
+    "3684c": [
+      "p/stud.dat",
+      "parts/s/3684s01.dat"
+    ],
+    "3685": [
+      "p/stud2.dat",
+      "parts/3685.dat"
+    ],
+    "3688": [
+      "p/stud2a.dat",
+      "parts/3688.dat"
+    ],
+    "3710": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/3710.dat"
+    ],
+    "37383c01": [
+      "p/connect.dat",
+      "p/stud2.dat"
+    ],
+    "3747a": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "p/stud3.dat",
+      "parts/3747a.dat"
+    ],
+    "3747b": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/3747b.dat"
+    ],
+    "3754": [
+      "p/stud2.dat",
+      "p/stud2a.dat",
+      "parts/3754.dat",
+      "parts/s/3754s01.dat"
+    ],
+    "3761": [
+      "p/stud2.dat",
+      "parts/3761.dat"
+    ],
+    "3787": [
+      "p/stud.dat",
+      "parts/3022.dat",
+      "parts/3787.dat"
+    ],
+    "3788": [
+      "p/stud.dat",
+      "parts/3022.dat",
+      "parts/3788.dat"
+    ],
+    "3795": [
+      "p/stud.dat",
+      "parts/3795.dat"
+    ],
+    "3821": [
+      "p/stud.dat",
+      "parts/s/3822s01.dat"
+    ],
+    "3822": [
+      "p/stud.dat",
+      "parts/s/3822s01.dat"
+    ],
+    "3823": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/3823.dat"
+    ],
+    "3832": [
+      "p/stud.dat",
+      "parts/3832.dat"
+    ],
+    "38320": [
+      "parts/38320.dat"
+    ],
+    "3853": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/3853.dat"
+    ],
+    "38583": [
+      "p/stud2.dat",
+      "parts/38583.dat"
+    ],
+    "38585": [
+      "p/stud2.dat",
+      "parts/38585.dat"
+    ],
+    "3861a": [
+      "p/stud2.dat",
+      "parts/3861a.dat"
+    ],
+    "3861b": [
+      "p/stud2.dat",
+      "parts/3861b.dat"
+    ],
+    "3861c": [
+      "p/stud2.dat",
+      "p/stud4o.dat",
+      "parts/3861c.dat"
+    ],
+    "39266": [
+      "p/stud.dat",
+      "parts/s/39266s01.dat"
+    ],
+    "3939": [
+      "p/stud.dat",
+      "parts/s/3939s01.dat"
+    ],
+    "3956": [
+      "p/stud.dat",
+      "parts/3956.dat"
+    ],
+    "3958": [
+      "p/stud.dat",
+      "parts/3958.dat"
+    ],
+    "3995": [
+      "p/stud.dat",
+      "parts/s/3996s01.dat"
+    ],
+    "3996": [
+      "p/stud.dat",
+      "parts/s/3996s01.dat"
+    ],
+    "40066": [
+      "p/stud2.dat",
+      "p/stud2a.dat",
+      "p/stud3.dat",
+      "parts/40066.dat"
+    ],
+    "40242": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/40242.dat",
+      "parts/s/40242s02.dat"
+    ],
+    "40527": [
+      "p/stud2.dat",
+      "p/stud3.dat"
+    ],
+    "4071": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "parts/4071.dat"
+    ],
+    "4072": [
+      "parts/4072.dat"
+    ],
+    "4089": [
+      "p/stud2a.dat",
+      "parts/4089.dat"
+    ],
+    "4130": [
+      "p/stud.dat",
+      "parts/4130.dat"
+    ],
+    "4132": [
+      "p/stud.dat",
+      "parts/4132.dat"
+    ],
+    "41539": [
+      "p/stud.dat",
+      "parts/41539.dat"
+    ],
+    "4161": [
+      "p/stud.dat",
+      "parts/4161.dat",
+      "parts/s/4161s01.dat"
+    ],
+    "4162": [
+      "p/stud3.dat",
+      "parts/s/4162s01.dat"
+    ],
+    "41682": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/41682.dat"
+    ],
+    "41749": [
+      "p/stud.dat",
+      "parts/41749.dat"
+    ],
+    "41750": [
+      "p/stud.dat"
+    ],
+    "41751": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "parts/s/41751s01.dat"
+    ],
+    "4176": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/4176.dat"
+    ],
+    "41766": [
+      "p/stud.dat",
+      "parts/41766.dat"
+    ],
+    "41854": [
+      "p/stud.dat",
+      "parts/3022.dat",
+      "parts/s/41854s01.dat"
+    ],
+    "41855": [
+      "p/stud.dat",
+      "parts/s/41855s01.dat"
+    ],
+    "41881": [
+      "p/connhol3.dat",
+      "p/stud.dat",
+      "parts/41881.dat"
+    ],
+    "41883": [
+      "parts/41883.dat"
+    ],
+    "4201": [
+      "p/stud.dat",
+      "parts/4201.dat"
+    ],
+    "4202": [
+      "p/stud.dat",
+      "parts/4202.dat"
+    ],
+    "42022": [
+      "p/stud.dat",
+      "parts/s/42022s01.dat"
+    ],
+    "42023": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "p/stud3.dat",
+      "parts/42023.dat"
+    ],
+    "4204": [
+      "p/stud.dat",
+      "parts/4204.dat"
+    ],
+    "42205": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/42205.dat",
+      "parts/s/42205s01.dat"
+    ],
+    "4228": [
+      "p/stud2.dat",
+      "p/stud2a.dat",
+      "p/stud3.dat",
+      "parts/4228.dat"
+    ],
+    "42446": [
+      "p/stud2.dat",
+      "parts/42446.dat"
+    ],
+    "42509": [
+      "parts/s/42509s01.dat"
+    ],
+    "4282": [
+      "p/stud.dat",
+      "parts/4282.dat"
+    ],
+    "4284": [
+      "p/stud2.dat",
+      "parts/4284.dat"
+    ],
+    "4286": [
+      "p/stud.dat",
+      "parts/4286.dat"
+    ],
+    "4287a": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/4287a.dat"
+    ],
+    "4287b": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/4287b.dat"
+    ],
+    "4287c": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/4287c.dat"
+    ],
+    "42918": [
+      "p/stud3.dat",
+      "parts/s/42918s01.dat"
+    ],
+    "4347c01": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/4347.dat"
+    ],
+    "43708": [
+      "p/stud.dat",
+      "parts/43708.dat"
+    ],
+    "44126": [
+      "p/stud.dat",
+      "parts/44126.dat"
+    ],
+    "4445": [
+      "p/stud.dat",
+      "parts/4445.dat"
+    ],
+    "4447": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/4447.dat"
+    ],
+    "44571": [
+      "p/stud.dat",
+      "parts/44571.dat"
+    ],
+    "4460a": [
+      "p/stud2a.dat",
+      "parts/s/4460s01.dat"
+    ],
+    "4460b": [
+      "p/stud2.dat",
+      "parts/s/4460s01.dat"
+    ],
+    "4463": [
+      "parts/4463.dat"
+    ],
+    "44674": [
+      "p/stud.dat",
+      "parts/3022.dat",
+      "parts/44674.dat"
+    ],
+    "44675": [
+      "parts/44675.dat"
+    ],
+    "44728": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/44728.dat"
+    ],
+    "4477": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/4477.dat"
+    ],
+    "4486c01": [
+      "p/stud.dat",
+      "p/stud4o.dat",
+      "parts/4344.dat"
+    ],
+    "4486c02": [
+      "p/stud.dat",
+      "p/stud4o.dat",
+      "parts/4344.dat"
+    ],
+    "4490": [
+      "p/stud.dat",
+      "parts/s/4490s01.dat"
+    ],
+    "4509": [
+      "p/stud.dat",
+      "parts/4509.dat"
+    ],
+    "4515": [
+      "parts/s/4515s01.dat"
+    ],
+    "453ac01": [
+      "p/stud.dat",
+      "parts/453a.dat"
+    ],
+    "453bc01": [
+      "p/stud2.dat",
+      "parts/453b.dat"
+    ],
+    "453cc01": [
+      "p/stud2.dat",
+      "parts/453c.dat"
+    ],
+    "45406": [
+      "p/stud2.dat",
+      "parts/45406.dat"
+    ],
+    "45406c01": [
+      "p/stud2.dat",
+      "parts/45406.dat"
+    ],
+    "45406c02": [
+      "p/stud2.dat",
+      "parts/45406.dat"
+    ],
+    "45406c03": [
+      "p/stud2.dat",
+      "parts/45406.dat"
+    ],
+    "45410": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "parts/45410.dat"
+    ],
+    "45411": [
+      "p/connhol3.dat",
+      "p/connhole.dat",
+      "p/stud.dat",
+      "p/stud2.dat",
+      "parts/45411.dat"
+    ],
+    "45705": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "parts/45705.dat"
+    ],
+    "4585": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/4585.dat"
+    ],
+    "4594": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/4594.dat"
+    ],
+    "4598": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "parts/4598.dat"
+    ],
+    "4608": [
+      "p/stud2.dat",
+      "parts/4608.dat"
+    ],
+    "4624": [
+      "parts/4624.dat"
+    ],
+    "4624c01": [
+      "parts/3641.dat",
+      "parts/4624.dat"
+    ],
+    "4624c02": [
+      "parts/4624.dat"
+    ],
+    "4624c03": [
+      "parts/4624.dat"
+    ],
+    "4624c04": [
+      "parts/4624.dat"
+    ],
+    "4624c05": [
+      "parts/4624.dat"
+    ],
+    "4732": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/4732.dat"
+    ],
+    "4741": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/4741.dat"
+    ],
+    "4743": [
+      "p/stud.dat",
+      "parts/4743.dat"
+    ],
+    "47456": [
+      "p/stud.dat",
+      "parts/47456.dat"
+    ],
+    "47457": [
+      "p/stud.dat",
+      "parts/47457.dat"
+    ],
+    "47458": [
+      "p/stud3.dat",
+      "parts/47458.dat"
+    ],
+    "47506": [
+      "p/stud.dat",
+      "parts/47506.dat"
+    ],
+    "47758": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/47758.dat"
+    ],
+    "47843": [
+      "p/clh2.dat",
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/47843.dat"
+    ],
+    "47844": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/47844.dat"
+    ],
+    "47899c01": [
+      "p/stud.dat",
+      "p/stud4o.dat",
+      "parts/4343.dat",
+      "parts/4344.dat"
+    ],
+    "47899c03": [
+      "p/stud.dat",
+      "p/stud4o.dat",
+      "parts/4343.dat",
+      "parts/4344.dat"
+    ],
+    "47899c04": [
+      "p/stud.dat",
+      "p/stud4o.dat",
+      "parts/4343.dat",
+      "parts/4344.dat"
+    ],
+    "48288": [
+      "parts/s/48288s01.dat"
+    ],
+    "4854": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/4854.dat"
+    ],
+    "4857": [
+      "p/stud.dat",
+      "parts/4857.dat"
+    ],
+    "4861": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/4861.dat"
+    ],
+    "4863": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/4863.dat"
+    ],
+    "4866": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/4866.dat"
+    ],
+    "4871": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/4871.dat"
+    ],
+    "4872": [
+      "p/stud2.dat",
+      "parts/4872.dat"
+    ],
+    "49097": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/49097.dat"
+    ],
+    "49311": [
+      "p/stud.dat",
+      "parts/s/49311s01.dat"
+    ],
+    "49618": [
+      "p/stud.dat",
+      "parts/49618.dat"
+    ],
+    "5090": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "parts/5090.dat"
+    ],
+    "5093": [
+      "parts/s/5093s01.dat"
+    ],
+    "50944c01": [
+      "parts/s/50944s01.dat"
+    ],
+    "50944c02": [
+      "parts/s/50944s01.dat"
+    ],
+    "50947": [
+      "p/stud3.dat",
+      "parts/s/50947s01.dat"
+    ],
+    "50948": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/50948.dat"
+    ],
+    "5095": [
+      "parts/s/5093s01.dat"
+    ],
+    "50950": [
+      "parts/50950.dat"
+    ],
+    "50967": [
+      "p/stud.dat",
+      "parts/50967.dat"
+    ],
+    "5117": [
+      "p/stud.dat",
+      "p/stud2a.dat"
+    ],
+    "5118": [
+      "p/stud.dat",
+      "p/stud2a.dat"
+    ],
+    "5119": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "p/stud3.dat"
+    ],
+    "5120": [
+      "p/stud.dat"
+    ],
+    "51239": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/51239.dat",
+      "parts/s/42205s01.dat"
+    ],
+    "5175": [
+      "p/stud.dat",
+      "p/stud2.dat"
+    ],
+    "52031": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/52031.dat"
+    ],
+    "52038": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/52038.dat"
+    ],
+    "52501": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "p/stud3.dat",
+      "parts/52501.dat"
+    ],
+    "5258": [
+      "p/clip8.dat",
+      "p/stud2a.dat",
+      "p/stud3.dat",
+      "parts/5258.dat"
+    ],
+    "5259": [
+      "p/stud3.dat",
+      "parts/5259.dat"
+    ],
+    "5260": [
+      "p/stud3.dat",
+      "parts/5260.dat"
+    ],
+    "5404": [
+      "parts/5404.dat"
+    ],
+    "54091": [
+      "p/connhol3.dat",
+      "p/stud.dat",
+      "p/stud2.dat",
+      "p/stud2a.dat",
+      "parts/54091.dat"
+    ],
+    "54095": [
+      "p/connhol2.dat",
+      "p/stud.dat",
+      "p/stud2.dat",
+      "parts/s/54095s01.dat"
+    ],
+    "54096": [
+      "p/connhol2.dat",
+      "p/stud.dat",
+      "p/stud2.dat",
+      "parts/s/54095s01.dat",
+      "parts/s/54096s01.dat"
+    ],
+    "54200": [
+      "parts/s/54200s01.dat"
+    ],
+    "5540": [
+      "parts/s/5540s01.dat"
+    ],
+    "5712": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/5712.dat"
+    ],
+    "57894": [
+      "p/stud2.dat",
+      "parts/57894.dat"
+    ],
+    "58181": [
+      "p/stud.dat",
+      "parts/s/58181s01.dat"
+    ],
+    "58380": [
+      "p/stud2.dat",
+      "parts/s/58381s02.dat"
+    ],
+    "58381": [
+      "p/stud2.dat",
+      "parts/s/58381s02.dat"
+    ],
+    "5843": [
+      "p/stud.dat",
+      "parts/5843.dat"
+    ],
+    "5845": [
+      "p/stud.dat",
+      "parts/5845.dat",
+      "parts/s/6060s01.dat"
+    ],
+    "5850": [
+      "p/stud.dat",
+      "parts/5850.dat"
+    ],
+    "60032": [
+      "p/stud2.dat",
+      "parts/s/61345s01.dat"
+    ],
+    "6005": [
+      "p/stud.dat",
+      "parts/6005.dat"
+    ],
+    "6014a": [
+      "parts/4624.dat",
+      "parts/6014a.dat"
+    ],
+    "6014ac01": [
+      "parts/4624.dat",
+      "parts/6014a.dat"
+    ],
+    "60212": [
+      "p/stud.dat",
+      "parts/3022.dat",
+      "parts/60212.dat"
+    ],
+    "60219": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/60219.dat"
+    ],
+    "6044": [
+      "p/stud2.dat",
+      "parts/6044.dat"
+    ],
+    "60477": [
+      "p/stud.dat",
+      "parts/s/60477s01.dat"
+    ],
+    "60479": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/60479.dat"
+    ],
+    "60481a": [
+      "p/stud.dat",
+      "parts/60481a.dat",
+      "parts/s/60481as01.dat"
+    ],
+    "60481b": [
+      "p/stud.dat",
+      "parts/s/60481bs01.dat"
+    ],
+    "604ac01": [
+      "p/stud.dat",
+      "parts/604a.dat"
+    ],
+    "604bc01": [
+      "p/stud2.dat",
+      "parts/604a.dat",
+      "parts/604b.dat"
+    ],
+    "60592": [
+      "p/stud2.dat",
+      "parts/60592.dat"
+    ],
+    "60592c01": [
+      "p/stud2.dat",
+      "parts/60592.dat",
+      "parts/s/60601s01.dat"
+    ],
+    "60593": [
+      "p/stud2.dat",
+      "parts/60593.dat"
+    ],
+    "60593c01": [
+      "p/stud2.dat",
+      "parts/60593.dat"
+    ],
+    "60594": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/60594.dat"
+    ],
+    "60596": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/60596.dat"
+    ],
+    "60598": [
+      "p/stud2.dat",
+      "parts/60598.dat"
+    ],
+    "60599": [
+      "p/stud2.dat",
+      "parts/60599.dat"
+    ],
+    "6060": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/6060.dat",
+      "parts/s/6060s01.dat"
+    ],
+    "60601": [
+      "parts/s/60601s01.dat"
+    ],
+    "60616a": [
+      "p/stud2.dat",
+      "parts/60616a.dat"
+    ],
+    "60616b": [
+      "p/stud2.dat",
+      "parts/60616b.dat"
+    ],
+    "60621": [
+      "p/stud2.dat",
+      "parts/60621.dat"
+    ],
+    "60623": [
+      "p/stud2.dat",
+      "p/stud2a.dat",
+      "parts/60623.dat"
+    ],
+    "60657": [
+      "p/stud2.dat",
+      "parts/s/58381s02.dat"
+    ],
+    "60658": [
+      "p/stud2.dat",
+      "parts/s/58381s02.dat"
+    ],
+    "6070": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/6070.dat"
+    ],
+    "60797c01": [
+      "p/stud2.dat",
+      "parts/u9086.dat"
+    ],
+    "60797c02": [
+      "p/stud2.dat",
+      "parts/u9086.dat"
+    ],
+    "60797c03": [
+      "p/stud2.dat",
+      "parts/u9086.dat"
+    ],
+    "60797c04": [
+      "p/stud2.dat",
+      "parts/u9086.dat"
+    ],
+    "60806": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/60806.dat"
+    ],
+    "6084": [
+      "p/stud2.dat",
+      "parts/6084.dat"
+    ],
+    "6087": [
+      "p/stud.dat",
+      "parts/s/6087s01.dat"
+    ],
+    "6105": [
+      "p/stud2a.dat",
+      "parts/3582.dat",
+      "parts/6105.dat"
+    ],
+    "61068": [
+      "parts/s/61068s01.dat"
+    ],
+    "6108": [
+      "p/stud.dat",
+      "parts/6108.dat"
+    ],
+    "6111": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/6111.dat"
+    ],
+    "6112": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/6112.dat"
+    ],
+    "61191": [
+      "p/axlehole.dat",
+      "p/stud2.dat",
+      "parts/61191.dat"
+    ],
+    "61345": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/s/61345s01.dat"
+    ],
+    "61409b": [
+      "parts/61409.dat",
+      "parts/61409b.dat"
+    ],
+    "61484": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/61484.dat"
+    ],
+    "61487": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/61487.dat"
+    ],
+    "6152a": [
+      "p/stud2.dat",
+      "parts/6152a.dat"
+    ],
+    "6152b": [
+      "p/stud.dat"
+    ],
+    "6154": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/6154.dat"
+    ],
+    "6157": [
+      "p/stud.dat",
+      "p/wpin.dat",
+      "parts/6157.dat"
+    ],
+    "6159c01": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/6159a.dat"
+    ],
+    "6160c01": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/6160a.dat",
+      "parts/6202.dat"
+    ],
+    "6160c02": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/6160a.dat",
+      "parts/6202.dat"
+    ],
+    "6160c03": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/6160a.dat",
+      "parts/6202.dat"
+    ],
+    "6160c04": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/6160a.dat",
+      "parts/6202.dat"
+    ],
+    "61678": [
+      "parts/61678.dat",
+      "parts/s/61678s01.dat"
+    ],
+    "6182": [
+      "p/stud.dat",
+      "parts/6182.dat"
+    ],
+    "6183": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/6183.dat"
+    ],
+    "6184": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/6184.dat"
+    ],
+    "6212": [
+      "p/stud.dat",
+      "parts/6212.dat"
+    ],
+    "6213": [
+      "p/stud.dat",
+      "parts/6213.dat"
+    ],
+    "6235": [
+      "p/stud2.dat",
+      "parts/6235.dat"
+    ],
+    "62360": [
+      "parts/62360.dat",
+      "parts/s/62360s01.dat"
+    ],
+    "62361": [
+      "p/stud.dat",
+      "parts/62361.dat"
+    ],
+    "6238a": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/6238a.dat"
+    ],
+    "6238b": [
+      "p/stud2.dat",
+      "parts/6238b.dat"
+    ],
+    "62576": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/62576.dat",
+      "parts/s/62576s01.dat"
+    ],
+    "62694": [
+      "p/stud.dat",
+      "parts/s/62694s01.dat"
+    ],
+    "63864": [
+      "p/stud3.dat",
+      "parts/s/63864s01.dat"
+    ],
+    "64450": [
+      "p/stud2.dat",
+      "parts/64450.dat"
+    ],
+    "64453": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/64453.dat"
+    ],
+    "64570": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "parts/64570.dat"
+    ],
+    "645ac01": [
+      "p/stud.dat"
+    ],
+    "645bc01": [
+      "p/stud2.dat"
+    ],
+    "645cc01": [
+      "p/stud2.dat"
+    ],
+    "646ac01": [
+      "p/stud.dat",
+      "parts/646a.dat"
+    ],
+    "646bc01": [
+      "p/stud2.dat",
+      "parts/646a.dat",
+      "parts/646b.dat"
+    ],
+    "646cc01": [
+      "p/stud2.dat",
+      "parts/646a.dat",
+      "parts/646c.dat"
+    ],
+    "65132": [
+      "p/stud.dat",
+      "p/stud2.dat"
+    ],
+    "65632": [
+      "p/stud.dat",
+      "parts/s/65632s01.dat"
+    ],
+    "65633": [
+      "p/stud.dat",
+      "parts/s/65633s01.dat"
+    ],
+    "6567": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/s/6567s02.dat"
+    ],
+    "6567c01": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/s/6567s02.dat"
+    ],
+    "6567c02": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/s/6567s02.dat"
+    ],
+    "6636": [
+      "p/stud3.dat",
+      "parts/s/6636s01.dat"
+    ],
+    "67440": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/67440.dat"
+    ],
+    "6798": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/s/42205s01.dat"
+    ],
+    "68577c01": [
+      "p/connect.dat",
+      "p/stud2.dat"
+    ],
+    "6934": [
+      "parts/6934.dat"
+    ],
+    "6970": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "p/stud3.dat"
+    ],
+    "69729": [
+      "parts/s/69729s01.dat"
+    ],
+    "69906": [
+      "p/stud.dat",
+      "p/stud2.dat"
+    ],
+    "7037": [
+      "p/stud.dat",
+      "p/stud3.dat"
+    ],
+    "7062": [
+      "p/stud.dat"
+    ],
+    "7064": [
+      "p/stud.dat",
+      "p/stud2a.dat"
+    ],
+    "70681": [
+      "p/stud.dat",
+      "parts/70681.dat"
+    ],
+    "72454": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/72454.dat"
+    ],
+    "72475": [
+      "p/stud2.dat",
+      "parts/72475.dat"
+    ],
+    "7261": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "parts/7261.dat"
+    ],
+    "728": [
+      "p/stud.dat",
+      "parts/728.dat"
+    ],
+    "73194c01": [
+      "p/stud.dat",
+      "p/stud4o.dat",
+      "parts/4343.dat",
+      "parts/4344.dat"
+    ],
+    "73194c02": [
+      "p/stud.dat",
+      "p/stud4o.dat",
+      "parts/4343.dat",
+      "parts/4344.dat"
+    ],
+    "73194c03": [
+      "p/stud.dat",
+      "p/stud4o.dat",
+      "parts/4343.dat",
+      "parts/4344.dat"
+    ],
+    "73194c04": [
+      "p/stud.dat",
+      "p/stud4o.dat",
+      "parts/4343.dat",
+      "parts/4344.dat"
+    ],
+    "733": [
+      "p/stud.dat",
+      "parts/733.dat"
+    ],
+    "73562": [
+      "p/stud.dat",
+      "parts/s/18671s01.dat"
+    ],
+    "73682": [
+      "p/stud.dat",
+      "p/stud2a.dat"
+    ],
+    "73825": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "parts/73825.dat"
+    ],
+    "73878": [
+      "p/stud2.dat",
+      "parts/s/73878s01.dat"
+    ],
+    "73878c01": [
+      "p/stud2.dat",
+      "parts/s/60601s01.dat",
+      "parts/s/73878s01.dat"
+    ],
+    "7452": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "p/stud3.dat"
+    ],
+    "7664": [
+      "p/stud2.dat",
+      "p/stud3.dat"
+    ],
+    "7674": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "p/stud3.dat"
+    ],
+    "76766": [
+      "p/stud.dat",
+      "parts/s/6087s01.dat"
+    ],
+    "76768": [
+      "p/stud.dat",
+      "parts/76768.dat"
+    ],
+    "76796": [
+      "p/stud2.dat",
+      "p/stud3.dat"
+    ],
+    "76959": [
+      "p/stud.dat",
+      "p/stud2a.dat",
+      "p/stud3.dat",
+      "parts/s/76959s01.dat"
+    ],
+    "78329": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/78329.dat"
+    ],
+    "78666": [
+      "p/stud.dat",
+      "parts/78666.dat"
+    ],
+    "78886": [
+      "p/stud.dat",
+      "parts/78886.dat"
+    ],
+    "7891": [
+      "p/stud.dat",
+      "p/stud3.dat"
+    ],
+    "7896": [
+      "p/stud.dat"
+    ],
+    "79180": [
+      "p/stud.dat",
+      "parts/s/79180s01.dat"
+    ],
+    "7930": [
+      "parts/7930.dat"
+    ],
+    "7930c01": [
+      "parts/7930.dat"
+    ],
+    "79389": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "parts/79389.dat"
+    ],
+    "79730": [
+      "p/stud2.dat"
+    ],
+    "79897": [
+      "p/stud.dat",
+      "p/stud2.dat"
+    ],
+    "80177": [
+      "parts/s/80177s01.dat"
+    ],
+    "80178": [
+      "parts/s/80177s01.dat"
+    ],
+    "801a": [
+      "p/stud.dat",
+      "parts/s/801s01.dat"
+    ],
+    "80222": [
+      "p/stud.dat"
+    ],
+    "802a": [
+      "p/stud.dat",
+      "parts/s/801s01.dat"
+    ],
+    "80400a": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/s/42205s01.dat"
+    ],
+    "80543": [
+      "p/stud.dat",
+      "parts/80543.dat"
+    ],
+    "80545": [
+      "parts/80545.dat"
+    ],
+    "80567": [
+      "p/stud.dat",
+      "p/stud3.dat"
+    ],
+    "80683": [
+      "p/stud2.dat",
+      "p/stud2a.dat",
+      "parts/80683.dat"
+    ],
+    "825a": [
+      "p/stud.dat",
+      "parts/s/825s01.dat"
+    ],
+    "826a": [
+      "p/stud.dat",
+      "parts/s/825s01.dat"
+    ],
+    "84954": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/84954.dat"
+    ],
+    "85970": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/85970.dat"
+    ],
+    "85984": [
+      "parts/s/85984s01.dat"
+    ],
+    "87079": [
+      "parts/s/87079s01.dat"
+    ],
+    "87606": [
+      "p/stud2.dat",
+      "parts/s/87606s01.dat"
+    ],
+    "88067": [
+      "p/stud3.dat",
+      "parts/88067.dat"
+    ],
+    "88068": [
+      "parts/88068.dat"
+    ],
+    "88292": [
+      "p/stud.dat",
+      "parts/88292.dat"
+    ],
+    "88930": [
+      "parts/s/61068s01.dat"
+    ],
+    "89648": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/89648.dat"
+    ],
+    "89648c01": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/89648.dat"
+    ],
+    "89648c02": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/89648.dat"
+    ],
+    "89648c03": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/89648.dat"
+    ],
+    "89762": [
+      "parts/s/30384s02.dat"
+    ],
+    "91988": [
+      "p/stud.dat",
+      "parts/91988.dat"
+    ],
+    "92262": [
+      "p/stud2.dat"
+    ],
+    "92263": [
+      "p/stud2.dat"
+    ],
+    "92438": [
+      "p/stud.dat",
+      "parts/92438.dat"
+    ],
+    "92474": [
+      "p/stud.dat",
+      "parts/92474.dat"
+    ],
+    "92579": [
+      "p/stud.dat",
+      "parts/92579.dat"
+    ],
+    "92580": [
+      "p/stud.dat",
+      "parts/92580.dat"
+    ],
+    "92583": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/92583.dat"
+    ],
+    "92946": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/15672.dat",
+      "parts/92946.dat"
+    ],
+    "92950": [
+      "p/stud.dat",
+      "parts/92950.dat"
+    ],
+    "93273": [
+      "p/stud3.dat",
+      "parts/s/93273s01.dat"
+    ],
+    "93274": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/93274.dat"
+    ],
+    "93587": [
+      "p/stud.dat",
+      "parts/s/93587s01.dat",
+      "parts/s/98835s01.dat"
+    ],
+    "93589": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/s/93589s01.dat"
+    ],
+    "93590": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "parts/3022.dat",
+      "parts/93590.dat"
+    ],
+    "93595c01": [
+      "parts/s/50944s01.dat",
+      "parts/s/93593s01.dat"
+    ],
+    "93597": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "parts/s/93597s01.dat"
+    ],
+    "93598": [
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/s/93598s01.dat"
+    ],
+    "93604": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/s/93604s01.dat"
+    ],
+    "93606": [
+      "p/stud3.dat",
+      "parts/s/93606s01.dat"
+    ],
+    "94531": [
+      "p/stud.dat"
+    ],
+    "962": [
+      "parts/962.dat"
+    ],
+    "98282": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/98282.dat",
+      "parts/s/3004s01.dat"
+    ],
+    "98287": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "parts/98287.dat"
+    ],
+    "98835": [
+      "p/stud.dat",
+      "parts/s/98835s01.dat"
+    ],
+    "99207": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/99207.dat"
+    ],
+    "99301": [
+      "p/stud.dat",
+      "parts/99301.dat"
+    ],
+    "99780": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/99780.dat"
+    ],
+    "99781": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/99781.dat"
+    ]
+  },
+  "files": {
+    "p/axl3hol8.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-01-02 {Roland Melkert} Initial info for axl3hol8.dat"
+    ],
+    "p/axlehol5.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-03 {Roland Melkert} Initial info for axlehol5.dat"
+    ],
+    "p/axlehole.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-11-29 {Roland Melkert} Initial info for axlehole.dat"
+    ],
+    "p/clh2.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-13 {Roland Melkert} Initial info for clh2.dat"
+    ],
+    "p/clip8.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-30 {Roland Melkert} Initial info for clip8.dat"
+    ],
+    "p/connect.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-11-25 {Roland Melkert} Initial info for connect.dat"
+    ],
+    "p/connhol2.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-11-25 {Roland Melkert} Initial info for connhol2.dat"
+    ],
+    "p/connhol3.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-20 {Roland Melkert} Initial info for connhol3.dat",
+      "0 !HISTORY 2025-11-05 {Philippe Hurbain} Added missing slide property"
+    ],
+    "p/connhole.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-11-25 {Roland Melkert} Initial info for connhole.dat"
+    ],
+    "p/stud.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-11-22 {Roland Melkert} Initial info for stud.dat"
+    ],
+    "p/stud2.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-11-25 {Roland Melkert} Initial info for stud2.dat"
+    ],
+    "p/stud2a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-15 {Roland Melkert} Initial info for stud2a.dat"
+    ],
+    "p/stud3.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-13 {Roland Melkert} Initial info for stud3.dat"
+    ],
+    "p/stud4o.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-01-24 {Roland Melkert} Initial info for stud4o.dat"
+    ],
+    "p/wpin.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-18 {Roland Melkert} Initial info for wpin.dat"
+    ],
+    "p/wpin2.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-18 {Roland Melkert} Initial info for wpin2.dat"
+    ],
+    "parts/11208.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2020-08-04 {Roland Melkert} Initial info for 11208.dat"
+    ],
+    "parts/11212.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 11212.dat"
+    ],
+    "parts/11290.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-11 {Roland Melkert} Initial info for 11290.dat"
+    ],
+    "parts/11301.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2022-05-10 {Roland Melkert} Initial info for 11301.dat"
+    ],
+    "parts/12939.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 12939.dat"
+    ],
+    "parts/13269.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 13269.dat"
+    ],
+    "parts/13547.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 13547.dat"
+    ],
+    "parts/13965.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 13965.dat"
+    ],
+    "parts/14395.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-12-07 {Philippe Hurbain} Initial info for 14395.dat"
+    ],
+    "parts/14520.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-01-04 {Roland Melkert} Initial info for 14520.dat"
+    ],
+    "parts/14707.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-09 {Roland Melkert} Initial info for 14707.dat"
+    ],
+    "parts/14716.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-09 {Roland Melkert} Initial info for 14716.dat"
+    ],
+    "parts/15254.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2016-02-05 {Roland Melkert} Initial info for 15254.dat"
+    ],
+    "parts/15571.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2016-02-05 {Roland Melkert} Initial info for 15571.dat"
+    ],
+    "parts/15672.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-01-04 {Roland Melkert} Initial info for 15672.dat"
+    ],
+    "parts/16477.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-12-01 {Roland Melkert} Initial info for 16477.dat"
+    ],
+    "parts/16577.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-09 {Roland Melkert} Initial info for 16577.dat"
+    ],
+    "parts/18653.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-25 {Roland Melkert} Initial info for 18653.dat"
+    ],
+    "parts/18671.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-25 {Roland Melkert} Initial info for 18671.dat"
+    ],
+    "parts/18759.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2017-01-14 {Roland Melkert} Initial info for 18759.dat"
+    ],
+    "parts/18838.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-01-04 {Roland Melkert} Initial info for 18838.dat"
+    ],
+    "parts/18892.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-25 {Roland Melkert} Initial info for 18892.dat"
+    ],
+    "parts/18972.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-25 {Roland Melkert} Initial info for 18972.dat"
+    ],
+    "parts/18973.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-25 {Roland Melkert} Initial info for 18973.dat"
+    ],
+    "parts/18974.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-12-17 {Philippe Hurbain} Initial info for 18974.dat"
+    ],
+    "parts/20309.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-25 {Roland Melkert} Initial info for 20309.dat"
+    ],
+    "parts/20684.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2017-01-14 {Roland Melkert} Initial info for 20684.dat"
+    ],
+    "parts/2145.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 2145.dat"
+    ],
+    "parts/22388.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2017-01-14 {Roland Melkert} Initial info for 22388.dat"
+    ],
+    "parts/22483.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-02-11 {Roland Melkert} Initial info for 22483.dat"
+    ],
+    "parts/22889.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2017-01-14 {Roland Melkert} Initial info for 22889.dat"
+    ],
+    "parts/2310.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2025-05-18 {Philippe Hurbain} Initial info for 2310.dat"
+    ],
+    "parts/2337.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 2337.dat"
+    ],
+    "parts/2339.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 2339.dat"
+    ],
+    "parts/2352.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 2352.dat"
+    ],
+    "parts/2356.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-17 {Roland Melkert} Initial info for 2356.dat"
+    ],
+    "parts/2377.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 2377.dat"
+    ],
+    "parts/23800.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2023-10-14 {bb1950328} Initial info for 23800.dat"
+    ],
+    "parts/23949.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-01-04 {Roland Melkert} Initial info for 23949.dat"
+    ],
+    "parts/24054.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-06-07 {Roland Melkert} Initial info for 24054.dat"
+    ],
+    "parts/24055.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-06-08 {Roland Melkert} Initial info for 24055.dat"
+    ],
+    "parts/24151.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2020-04-05 {Roland Melkert} Initial info for 24151.dat"
+    ],
+    "parts/2422.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 2422.dat"
+    ],
+    "parts/24248.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-01-04 {Roland Melkert} Initial info for 24248.dat"
+    ],
+    "parts/24326.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2020-04-05 {Roland Melkert} Initial info for 24326.dat"
+    ],
+    "parts/2436a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 2436a.dat"
+    ],
+    "parts/2436b.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 2436b.dat"
+    ],
+    "parts/2437.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 2437.dat"
+    ],
+    "parts/2445.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 2445.dat"
+    ],
+    "parts/2449.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 2449.dat"
+    ],
+    "parts/2456.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-16 {Roland Melkert} Initial info for 2456.dat"
+    ],
+    "parts/2554.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2020-08-04 {Philippe Hurbain} Initial info for 2554.dat"
+    ],
+    "parts/2657.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-07-06 {Philippe Hurbain} Initial info for 2657.dat {unofficial}",
+      "0 !HISTORY 2024-11-18 {Roland Melkert} Made official"
+    ],
+    "parts/281.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 281.dat"
+    ],
+    "parts/2826.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 2826.dat"
+    ],
+    "parts/28326.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2020-04-05 {Roland Melkert} Initial info for 28326.dat"
+    ],
+    "parts/28327.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-12-02 {Philippe Hurbain} Initial info for 28327.dat"
+    ],
+    "parts/2875.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 2875.dat"
+    ],
+    "parts/2876.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 2876.dat"
+    ],
+    "parts/28802.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-11-12 {Philippe Hurbain} Initial info for 28802.dat"
+    ],
+    "parts/29120.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-01-04 {Roland Melkert} Initial info for 29120.dat"
+    ],
+    "parts/30027a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-12-17 {Philippe Hurbain} Initial info for 30027a.dat"
+    ],
+    "parts/3003.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-11-22 {Roland Melkert} Initial info for 3003.dat"
+    ],
+    "parts/3004.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-15 {Roland Melkert} Initial info for 3004.dat"
+    ],
+    "parts/30044.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 30044.dat"
+    ],
+    "parts/3006.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-17 {Roland Melkert} Initial info for 3006.dat"
+    ],
+    "parts/30072.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-17 {Roland Melkert} Initial info for 30072.dat"
+    ],
+    "parts/30099.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 30099.dat"
+    ],
+    "parts/30144.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-16 {Roland Melkert} Initial info for 30144.dat"
+    ],
+    "parts/30145.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-16 {Roland Melkert} Initial info for 30145.dat"
+    ],
+    "parts/30179.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 30179.dat"
+    ],
+    "parts/30182.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 30182.dat"
+    ],
+    "parts/30183.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 30183.dat"
+    ],
+    "parts/30185.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 30185.dat"
+    ],
+    "parts/3020.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-16 {Roland Melkert} Initial info for 3020.dat"
+    ],
+    "parts/30209.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 30209.dat"
+    ],
+    "parts/3021.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 3021.dat"
+    ],
+    "parts/3022.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-18 {Roland Melkert} Initial info for 3022.dat"
+    ],
+    "parts/3024.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-17 {Roland Melkert} Initial info for 3024.dat"
+    ],
+    "parts/30250.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 30250.dat"
+    ],
+    "parts/30251.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 30251.dat"
+    ],
+    "parts/3026.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 3026.dat"
+    ],
+    "parts/30263.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 30263.dat"
+    ],
+    "parts/3027.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 3027.dat"
+    ],
+    "parts/30272.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 30272.dat"
+    ],
+    "parts/3028.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 3028.dat"
+    ],
+    "parts/30283.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 30283.dat"
+    ],
+    "parts/3029.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 3029.dat"
+    ],
+    "parts/3030.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 3030.dat"
+    ],
+    "parts/3031.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 3031.dat"
+    ],
+    "parts/3032.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 3032.dat"
+    ],
+    "parts/3033.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 3033.dat"
+    ],
+    "parts/3034.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 3034.dat"
+    ],
+    "parts/3036.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 3036.dat"
+    ],
+    "parts/30373.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 30373.dat"
+    ],
+    "parts/3038.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 3038.dat"
+    ],
+    "parts/30390.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 30390.dat"
+    ],
+    "parts/3041.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 3041.dat"
+    ],
+    "parts/3042.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 3042.dat"
+    ],
+    "parts/3043.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 3043.dat"
+    ],
+    "parts/3044a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 3044a.dat"
+    ],
+    "parts/3044c.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-12-11 {Roland Melkert} Initial info for 3044c.dat"
+    ],
+    "parts/3045.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 3045.dat"
+    ],
+    "parts/3046.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 3046.dat"
+    ],
+    "parts/3048a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2016-02-05 {Roland Melkert} Initial info for 3048a.dat"
+    ],
+    "parts/3048b.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2016-02-05 {Roland Melkert} Initial info for 3048b.dat"
+    ],
+    "parts/3049a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 3049a.dat"
+    ],
+    "parts/3049b.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 3049b.dat"
+    ],
+    "parts/3049c.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 3049c.dat"
+    ],
+    "parts/3049d.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-06-05 {Roland Melkert} Initial info for 3049d.dat"
+    ],
+    "parts/30528.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 30528.dat"
+    ],
+    "parts/30536.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 30536.dat"
+    ],
+    "parts/30601.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 30601.dat"
+    ],
+    "parts/30602.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 30602.dat"
+    ],
+    "parts/3070b.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 3070b.dat"
+    ],
+    "parts/3081a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 3081a.dat"
+    ],
+    "parts/3081b.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 3081b.dat"
+    ],
+    "parts/3081c.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 3081c.dat"
+    ],
+    "parts/3087a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 3087a.dat"
+    ],
+    "parts/3087b.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 3087b.dat"
+    ],
+    "parts/3087c.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 3087c.dat"
+    ],
+    "parts/3188.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 3188.dat"
+    ],
+    "parts/3189.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 3189.dat"
+    ],
+    "parts/32083.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 32083.dat"
+    ],
+    "parts/3245a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-15 {Roland Melkert} Initial info for 3245a.dat"
+    ],
+    "parts/32739.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-12-11 {Roland Melkert} Initial info for 32739.dat"
+    ],
+    "parts/32802.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-12-22 {Roland Melkert} Initial info for 32802.dat"
+    ],
+    "parts/3299.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 3299.dat"
+    ],
+    "parts/3300.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 3300.dat"
+    ],
+    "parts/3307.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 3307.dat"
+    ],
+    "parts/3417.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-05-14 {Fredrik Hareide} Initial info for 3417.dat {unofficial}",
+      "0 !HISTORY 2026-09-03 {Roland Melkert} Made official"
+    ],
+    "parts/34337.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2020-03-14 {Roland Melkert} Initial info for 34337.dat"
+    ],
+    "parts/3455.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 3455.dat"
+    ],
+    "parts/3456.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 3456.dat"
+    ],
+    "parts/3460.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-18 {Roland Melkert} Initial info for 3460.dat"
+    ],
+    "parts/35464.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-12-22 {Roland Melkert} Initial info for 35464.dat"
+    ],
+    "parts/3572.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2026-01-08 {Roland Melkert} Initial info for 3572.dat"
+    ],
+    "parts/3573.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-05-17 {Fredrik Hareide} Initial info for 3573.dat {unofficial}",
+      "0 !HISTORY 2024-05-18 {Roland Melkert} Fixed cyl depts",
+      "0 !HISTORY 2025-10-04 {Roland Melkert} Made official"
+    ],
+    "parts/35789.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2020-04-05 {Roland Melkert} Initial info for 35789.dat"
+    ],
+    "parts/3579.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 3579.dat"
+    ],
+    "parts/3582.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 3582.dat"
+    ],
+    "parts/3623.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-17 {Roland Melkert} Initial info for 3623.dat"
+    ],
+    "parts/3641.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2026-02-19 {Kevin} Initial info for 3641.dat"
+    ],
+    "parts/3659.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 3659.dat"
+    ],
+    "parts/3666.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-18 {Roland Melkert} Initial info for 3666.dat"
+    ],
+    "parts/3675.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 3675.dat"
+    ],
+    "parts/3676.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 3676.dat"
+    ],
+    "parts/36840.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-12-01 {Roland Melkert} Initial info for 36840.dat"
+    ],
+    "parts/36841.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-12-01 {Roland Melkert} Initial info for 36841.dat"
+    ],
+    "parts/3685.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 3685.dat"
+    ],
+    "parts/3688.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 3688.dat"
+    ],
+    "parts/3710.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-17 {Roland Melkert} Initial info for 3710.dat"
+    ],
+    "parts/3747a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 3747a.dat"
+    ],
+    "parts/3747b.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 3747b.dat"
+    ],
+    "parts/3754.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-15 {Roland Melkert} Initial info for 3754.dat"
+    ],
+    "parts/3761.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 3761.dat"
+    ],
+    "parts/3787.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-12-17 {Philippe Hurbain} Initial info for 3787.dat"
+    ],
+    "parts/3788.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-12-17 {Philippe Hurbain} Initial info for 3788.dat"
+    ],
+    "parts/3795.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-16 {Roland Melkert} Initial info for 3795.dat"
+    ],
+    "parts/3823.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 3823.dat"
+    ],
+    "parts/3832.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 3832.dat"
+    ],
+    "parts/38320.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-04-27 {Roland Melkert} Initial info for 38320.dat",
+      "0 !HISTORY 2025-02-12 {Philippe Hurbain} Harmonized connectivity with other 2x2 windows"
+    ],
+    "parts/3853.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 3853.dat"
+    ],
+    "parts/38583.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-12-01 {Roland Melkert} Initial info for 38583.dat"
+    ],
+    "parts/38585.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-12-01 {Roland Melkert} Initial info for 38585.dat"
+    ],
+    "parts/3861a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2022-05-09 {Roland Melkert} Initial info for 3861a.dat"
+    ],
+    "parts/3861b.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2022-05-09 {Roland Melkert} Initial info for 3861b.dat"
+    ],
+    "parts/3861c.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2022-05-09 {Roland Melkert} Initial info for 3861c.dat"
+    ],
+    "parts/3956.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 3956.dat"
+    ],
+    "parts/3958.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 3958.dat"
+    ],
+    "parts/40066.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2023-07-04 {Roland Melkert} Initial info for 40066.dat"
+    ],
+    "parts/40242.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 40242.dat"
+    ],
+    "parts/4071.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 4071.dat"
+    ],
+    "parts/4072.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-01-04 {Roland Melkert} Initial info for 4072.dat"
+    ],
+    "parts/4089.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 4089.dat"
+    ],
+    "parts/4130.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 4130.dat"
+    ],
+    "parts/4132.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 4132.dat"
+    ],
+    "parts/41539.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 41539.dat"
+    ],
+    "parts/4161.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 4161.dat"
+    ],
+    "parts/41682.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-12-01 {Roland Melkert} Initial info for 41682.dat"
+    ],
+    "parts/41749.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 41749.dat"
+    ],
+    "parts/4176.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 4176.dat"
+    ],
+    "parts/41766.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 41766.dat"
+    ],
+    "parts/41881.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 41881.dat"
+    ],
+    "parts/41883.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 41883.dat"
+    ],
+    "parts/4201.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-17 {Roland Melkert} Initial info for 4201.dat"
+    ],
+    "parts/4202.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-17 {Roland Melkert} Initial info for 4202.dat"
+    ],
+    "parts/42023.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 42023.dat"
+    ],
+    "parts/4204.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-17 {Roland Melkert} Initial info for 4204.dat"
+    ],
+    "parts/42205.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-05-15 {Fredrik Hareide} Initial info for 42205.dat {unofficial}",
+      "0 !HISTORY 2024-07-03 {Philippe Hurbain} Moved top corner studs connectivity to subpart",
+      "0 !HISTORY 2025-02-07 {Roland Melkert} Made official"
+    ],
+    "parts/4228.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 4228.dat"
+    ],
+    "parts/42446.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 42446.dat"
+    ],
+    "parts/4282.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 4282.dat"
+    ],
+    "parts/4284.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 4284.dat"
+    ],
+    "parts/4286.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 4286.dat"
+    ],
+    "parts/4287a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-01-04 {Roland Melkert} Initial info for 4287a.dat"
+    ],
+    "parts/4287b.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-01-04 {Roland Melkert} Initial info for 4287b.dat"
+    ],
+    "parts/4287c.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-01-04 {Roland Melkert} Initial info for 4287c.dat"
+    ],
+    "parts/4343.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2020-08-04 {Alex Taylor} Initial info for 4343.dat"
+    ],
+    "parts/4344.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 4344.dat"
+    ],
+    "parts/4347.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 4347.dat"
+    ],
+    "parts/43708.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 43708.dat"
+    ],
+    "parts/44126.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 44126.dat"
+    ],
+    "parts/4445.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 4445.dat"
+    ],
+    "parts/4447.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 4447.dat"
+    ],
+    "parts/44571.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2020-03-14 {Roland Melkert} Initial info for 44571.dat"
+    ],
+    "parts/4463.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-01-10 {Roland Melkert} Initial info for 4463.dat"
+    ],
+    "parts/44674.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-12-17 {Philippe Hurbain} Initial info for 44674.dat"
+    ],
+    "parts/44675.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 44675.dat"
+    ],
+    "parts/44728.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 44728.dat"
+    ],
+    "parts/4477.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-18 {Roland Melkert} Initial info for 4477.dat"
+    ],
+    "parts/4509.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 4509.dat"
+    ],
+    "parts/453a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 453a.dat"
+    ],
+    "parts/453b.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 453b.dat"
+    ],
+    "parts/453c.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 453c.dat"
+    ],
+    "parts/45406.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-06-05 {Roland Melkert} Initial info for 45406.dat"
+    ],
+    "parts/45410.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 45410.dat"
+    ],
+    "parts/45411.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 45411.dat"
+    ],
+    "parts/45705.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 45705.dat"
+    ],
+    "parts/4585.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2025-03-17 {Philippe Hurbain} Initial info for 4585.dat"
+    ],
+    "parts/4594.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 4594.dat"
+    ],
+    "parts/4598.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 4598.dat"
+    ],
+    "parts/4608.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 4608.dat"
+    ],
+    "parts/4624.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-12-17 {Philippe Hurbain} Initial info for 4624.dat",
+      "0 !HISTORY 2026-02-19 {Kevin} Add tyre mount for 3641"
+    ],
+    "parts/4732.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 4732.dat"
+    ],
+    "parts/4741.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 4741.dat"
+    ],
+    "parts/4743.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 4743.dat"
+    ],
+    "parts/47456.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 47456.dat"
+    ],
+    "parts/47457.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 47457.dat"
+    ],
+    "parts/47458.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 47458.dat"
+    ],
+    "parts/47506.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 47506.dat"
+    ],
+    "parts/47758.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 47758.dat"
+    ],
+    "parts/47843.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-01-04 {Roland Melkert} Initial info for 47843.dat"
+    ],
+    "parts/47844.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 47844.dat",
+      "0 !HISTORY 2026-01-11 {Roland Melkert} Added missing hinge group"
+    ],
+    "parts/4854.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 4854.dat"
+    ],
+    "parts/4857.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 4857.dat"
+    ],
+    "parts/4861.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 4861.dat"
+    ],
+    "parts/4863.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 4863.dat"
+    ],
+    "parts/4866.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 4866.dat"
+    ],
+    "parts/4871.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 4871.dat"
+    ],
+    "parts/4872.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 4872.dat"
+    ],
+    "parts/49097.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2020-08-29 {Roland Melkert} Initial info for 49097.dat"
+    ],
+    "parts/49618.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-12-01 {Roland Melkert} Initial info for 49618.dat"
+    ],
+    "parts/5090.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2025-02-21 {Philippe Hurbain} Initial info for 5090.dat"
+    ],
+    "parts/50948.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 50948.dat"
+    ],
+    "parts/50950.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 50950.dat"
+    ],
+    "parts/50967.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 50967.dat"
+    ],
+    "parts/51239.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2025-11-01 {Philippe Hurbain} Initial info for 51239.dat"
+    ],
+    "parts/52031.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-17 {Roland Melkert} Initial info for 52031.dat"
+    ],
+    "parts/52038.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 52038.dat"
+    ],
+    "parts/52501.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 52501.dat"
+    ],
+    "parts/5258.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-07-06 {Philippe Hurbain} Initial info for 5258.dat"
+    ],
+    "parts/5259.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-07-06 {Philippe Hurbain} Initial info for 5259.dat"
+    ],
+    "parts/5260.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-07-06 {Philippe Hurbain} Initial info for 5260.dat"
+    ],
+    "parts/5404.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2025-05-19 {Philippe Hurbain} Initial info for 5404.dat {unofficial}",
+      "0 !HISTORY 2025-10-04 {Roland Melkert} Made official"
+    ],
+    "parts/54091.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 54091.dat"
+    ],
+    "parts/5712.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2025-12-23 {Philippe Hurbain} Initial info for 5712.dat"
+    ],
+    "parts/57894.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 57894.dat"
+    ],
+    "parts/5843.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2026-01-08 {Roland Melkert} Initial info for 5843.dat"
+    ],
+    "parts/5845.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2025-03-20 {Philippe Hurbain} Initial info for 5845.dat {unofficial}",
+      "0 !HISTORY 2025-06-12 {Roland Melkert} Made official"
+    ],
+    "parts/5850.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2026-01-08 {Roland Melkert} Initial info for 5850.dat"
+    ],
+    "parts/6005.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 6005.dat"
+    ],
+    "parts/6014a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-12-17 {Philippe Hurbain} Initial info for 6014.dat",
+      "0 !HISTORY 2024-05-18 {Roland Melkert} Moved to 6014a.dat"
+    ],
+    "parts/60212.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-12-17 {Philippe Hurbain} Initial info for 60212.dat"
+    ],
+    "parts/60219.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 60219.dat"
+    ],
+    "parts/6044.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 6044.dat"
+    ],
+    "parts/60479.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-18 {Roland Melkert} Initial info for 60479.dat"
+    ],
+    "parts/60481a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-06-03 {Jaco van der Molen} Initial info for 60481a.dat"
+    ],
+    "parts/604a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 604a.dat"
+    ],
+    "parts/604b.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 604b.dat"
+    ],
+    "parts/60592.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 60592.dat",
+      "0 !HISTORY 2025-02-12 {Philippe Hurbain} Harmonized connectivity with other 2x2 windows"
+    ],
+    "parts/60593.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 60593.dat",
+      "0 !HISTORY 2025-02-09 {Philippe Hurbain} Added glass connectivity"
+    ],
+    "parts/60594.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 60594.dat",
+      "0 !HISTORY 2025-05-25 {Philippe Hurbain} added glass/door connectivity",
+      "0 !HISTORY 2025-06-14 {Philippe Hurbain} Corrections"
+    ],
+    "parts/60596.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 60596.dat"
+    ],
+    "parts/60598.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 60598.dat"
+    ],
+    "parts/60599.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-25 {Roland Melkert} Initial info for 60599.dat"
+    ],
+    "parts/6060.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 6060.dat"
+    ],
+    "parts/60616a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-01-04 {Roland Melkert} Initial info for 60616a.dat"
+    ],
+    "parts/60616b.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-01-04 {Roland Melkert} Initial info for 60616b.dat"
+    ],
+    "parts/60621.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 60621.dat"
+    ],
+    "parts/60623.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 60623.dat"
+    ],
+    "parts/6070.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 6070.dat"
+    ],
+    "parts/60806.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 60806.dat",
+      "0 !HISTORY 2024-09-16 {Philippe Hurbain} Added glass/shutter info"
+    ],
+    "parts/6084.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 6084.dat"
+    ],
+    "parts/6105.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2020-08-04 {Alex Taylor} Initial info for 6105.dat"
+    ],
+    "parts/6108.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 6108.dat"
+    ],
+    "parts/6111.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-15 {Roland Melkert} Initial info for 6111.dat"
+    ],
+    "parts/6112.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-15 {Roland Melkert} Initial info for 6112.dat"
+    ],
+    "parts/61191.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 61191.dat"
+    ],
+    "parts/61409.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 61409.dat"
+    ],
+    "parts/61409b.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2025-05-19 {Philippe Hurbain} Initial info for 61409b.dat"
+    ],
+    "parts/61484.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-17 {Roland Melkert} Initial info for 61484.dat"
+    ],
+    "parts/61487.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 61487.dat"
+    ],
+    "parts/6152a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 6152.dat",
+      "0 !HISTORY 2025-08-02 {Roland Melkert} Moved to 6152a.dat"
+    ],
+    "parts/6154.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 6154.dat"
+    ],
+    "parts/6157.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-04-27 {Roland Melkert} Initial info for 6157.dat"
+    ],
+    "parts/6159a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2017-01-14 {Roland Melkert} Initial info for 6159a.dat"
+    ],
+    "parts/6160a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 6160a.dat"
+    ],
+    "parts/61678.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 61678.dat"
+    ],
+    "parts/6182.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 6182.dat"
+    ],
+    "parts/6183.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 6183.dat"
+    ],
+    "parts/6184.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 6184.dat"
+    ],
+    "parts/6202.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2020-04-05 {Roland Melkert} Initial info for 6202.dat"
+    ],
+    "parts/6212.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-17 {Roland Melkert} Initial info for 6212.dat"
+    ],
+    "parts/6213.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-16 {Roland Melkert} Initial info for 6213.dat"
+    ],
+    "parts/6235.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 6235.dat"
+    ],
+    "parts/62360.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 62360.dat"
+    ],
+    "parts/62361.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-12-17 {Philippe Hurbain} Initial info for 62361.dat"
+    ],
+    "parts/6238a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 6238a.dat"
+    ],
+    "parts/6238b.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 6238b.dat"
+    ],
+    "parts/62576.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 62576.dat"
+    ],
+    "parts/64450.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 64450.dat"
+    ],
+    "parts/64453.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 64453.dat"
+    ],
+    "parts/64570.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2020-08-29 {Roland Melkert} Initial info for 64570.dat"
+    ],
+    "parts/646a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 646a.dat"
+    ],
+    "parts/646b.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 646b.dat"
+    ],
+    "parts/646c.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 646c.dat"
+    ],
+    "parts/67440.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-06-05 {Roland Melkert} Initial info for 67440.dat"
+    ],
+    "parts/6934.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 6934.dat"
+    ],
+    "parts/70681.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2025-02-09 {Philippe Hurbain} Initial info for 70681.dat"
+    ],
+    "parts/72454.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 72454.dat"
+    ],
+    "parts/72475.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-01-04 {Roland Melkert} Initial info for 72475.dat"
+    ],
+    "parts/7261.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2025-10-04 {Philippe Hurbain} Initial info for 7261.dat {unofficial}",
+      "0 !HISTORY 2026-09-03 {Roland Melkert} Made official"
+    ],
+    "parts/728.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 728.dat"
+    ],
+    "parts/733.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-17 {Roland Melkert} Initial info for 733.dat"
+    ],
+    "parts/73825.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2023-07-03 {Roland Melkert} Initial info for 73825.dat"
+    ],
+    "parts/76768.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 76768.dat"
+    ],
+    "parts/78329.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2023-07-04 {Roland Melkert} Initial info for 78329.dat"
+    ],
+    "parts/78666.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-11-12 {Philippe Hurbain} Initial info for 78666.dat"
+    ],
+    "parts/78886.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2025-10-04 {Philippe Hurbain} Initial info for 78886.dat"
+    ],
+    "parts/7930.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 7930.dat"
+    ],
+    "parts/79389.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2023-07-03 {Roland Melkert} Initial info for 79389.dat"
+    ],
+    "parts/80543.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2026-01-08 {Roland Melkert} Initial info for 80543.dat"
+    ],
+    "parts/80545.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2026-01-08 {Roland Melkert} Initial info for 80545.dat"
+    ],
+    "parts/80683.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2025-03-18 {Philippe Hurbain} Initial info for 80683.dat"
+    ],
+    "parts/84954.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 84954.dat"
+    ],
+    "parts/85970.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 85970.dat"
+    ],
+    "parts/88067.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-25 {Roland Melkert} Initial info for 88067.dat"
+    ],
+    "parts/88068.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-25 {Roland Melkert} Initial info for 88068.dat"
+    ],
+    "parts/88292.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 88292.dat"
+    ],
+    "parts/89648.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 89648.dat"
+    ],
+    "parts/91988.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 91988.dat"
+    ],
+    "parts/92438.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 92438.dat"
+    ],
+    "parts/92474.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 92474.dat"
+    ],
+    "parts/92579.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 92579.dat"
+    ],
+    "parts/92580.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-02-11 {Roland Melkert} Initial info for 92580.dat"
+    ],
+    "parts/92583.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 92583.dat"
+    ],
+    "parts/92946.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2022-11-16 {Jaco van der Molen} Initial info for 92946.dat"
+    ],
+    "parts/92950.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 92950.dat"
+    ],
+    "parts/93274.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 93274.dat"
+    ],
+    "parts/93590.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-12-17 {Philippe Hurbain} Initial info for 93590.dat"
+    ],
+    "parts/962.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 962.dat"
+    ],
+    "parts/98282.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-12-17 {Philippe Hurbain} Initial info for 98282.dat"
+    ],
+    "parts/98287.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 98287.dat"
+    ],
+    "parts/99207.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 99207.dat"
+    ],
+    "parts/99301.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 99301.dat"
+    ],
+    "parts/99780.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 99780.dat"
+    ],
+    "parts/99781.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 99781.dat"
+    ],
+    "parts/s/11477s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for s\\11477s01.dat"
+    ],
+    "parts/s/13548s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 13548.dat",
+      "0 !HISTORY 2026-01-08 {Roland Melkert} Moved to s\\13548s01.dat"
+    ],
+    "parts/s/15068s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-11 {Roland Melkert} Initial info for s\\15068s01.dat"
+    ],
+    "parts/s/15625s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2020-03-14 {Roland Melkert} Initial info for s\\15625s01.dat"
+    ],
+    "parts/s/18671s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2022-11-16 {Jaco van der Molen} Initial info for s\\18671s01.dat"
+    ],
+    "parts/s/18973s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-06-08 {Roland Melkert} Initial info for s\\18973s01.dat"
+    ],
+    "parts/s/21849s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-02-11 {Roland Melkert} Initial info for s\\21849s01.dat"
+    ],
+    "parts/s/2341s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 2341.dat",
+      "0 !HISTORY 2026-01-08 {Roland Melkert} Moved to s\\2341s01.dat"
+    ],
+    "parts/s/2418s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for s\\2418s01.dat"
+    ],
+    "parts/s/24309s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-12-22 {Roland Melkert} Initial info for s\\24309s01.dat"
+    ],
+    "parts/s/2431s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for s\\2431s01.dat"
+    ],
+    "parts/s/2465s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-15 {Roland Melkert} Initial info for s\\2465s01.dat"
+    ],
+    "parts/s/2483s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for s\\2483s01.dat"
+    ],
+    "parts/s/2493s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for s\\2493s01.dat",
+      "0 !HISTORY 2020-05-21 {Alex Taylor} Added snap for glass"
+    ],
+    "parts/s/2513s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-12-17 {Philippe Hurbain} Initial info for s\\2513s01.dat"
+    ],
+    "parts/s/2634s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for s\\2634s01.dat"
+    ],
+    "parts/s/26603s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2017-01-14 {Roland Melkert} Initial info for s\\26603s01.dat"
+    ],
+    "parts/s/27165s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-02-11 {Roland Melkert} Initial info for s\\27165s01.dat"
+    ],
+    "parts/s/28192s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2021-07-13 {Roland Melkert} Initial info for s\\28192s01.dat"
+    ],
+    "parts/s/3001s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-11-22 {Roland Melkert} Initial info for s\\3001s01.dat"
+    ],
+    "parts/s/30027s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-12-12 {Roland Melkert} Initial info for s\\30027s01.dat"
+    ],
+    "parts/s/3002s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-11-22 {Roland Melkert} Initial info for s\\3002s01.dat"
+    ],
+    "parts/s/3003s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-15 {Roland Melkert} Initial info for s\\3003s01.dat"
+    ],
+    "parts/s/3003s02.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-09 {Roland Melkert} Initial info for s\\3003s02.dat"
+    ],
+    "parts/s/3004s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-15 {Roland Melkert} Initial info for s\\3004s01.dat"
+    ],
+    "parts/s/3005s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-15 {Roland Melkert} Initial info for s\\3005s01.dat"
+    ],
+    "parts/s/30073s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-10 {Roland Melkert} Initial info for s\\30073s01.dat"
+    ],
+    "parts/s/3007s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-01-24 {Roland Melkert} Initial info for s\\3007s01.dat"
+    ],
+    "parts/s/3008s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-15 {Roland Melkert} Initial info for s\\3008s01.dat"
+    ],
+    "parts/s/3009s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-15 {Roland Melkert} Initial info for s\\3009s01.dat"
+    ],
+    "parts/s/3010s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-04 {Roland Melkert} Initial info for s\\3010s01.dat"
+    ],
+    "parts/s/30180s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for s\\30180s01.dat"
+    ],
+    "parts/s/30249s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for s\\30249s01.dat"
+    ],
+    "parts/s/3024s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-11 {Roland Melkert} Initial info for s\\3024s01.dat"
+    ],
+    "parts/s/30250s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2020-08-29 {Roland Melkert} Initial info for s\\30250s01.dat"
+    ],
+    "parts/s/30296s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for s\\30296s01.dat"
+    ],
+    "parts/s/30296s02.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for s\\30296s02.dat"
+    ],
+    "parts/s/30363s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for s\\30363s01.dat"
+    ],
+    "parts/s/30366s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for s\\30366s01.dat"
+    ],
+    "parts/s/3037s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for s\\3037s01.dat"
+    ],
+    "parts/s/30384s02.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for s\\30384s02.dat"
+    ],
+    "parts/s/3038s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for s\\3038s01.dat"
+    ],
+    "parts/s/3039s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for s\\3039s01.dat"
+    ],
+    "parts/s/3040s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for s\\3040s01.dat"
+    ],
+    "parts/s/3041s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for s\\3041s01.dat"
+    ],
+    "parts/s/3044bs01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for s\\3044bs01.dat"
+    ],
+    "parts/s/30485s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for s\\30485s01.dat"
+    ],
+    "parts/s/30613s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for s\\30613s01.dat"
+    ],
+    "parts/s/3068bs01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for s\\3068bs01.dat"
+    ],
+    "parts/s/3069bs01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for s\\3069bs01.dat"
+    ],
+    "parts/s/3070bs01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for s\\3070bs01.dat"
+    ],
+    "parts/s/30841s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-12-12 {Roland Melkert} Initial info for s\\30841s01.dat"
+    ],
+    "parts/s/3191s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for s\\3191s01.dat"
+    ],
+    "parts/s/3193as01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for s\\3193as01.dat"
+    ],
+    "parts/s/3195s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for s\\3195s01.dat"
+    ],
+    "parts/s/3297s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for s\\3297s01.dat"
+    ],
+    "parts/s/3298s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for s\\3298s01.dat"
+    ],
+    "parts/s/3308as01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-06-07 {Roland Melkert} Initial info for s\\3308as01.dat"
+    ],
+    "parts/s/3622s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-15 {Roland Melkert} Initial info for s\\3622s01.dat"
+    ],
+    "parts/s/3623s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-02-11 {Roland Melkert} Initial info for s\\3623s01.dat"
+    ],
+    "parts/s/3660bs01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2022-12-29 {Roland Melkert} Initial info for s\\3660bs01.dat"
+    ],
+    "parts/s/3665as01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-12-22 {Roland Melkert} Initial info for s\\3665as01.dat"
+    ],
+    "parts/s/3665bs01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-12-22 {Roland Melkert} Initial info for s\\3665bs01.dat"
+    ],
+    "parts/s/3678as01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for s\\3678as01.dat"
+    ],
+    "parts/s/3678bs01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for s\\3678bs01.dat"
+    ],
+    "parts/s/3684s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for s\\3684s01.dat"
+    ],
+    "parts/s/3754s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-18 {Roland Melkert} Initial info for s\\3754s01.dat"
+    ],
+    "parts/s/3822s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for s\\3822s01.dat"
+    ],
+    "parts/s/39266s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-12-01 {Roland Melkert} Initial info for s\\39266s01.dat"
+    ],
+    "parts/s/3939s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for s\\3939s01.dat"
+    ],
+    "parts/s/3996s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-01-04 {Roland Melkert} Initial info for s\\3996s01.dat"
+    ],
+    "parts/s/40242s02.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for s\\40242s02.dat"
+    ],
+    "parts/s/4161s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2026-01-08 {Roland Melkert} Initial info for s\\4161s01.dat"
+    ],
+    "parts/s/4162s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for s\\4162s01.dat"
+    ],
+    "parts/s/41751s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for s\\41751s01.dat"
+    ],
+    "parts/s/41854s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-12-17 {Philippe Hurbain} Initial info for s\\41854s01.dat"
+    ],
+    "parts/s/41855s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for s\\41855s01.dat"
+    ],
+    "parts/s/42022s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for s\\464s01.dat",
+      "0 !HISTORY 2022-12-29 {Roland Melkert} Moved to s\\42022s01.dat"
+    ],
+    "parts/s/42205s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-07-06 {Philippe Hurbain} Initial info for s\\42205s01.dat {unofficial}",
+      "0 !HISTORY 2025-02-07 {Roland Melkert} Made official"
+    ],
+    "parts/s/42509s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-05-15 {Fredrik Hareide} Initial info for s\\42509s01.dat"
+    ],
+    "parts/s/42918s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-12-11 {Roland Melkert} Initial info for s\\42918s01.dat"
+    ],
+    "parts/s/4460s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for s\\4460s01.dat"
+    ],
+    "parts/s/4490s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2016-02-05 {Roland Melkert} Initial info for s\\4490s01.dat"
+    ],
+    "parts/s/4515s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for s\\4515s01.dat"
+    ],
+    "parts/s/48288s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for s\\48288s01.dat"
+    ],
+    "parts/s/49311s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-12-02 {Roland Melkert} Initial info for s\\49311s01.dat"
+    ],
+    "parts/s/5093s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2025-10-03 {Philippe Hurbain} Initial info for 5093.dat",
+      "0 !HISTORY 2025-10-30 {Roland Melkert} Moved to s\\5093s01.dat"
+    ],
+    "parts/s/50944s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-12-17 {Philippe Hurbain} Initial info for s\\50944s01.dat"
+    ],
+    "parts/s/50947s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-12-17 {Philippe Hurbain} Initial info for s\\50947s01.dat",
+      "0 !HISTORY 2023-07-08 {Roland Melkert} Replaced 3023 include"
+    ],
+    "parts/s/54095s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for s\\54095s01.dat"
+    ],
+    "parts/s/54096s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2020-03-14 {Roland Melkert} Initial info for s\\54096s01.dat"
+    ],
+    "parts/s/54200s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2022-05-10 {Roland Melkert} Initial info for s\\54200s01.dat"
+    ],
+    "parts/s/5540s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2026-01-08 {Roland Melkert} Initial info for s\\5540s01.dat"
+    ],
+    "parts/s/58181s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 58181.dat",
+      "0 !HISTORY 2026-01-08 {Roland Melkert} Moved to s\\58181s01.dat"
+    ],
+    "parts/s/58381s02.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for s\\58381s02.dat"
+    ],
+    "parts/s/60477s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for s\\60477s01.dat"
+    ],
+    "parts/s/60481as01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for s\\60481s01.dat",
+      "0 !HISTORY 2024-05-21 {Roland Melkert} Moved to s\\60481as01.dat"
+    ],
+    "parts/s/60481bs01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-05-22 {Roland Melkert} Initial info for s\\60481bs01.dat {unofficial}",
+      "0 !HISTORY 2024-06-04 {Roland Melkert} Made official"
+    ],
+    "parts/s/60601s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-12-01 {Roland Melkert} Initial info for s\\60601s01.dat"
+    ],
+    "parts/s/6060s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2025-03-20 {Philippe Hurbain} Initial info for 5845.dat {unofficial}",
+      "0 !HISTORY 2025-06-12 {Roland Melkert} Moved to s\\6060s01.dat",
+      "0 !HISTORY 2025-06-12 {Roland Melkert} Made official"
+    ],
+    "parts/s/6087s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-01-24 {Roland Melkert} Initial info for s\\6087s01.dat"
+    ],
+    "parts/s/61068s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for s\\61068s01.dat"
+    ],
+    "parts/s/61345s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for s\\61345s01.dat"
+    ],
+    "parts/s/61678s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-11 {Roland Melkert} Initial info for s\\61678s01.dat"
+    ],
+    "parts/s/62360s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-12-12 {Roland Melkert} Initial info for s\\62360s01.dat"
+    ],
+    "parts/s/62576s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-04-27 {Roland Melkert} Initial info for s\\62576s01.dat"
+    ],
+    "parts/s/62694s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for s\\62694s01.dat"
+    ],
+    "parts/s/63864s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-12-01 {Roland Melkert} Initial info for s\\63864s01.dat"
+    ],
+    "parts/s/65632s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-06-08 {Roland Melkert} Initial info for s\\65632s01.dat"
+    ],
+    "parts/s/65633s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-06-08 {Roland Melkert} Initial info for s\\65633s01.dat"
+    ],
+    "parts/s/6567s02.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-25 {Roland Melkert} Initial info for s\\6567s02.dat"
+    ],
+    "parts/s/6636s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for s\\6636s01.dat"
+    ],
+    "parts/s/69729s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2023-07-03 {Roland Melkert} Initial info for s\\69729s01.dat"
+    ],
+    "parts/s/73878s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2025-02-12 {Philippe Hurbain} Initial info for s\\73878s01.dat"
+    ],
+    "parts/s/76959s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-05-17 {Fredrik Hareide} Initial info for s\\76959s01.dat {unofficial}"
+    ],
+    "parts/s/79180s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 11215.dat",
+      "0 !HISTORY 2024-11-20 {Roland Melkert} Corrected hole",
+      "0 !HISTORY 2024-12-06 {Roland Melkert} Moved to s\\79180s01.dat"
+    ],
+    "parts/s/80177s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2025-10-03 {Philippe Hurbain} Initial info for 80177.dat",
+      "0 !HISTORY 2025-10-30 {Roland Melkert} Moved to s\\80177s01.dat"
+    ],
+    "parts/s/801s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-06-07 {Roland Melkert} Initial info for s\\801s01.dat"
+    ],
+    "parts/s/825s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2024-06-07 {Roland Melkert} Initial info for s\\825s01.dat"
+    ],
+    "parts/s/85984s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2017-01-14 {Roland Melkert} Initial info for s\\85984s01.dat"
+    ],
+    "parts/s/87079s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for s\\87079s01.dat"
+    ],
+    "parts/s/87606s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for s\\87606s01.dat"
+    ],
+    "parts/s/93273s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for s\\93273s01.dat"
+    ],
+    "parts/s/93587s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-12-17 {Philippe Hurbain} Initial info for s\\93587s01.dat"
+    ],
+    "parts/s/93589s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for s\\93589s01.dat"
+    ],
+    "parts/s/93593s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-12-17 {Philippe Hurbain} Initial info for s\\93593s01.dat"
+    ],
+    "parts/s/93597s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-12-17 {Philippe Hurbain} Initial info for s\\93597s01.dat"
+    ],
+    "parts/s/93598s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for s\\93598s01.dat"
+    ],
+    "parts/s/93604s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for s\\93604s01.dat"
+    ],
+    "parts/s/93606s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for s\\93606s01.dat"
+    ],
+    "parts/s/98835s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-12-17 {Philippe Hurbain} Initial info for s\\98835s01.dat"
+    ],
+    "parts/u9086.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2017-01-14 {Roland Melkert} Initial info for u9086.dat"
+    ]
+  },
+  "notice": "Attribution-ShareAlike 4.0 International\n\n=======================================================================\n\nCreative Commons Corporation (\"Creative Commons\") is not a law firm and\ndoes not provide legal services or legal advice. Distribution of\nCreative Commons public licenses does not create a lawyer-client or\nother relationship. Creative Commons makes its licenses and related\ninformation available on an \"as-is\" basis. Creative Commons gives no\nwarranties regarding its licenses, any material licensed under their\nterms and conditions, or any related information. Creative Commons\ndisclaims all liability for damages resulting from their use to the\nfullest extent possible.\n\nUsing Creative Commons Public Licenses\n\nCreative Commons public licenses provide a standard set of terms and\nconditions that creators and other rights holders may use to share\noriginal works of authorship and other material subject to copyright\nand certain other rights specified in the public license below. The\nfollowing considerations are for informational purposes only, are not\nexhaustive, and do not form part of our licenses.\n\n     Considerations for licensors: Our public licenses are\n     intended for use by those authorized to give the public\n     permission to use material in ways otherwise restricted by\n     copyright and certain other rights. Our licenses are\n     irrevocable. Licensors should read and understand the terms\n     and conditions of the license they choose before applying it.\n     Licensors should also secure all rights necessary before\n     applying our licenses so that the public can reuse the\n     material as expected. Licensors should clearly mark any\n     material not subject to the license. This includes other CC-\n     licensed material, or material used under an exception or\n     limitation to copyright. More considerations for licensors:\n    wiki.creativecommons.org/Considerations_for_licensors\n\n     Considerations for the public: By using one of our public\n     licenses, a licensor grants the public permission to use the\n     licensed material under specified terms and conditions. If\n     the licensor's permission is not necessary for any reason--for\n     example, because of any applicable exception or limitation to\n     copyright--then that use is not regulated by the license. Our\n     licenses grant only permissions under copyright and certain\n     other rights that a licensor has authority to grant. Use of\n     the licensed material may still be restricted for other\n     reasons, including because others have copyright or other\n     rights in the material. A licensor may make special requests,\n     such as asking that all changes be marked or described.\n     Although not required by our licenses, you are encouraged to\n     respect those requests where reasonable. More considerations\n     for the public:\n    wiki.creativecommons.org/Considerations_for_licensees\n\n=======================================================================\n\nCreative Commons Attribution-ShareAlike 4.0 International Public\nLicense\n\nBy exercising the Licensed Rights (defined below), You accept and agree\nto be bound by the terms and conditions of this Creative Commons\nAttribution-ShareAlike 4.0 International Public License (\"Public\nLicense\"). To the extent this Public License may be interpreted as a\ncontract, You are granted the Licensed Rights in consideration of Your\nacceptance of these terms and conditions, and the Licensor grants You\nsuch rights in consideration of benefits the Licensor receives from\nmaking the Licensed Material available under these terms and\nconditions.\n\n\nSection 1 -- Definitions.\n\n  a. Adapted Material means material subject to Copyright and Similar\n     Rights that is derived from or based upon the Licensed Material\n     and in which the Licensed Material is translated, altered,\n     arranged, transformed, or otherwise modified in a manner requiring\n     permission under the Copyright and Similar Rights held by the\n     Licensor. For purposes of this Public License, where the Licensed\n     Material is a musical work, performance, or sound recording,\n     Adapted Material is always produced where the Licensed Material is\n     synched in timed relation with a moving image.\n\n  b. Adapter's License means the license You apply to Your Copyright\n     and Similar Rights in Your contributions to Adapted Material in\n     accordance with the terms and conditions of this Public License.\n\n  c. BY-SA Compatible License means a license listed at\n     creativecommons.org/compatiblelicenses, approved by Creative\n     Commons as essentially the equivalent of this Public License.\n\n  d. Copyright and Similar Rights means copyright and/or similar rights\n     closely related to copyright including, without limitation,\n     performance, broadcast, sound recording, and Sui Generis Database\n     Rights, without regard to how the rights are labeled or\n     categorized. For purposes of this Public License, the rights\n     specified in Section 2(b)(1)-(2) are not Copyright and Similar\n     Rights.\n\n  e. Effective Technological Measures means those measures that, in the\n     absence of proper authority, may not be circumvented under laws\n     fulfilling obligations under Article 11 of the WIPO Copyright\n     Treaty adopted on December 20, 1996, and/or similar international\n     agreements.\n\n  f. Exceptions and Limitations means fair use, fair dealing, and/or\n     any other exception or limitation to Copyright and Similar Rights\n     that applies to Your use of the Licensed Material.\n\n  g. License Elements means the license attributes listed in the name\n     of a Creative Commons Public License. The License Elements of this\n     Public License are Attribution and ShareAlike.\n\n  h. Licensed Material means the artistic or literary work, database,\n     or other material to which the Licensor applied this Public\n     License.\n\n  i. Licensed Rights means the rights granted to You subject to the\n     terms and conditions of this Public License, which are limited to\n     all Copyright and Similar Rights that apply to Your use of the\n     Licensed Material and that the Licensor has authority to license.\n\n  j. Licensor means the individual(s) or entity(ies) granting rights\n     under this Public License.\n\n  k. Share means to provide material to the public by any means or\n     process that requires permission under the Licensed Rights, such\n     as reproduction, public display, public performance, distribution,\n     dissemination, communication, or importation, and to make material\n     available to the public including in ways that members of the\n     public may access the material from a place and at a time\n     individually chosen by them.\n\n  l. Sui Generis Database Rights means rights other than copyright\n     resulting from Directive 96/9/EC of the European Parliament and of\n     the Council of 11 March 1996 on the legal protection of databases,\n     as amended and/or succeeded, as well as other essentially\n     equivalent rights anywhere in the world.\n\n  m. You means the individual or entity exercising the Licensed Rights\n     under this Public License. Your has a corresponding meaning.\n\n\nSection 2 -- Scope.\n\n  a. License grant.\n\n       1. Subject to the terms and conditions of this Public License,\n          the Licensor hereby grants You a worldwide, royalty-free,\n          non-sublicensable, non-exclusive, irrevocable license to\n          exercise the Licensed Rights in the Licensed Material to:\n\n            a. reproduce and Share the Licensed Material, in whole or\n               in part; and\n\n            b. produce, reproduce, and Share Adapted Material.\n\n       2. Exceptions and Limitations. For the avoidance of doubt, where\n          Exceptions and Limitations apply to Your use, this Public\n          License does not apply, and You do not need to comply with\n          its terms and conditions.\n\n       3. Term. The term of this Public License is specified in Section\n          6(a).\n\n       4. Media and formats; technical modifications allowed. The\n          Licensor authorizes You to exercise the Licensed Rights in\n          all media and formats whether now known or hereafter created,\n          and to make technical modifications necessary to do so. The\n          Licensor waives and/or agrees not to assert any right or\n          authority to forbid You from making technical modifications\n          necessary to exercise the Licensed Rights, including\n          technical modifications necessary to circumvent Effective\n          Technological Measures. For purposes of this Public License,\n          simply making modifications authorized by this Section 2(a)\n          (4) never produces Adapted Material.\n\n       5. Downstream recipients.\n\n            a. Offer from the Licensor -- Licensed Material. Every\n               recipient of the Licensed Material automatically\n               receives an offer from the Licensor to exercise the\n               Licensed Rights under the terms and conditions of this\n               Public License.\n\n            b. Additional offer from the Licensor -- Adapted Material.\n               Every recipient of Adapted Material from You\n               automatically receives an offer from the Licensor to\n               exercise the Licensed Rights in the Adapted Material\n               under the conditions of the Adapter's License You apply.\n\n            c. No downstream restrictions. You may not offer or impose\n               any additional or different terms or conditions on, or\n               apply any Effective Technological Measures to, the\n               Licensed Material if doing so restricts exercise of the\n               Licensed Rights by any recipient of the Licensed\n               Material.\n\n       6. No endorsement. Nothing in this Public License constitutes or\n          may be construed as permission to assert or imply that You\n          are, or that Your use of the Licensed Material is, connected\n          with, or sponsored, endorsed, or granted official status by,\n          the Licensor or others designated to receive attribution as\n          provided in Section 3(a)(1)(A)(i).\n\n  b. Other rights.\n\n       1. Moral rights, such as the right of integrity, are not\n          licensed under this Public License, nor are publicity,\n          privacy, and/or other similar personality rights; however, to\n          the extent possible, the Licensor waives and/or agrees not to\n          assert any such rights held by the Licensor to the limited\n          extent necessary to allow You to exercise the Licensed\n          Rights, but not otherwise.\n\n       2. Patent and trademark rights are not licensed under this\n          Public License.\n\n       3. To the extent possible, the Licensor waives any right to\n          collect royalties from You for the exercise of the Licensed\n          Rights, whether directly or through a collecting society\n          under any voluntary or waivable statutory or compulsory\n          licensing scheme. In all other cases the Licensor expressly\n          reserves any right to collect such royalties.\n\n\nSection 3 -- License Conditions.\n\nYour exercise of the Licensed Rights is expressly made subject to the\nfollowing conditions.\n\n  a. Attribution.\n\n       1. If You Share the Licensed Material (including in modified\n          form), You must:\n\n            a. retain the following if it is supplied by the Licensor\n               with the Licensed Material:\n\n                 i. identification of the creator(s) of the Licensed\n                    Material and any others designated to receive\n                    attribution, in any reasonable manner requested by\n                    the Licensor (including by pseudonym if\n                    designated);\n\n                ii. a copyright notice;\n\n               iii. a notice that refers to this Public License;\n\n                iv. a notice that refers to the disclaimer of\n                    warranties;\n\n                 v. a URI or hyperlink to the Licensed Material to the\n                    extent reasonably practicable;\n\n            b. indicate if You modified the Licensed Material and\n               retain an indication of any previous modifications; and\n\n            c. indicate the Licensed Material is licensed under this\n               Public License, and include the text of, or the URI or\n               hyperlink to, this Public License.\n\n       2. You may satisfy the conditions in Section 3(a)(1) in any\n          reasonable manner based on the medium, means, and context in\n          which You Share the Licensed Material. For example, it may be\n          reasonable to satisfy the conditions by providing a URI or\n          hyperlink to a resource that includes the required\n          information.\n\n       3. If requested by the Licensor, You must remove any of the\n          information required by Section 3(a)(1)(A) to the extent\n          reasonably practicable.\n\n  b. ShareAlike.\n\n     In addition to the conditions in Section 3(a), if You Share\n     Adapted Material You produce, the following conditions also apply.\n\n       1. The Adapter's License You apply must be a Creative Commons\n          license with the same License Elements, this version or\n          later, or a BY-SA Compatible License.\n\n       2. You must include the text of, or the URI or hyperlink to, the\n          Adapter's License You apply. You may satisfy this condition\n          in any reasonable manner based on the medium, means, and\n          context in which You Share Adapted Material.\n\n       3. You may not offer or impose any additional or different terms\n          or conditions on, or apply any Effective Technological\n          Measures to, Adapted Material that restrict exercise of the\n          rights granted under the Adapter's License You apply.\n\n\nSection 4 -- Sui Generis Database Rights.\n\nWhere the Licensed Rights include Sui Generis Database Rights that\napply to Your use of the Licensed Material:\n\n  a. for the avoidance of doubt, Section 2(a)(1) grants You the right\n     to extract, reuse, reproduce, and Share all or a substantial\n     portion of the contents of the database;\n\n  b. if You include all or a substantial portion of the database\n     contents in a database in which You have Sui Generis Database\n     Rights, then the database in which You have Sui Generis Database\n     Rights (but not its individual contents) is Adapted Material,\n     including for purposes of Section 3(b); and\n\n  c. You must comply with the conditions in Section 3(a) if You Share\n     all or a substantial portion of the contents of the database.\n\nFor the avoidance of doubt, this Section 4 supplements and does not\nreplace Your obligations under this Public License where the Licensed\nRights include other Copyright and Similar Rights.\n\n\nSection 5 -- Disclaimer of Warranties and Limitation of Liability.\n\n  a. UNLESS OTHERWISE SEPARATELY UNDERTAKEN BY THE LICENSOR, TO THE\n     EXTENT POSSIBLE, THE LICENSOR OFFERS THE LICENSED MATERIAL AS-IS\n     AND AS-AVAILABLE, AND MAKES NO REPRESENTATIONS OR WARRANTIES OF\n     ANY KIND CONCERNING THE LICENSED MATERIAL, WHETHER EXPRESS,\n     IMPLIED, STATUTORY, OR OTHER. THIS INCLUDES, WITHOUT LIMITATION,\n     WARRANTIES OF TITLE, MERCHANTABILITY, FITNESS FOR A PARTICULAR\n     PURPOSE, NON-INFRINGEMENT, ABSENCE OF LATENT OR OTHER DEFECTS,\n     ACCURACY, OR THE PRESENCE OR ABSENCE OF ERRORS, WHETHER OR NOT\n     KNOWN OR DISCOVERABLE. WHERE DISCLAIMERS OF WARRANTIES ARE NOT\n     ALLOWED IN FULL OR IN PART, THIS DISCLAIMER MAY NOT APPLY TO YOU.\n\n  b. TO THE EXTENT POSSIBLE, IN NO EVENT WILL THE LICENSOR BE LIABLE\n     TO YOU ON ANY LEGAL THEORY (INCLUDING, WITHOUT LIMITATION,\n     NEGLIGENCE) OR OTHERWISE FOR ANY DIRECT, SPECIAL, INDIRECT,\n     INCIDENTAL, CONSEQUENTIAL, PUNITIVE, EXEMPLARY, OR OTHER LOSSES,\n     COSTS, EXPENSES, OR DAMAGES ARISING OUT OF THIS PUBLIC LICENSE OR\n     USE OF THE LICENSED MATERIAL, EVEN IF THE LICENSOR HAS BEEN\n     ADVISED OF THE POSSIBILITY OF SUCH LOSSES, COSTS, EXPENSES, OR\n     DAMAGES. WHERE A LIMITATION OF LIABILITY IS NOT ALLOWED IN FULL OR\n     IN PART, THIS LIMITATION MAY NOT APPLY TO YOU.\n\n  c. The disclaimer of warranties and limitation of liability provided\n     above shall be interpreted in a manner that, to the extent\n     possible, most closely approximates an absolute disclaimer and\n     waiver of all liability.\n\n\nSection 6 -- Term and Termination.\n\n  a. This Public License applies for the term of the Copyright and\n     Similar Rights licensed here. However, if You fail to comply with\n     this Public License, then Your rights under this Public License\n     terminate automatically.\n\n  b. Where Your right to use the Licensed Material has terminated under\n     Section 6(a), it reinstates:\n\n       1. automatically as of the date the violation is cured, provided\n          it is cured within 30 days of Your discovery of the\n          violation; or\n\n       2. upon express reinstatement by the Licensor.\n\n     For the avoidance of doubt, this Section 6(b) does not affect any\n     right the Licensor may have to seek remedies for Your violations\n     of this Public License.\n\n  c. For the avoidance of doubt, the Licensor may also offer the\n     Licensed Material under separate terms or conditions or stop\n     distributing the Licensed Material at any time; however, doing so\n     will not terminate this Public License.\n\n  d. Sections 1, 5, 6, 7, and 8 survive termination of this Public\n     License.\n\n\nSection 7 -- Other Terms and Conditions.\n\n  a. The Licensor shall not be bound by any additional or different\n     terms or conditions communicated by You unless expressly agreed.\n\n  b. Any arrangements, understandings, or agreements regarding the\n     Licensed Material not stated herein are separate from and\n     independent of the terms and conditions of this Public License.\n\n\nSection 8 -- Interpretation.\n\n  a. For the avoidance of doubt, this Public License does not, and\n     shall not be interpreted to, reduce, limit, restrict, or impose\n     conditions on any use of the Licensed Material that could lawfully\n     be made without permission under this Public License.\n\n  b. To the extent possible, if any provision of this Public License is\n     deemed unenforceable, it shall be automatically reformed to the\n     minimum extent necessary to make it enforceable. If the provision\n     cannot be reformed, it shall be severed from this Public License\n     without affecting the enforceability of the remaining terms and\n     conditions.\n\n  c. No term or condition of this Public License will be waived and no\n     failure to comply consented to unless expressly agreed to by the\n     Licensor.\n\n  d. Nothing in this Public License constitutes or may be interpreted\n     as a limitation upon, or waiver of, any privileges and immunities\n     that apply to the Licensor or You, including from the legal\n     processes of any jurisdiction or authority.\n\n\n=======================================================================\n\nCreative Commons is not a party to its public\nlicenses. Notwithstanding, Creative Commons may elect to apply one of\nits public licenses to material it publishes and in those instances\nwill be considered the “Licensor.” The text of the Creative Commons\npublic licenses is dedicated to the public domain under the CC0 Public\nDomain Dedication. Except for the limited purpose of indicating that\nmaterial is shared under a Creative Commons public license or as\notherwise permitted by the Creative Commons policies published at\ncreativecommons.org/policies, Creative Commons does not authorize the\nuse of the trademark \"Creative Commons\" or any other trademark or logo\nof Creative Commons without its prior written consent including,\nwithout limitation, in connection with any unauthorized modifications\nto any of its public licenses or any other arrangements,\nunderstandings, or agreements concerning use of licensed material. For\nthe avoidance of doubt, this paragraph does not form part of the\npublic licenses.\n\nCreative Commons may be contacted at creativecommons.org."
+}

@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сортировка звуков · Brick Shift</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 16px/1.5 system-ui, sans-serif;
+      background: #17191c;
+      color: #f4f3ef;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; padding: clamp(20px, 6vw, 72px) 20px; }
+    main { max-width: 720px; margin: auto; }
+    header, .toolbar, .track {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; }
+    h2 { margin: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
+    p { margin: 0; }
+    .panel {
+      margin-top: 24px;
+      padding: clamp(16px, 4vw, 28px);
+      border: 1px solid #393e44;
+      border-radius: 16px;
+      background: #212429;
+    }
+    .muted, #folder-name { color: #b7bec7; }
+    #progress-text { font-variant-numeric: tabular-nums; }
+    progress { width: 100%; height: 8px; margin: 8px 0 24px; accent-color: #b9ed91; }
+    #categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+      gap: 8px;
+      margin-top: 20px;
+    }
+    button {
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid #48505a;
+      border-radius: 8px;
+      background: #2a3037;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    button:hover:not(:disabled) { background: #39434e; }
+    button:focus-visible { outline: 2px solid #b9ed91; outline-offset: 3px; }
+    button:disabled { opacity: .53; cursor: default; }
+    #replay { background: #b9ed91; border-color: #b9ed91; color: #1b2b15; font-weight: 650; }
+    #replay:hover:not(:disabled) { background: #ccffa9; }
+    #categories button { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    #categories .reject { color: #ffcab9; }
+    kbd { font: .85em ui-monospace, monospace; opacity: .7; }
+    .actions { margin-top: 20px; }
+    #notice { color: #ffcab9; margin-top: 16px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Сортировка звуков</h1>
+    <button id="open" type="button">Открыть папку</button>
+  </header>
+  <section class="panel" aria-label="Сортировка">
+    <p id="welcome" class="muted">Выберите папку <strong>sounds_new</strong>.</p>
+    <div id="workspace" hidden>
+      <div class="toolbar">
+        <p id="folder-name"></p>
+        <p id="progress-text" aria-live="polite"></p>
+      </div>
+      <progress id="progress" max="1" value="0" aria-label="Прогресс"></progress>
+      <div id="sound">
+        <div class="track">
+          <h2 id="filename" aria-live="polite"></h2>
+          <button id="replay" type="button">▶ Повторить <kbd>Пробел</kbd></button>
+        </div>
+        <div id="categories" aria-label="Назначить действие"></div>
+      </div>
+      <p id="complete" role="status" hidden></p>
+      <div class="toolbar actions">
+        <button id="review" type="button" hidden>Отложенные</button>
+        <button id="undo" type="button" disabled>Отменить последнее</button>
+        <span class="muted">Назначения сохраняются в JSON</span>
+      </div>
+    </div>
+    <p id="notice" role="alert" hidden></p>
+  </section>
+</main>
+<script>
+  const manifestName = "sound-assignments.json";
+  const deferredFolderName = "РЕШИТЬ ПОЗЖЕ";
+  const categories = [
+    ["1", "attach", "Присоединение"],
+    ["2", "detach", "Отделение"],
+    ["3", "delete", "Удаление"],
+    ["4", "rotate", "Поворот"],
+    ["5", "move", "Смещение"],
+    ["6", "hit", "Удар"],
+    ["7", "select", "Выбор"],
+    ["8", "later", "Решить позже"],
+    ["0", "reject", "НИКУДА"]
+  ];
+  const categoryIds = new Set(categories.map(([, id]) => id).filter(id => id !== "later"));
+  const byId = id => document.getElementById(id);
+  const openButton = byId("open");
+  const replayButton = byId("replay");
+  const undoButton = byId("undo");
+  const reviewButton = byId("review");
+  const audio = new Audio();
+  const collator = new Intl.Collator("ru", { numeric: true });
+
+  let folder;
+  let files = [];
+  let deferredFolder;
+  let deferredFiles = [];
+  let reviewing = false;
+  const skippedThisPass = new Set();
+  let assignments = new Map();
+  let history = [];
+  let current;
+  let audioUrl;
+  let busy = false;
+
+  const categoryButtons = categories.map(([key, id, label]) => {
+    const button = document.createElement("button");
+    const shortcut = document.createElement("kbd");
+    shortcut.textContent = key;
+    button.type = "button";
+    button.append(label, shortcut);
+    if (id === "reject") button.classList.add("reject");
+    button.addEventListener("click", () => assign(id));
+    byId("categories").append(button);
+    return button;
+  });
+
+  function notice(message = "") {
+    byId("notice").textContent = message;
+    byId("notice").hidden = !message;
+  }
+
+  function setBusy(value) {
+    busy = value;
+    openButton.disabled = value || typeof window.showDirectoryPicker !== "function";
+    replayButton.disabled = value || !audioUrl;
+    undoButton.disabled = value || !history.length;
+    reviewButton.disabled = value;
+    for (const button of categoryButtons) button.disabled = value || !current;
+  }
+
+  async function readAssignments(directory) {
+    let handle;
+    try {
+      handle = await directory.getFileHandle(manifestName);
+    } catch (error) {
+      if (error.name === "NotFoundError") return new Map();
+      throw error;
+    }
+    const data = JSON.parse(await (await handle.getFile()).text());
+    if (
+      data?.version !== 1 || !data.assignments ||
+      typeof data.assignments !== "object" || Array.isArray(data.assignments) ||
+      Object.values(data.assignments).some(id => !categoryIds.has(id))
+    ) {
+      throw new Error("Не удалось прочитать формат файла " + manifestName);
+    }
+    return new Map(Object.entries(data.assignments));
+  }
+
+  async function writeAssignments(directory, updated) {
+    const handle = await directory.getFileHandle(manifestName, { create: true });
+    const stream = await handle.createWritable();
+    try {
+      const data = { version: 1, assignments: Object.fromEntries(updated) };
+      await stream.write(JSON.stringify(data, null, 2) + "\n");
+      await stream.close();
+    } catch (error) {
+      await stream.abort().catch(() => {});
+      throw error;
+    }
+  }
+
+  function withManifestLock(callback) {
+    // Serialize the read and write across tabs before changing the queue.
+    return navigator.locks
+      ? navigator.locks.request("brick-shift-sound-assignments", callback)
+      : callback();
+  }
+
+  async function listWavs(directory) {
+    const found = [];
+    if (directory) {
+      for await (const entry of directory.values()) {
+        if (entry.kind === "file" && /\.wav$/i.test(entry.name)) found.push(entry);
+      }
+    }
+    return found.sort((a, b) => collator.compare(a.name, b.name));
+  }
+
+  async function findHandle(getHandle) {
+    try {
+      return await getHandle();
+    } catch (error) {
+      if (error.name !== "NotFoundError") throw error;
+    }
+  }
+
+  async function refreshFiles() {
+    deferredFolder = await findHandle(() => folder.getDirectoryHandle(deferredFolderName));
+    [files, deferredFiles, assignments] = await Promise.all([
+      listWavs(folder), listWavs(deferredFolder), readAssignments(folder)
+    ]);
+  }
+
+  async function moveWav(name, source, destination) {
+    const sourceHandle = await source.getFileHandle(name);
+    const sourceFile = await sourceHandle.getFile();
+    const original = new Uint8Array(await sourceFile.arrayBuffer());
+    let target = await findHandle(() => destination.getFileHandle(name));
+    if (!target) {
+      target = await destination.getFileHandle(name, { create: true });
+      const stream = await target.createWritable();
+      try {
+        await stream.write(original);
+        await stream.close();
+      } catch (error) {
+        await stream.abort().catch(() => {});
+        throw error;
+      }
+    }
+    const copy = new Uint8Array(await (await target.getFile()).arrayBuffer());
+    if (copy.length !== original.length || original.some((byte, index) => byte !== copy[index])) {
+      throw new Error("В папке назначения уже есть другой файл с таким именем.");
+    }
+    const latest = await sourceHandle.getFile();
+    if (latest.size !== sourceFile.size || latest.lastModified !== sourceFile.lastModified) {
+      throw new Error("Исходный WAV изменился во время переноса.");
+    }
+    await source.removeEntry(name);
+  }
+
+  async function moveToDeferred(name) {
+    const destination = await folder.getDirectoryHandle(deferredFolderName, { create: true });
+    await moveWav(name, folder, destination);
+  }
+
+  function stopAudio() {
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+    if (audioUrl) URL.revokeObjectURL(audioUrl);
+    audioUrl = undefined;
+  }
+
+  async function play() {
+    if (!audioUrl) return;
+    audio.currentTime = 0;
+    try {
+      await audio.play();
+    } catch (error) {
+      if (error.name === "NotAllowedError") notice("Для запуска звука нажмите «Повторить».");
+      else if (error.name !== "AbortError") notice("Не удалось проиграть этот файл.");
+    }
+  }
+
+  async function showNext(preferred) {
+    stopAudio();
+    const deferredNames = new Set(deferredFiles.map(({ name }) => name));
+    const sorted = files.filter(({ name }) => assignments.has(name)).length;
+    const pending = files.filter(({ name }) => !assignments.has(name) && !deferredNames.has(name));
+    const deferred = deferredFiles.filter(({ name }) => !assignments.has(name));
+    const remaining = reviewing ? deferred.filter(({ name }) => !skippedThisPass.has(name)) : pending;
+    current = remaining.find(({ name }) => name === preferred) ?? remaining[0];
+    const total = sorted + pending.length + deferred.length;
+    byId("folder-name").textContent = reviewing ? deferredFolderName : folder.name;
+    byId("progress-text").textContent = `${sorted} / ${total} · новых ${pending.length} · отложено ${deferred.length}`;
+    byId("progress").max = total || 1;
+    byId("progress").value = sorted;
+    reviewButton.textContent = reviewing ? "К новым звукам" : `Отложенные (${deferred.length})`;
+    reviewButton.hidden = !reviewing && !deferred.length;
+    byId("sound").hidden = !current;
+    byId("complete").hidden = !!current;
+    if (reviewing) {
+      byId("complete").textContent = deferred.length ? "Отложенные звуки на этот проход закончились." : "Отложенных звуков больше нет.";
+    } else {
+      byId("complete").textContent = deferred.length ? "Новых звуков больше нет. Можно открыть отложенные."
+        : total ? "Все звуки отсортированы." : "В папке нет WAV-файлов.";
+    }
+    if (!current) return;
+    byId("filename").textContent = current.name;
+    try {
+      audioUrl = URL.createObjectURL(await current.getFile());
+      audio.src = audioUrl;
+      audio.load();
+      void play();
+    } catch {
+      notice("Не удалось открыть этот WAV.");
+    }
+  }
+
+  async function openFolder() {
+    if (busy) return;
+    notice();
+    setBusy(true);
+    try {
+      const directory = await window.showDirectoryPicker({ id: "brick-shift-sounds", mode: "readwrite" });
+      const laterDirectory = await findHandle(() => directory.getDirectoryHandle(deferredFolderName));
+      const [found, deferred] = await Promise.all([listWavs(directory), listWavs(laterDirectory)]);
+      const saved = await readAssignments(directory);
+      folder = directory;
+      deferredFolder = laterDirectory;
+      files = found;
+      deferredFiles = deferred;
+      assignments = saved;
+      history = [];
+      reviewing = false;
+      skippedThisPass.clear();
+      openButton.textContent = "Сменить папку";
+      byId("welcome").hidden = true;
+      byId("workspace").hidden = false;
+      await showNext();
+    } catch (error) {
+      if (error.name !== "AbortError") notice("Не удалось открыть папку. " + error.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function assign(category) {
+    if (busy || !current) return;
+    const name = current.name;
+    notice();
+    setBusy(true);
+    try {
+      await withManifestLock(async () => {
+        await refreshFiles();
+        const source = reviewing ? deferredFiles : files;
+        if (assignments.has(name) || !source.some(file => file.name === name)) return;
+        if (category === "later") {
+          if (reviewing) {
+            skippedThisPass.add(name);
+            return;
+          }
+          await moveToDeferred(name);
+        } else {
+          if (reviewing) await moveWav(name, deferredFolder, folder);
+          const updated = new Map(assignments).set(name, category);
+          await writeAssignments(folder, updated);
+        }
+        history.push({ name, category, fromDeferred: reviewing });
+        await refreshFiles();
+      });
+      await showNext();
+    } catch (error) {
+      await recoverQueue("Не удалось завершить действие. " + error.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function undo() {
+    if (busy || !history.length) return;
+    const { name, category, fromDeferred } = history.at(-1);
+    notice();
+    setBusy(true);
+    try {
+      await withManifestLock(async () => {
+        await refreshFiles();
+        if (category === "later") {
+          if (!assignments.has(name) && deferredFiles.some(file => file.name === name)) {
+            await moveWav(name, deferredFolder, folder);
+          }
+        } else {
+          const saved = assignments.get(name);
+          if (saved === category) {
+            const updated = new Map(assignments);
+            updated.delete(name);
+            await writeAssignments(folder, updated);
+          }
+          if (fromDeferred && (saved === undefined || saved === category)) {
+            await moveToDeferred(name);
+          }
+        }
+        history.pop();
+        await refreshFiles();
+      });
+      reviewing = fromDeferred;
+      skippedThisPass.delete(name);
+      await showNext(name);
+    } catch (error) {
+      await recoverQueue("Не удалось отменить действие. " + error.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function recoverQueue(message) {
+    try {
+      await refreshFiles();
+      await showNext(current?.name);
+    } catch {
+      message += " Откройте папку заново.";
+    }
+    notice(message);
+  }
+
+  async function switchQueue() {
+    if (busy) return;
+    notice();
+    setBusy(true);
+    try {
+      await refreshFiles();
+      reviewing = !reviewing;
+      skippedThisPass.clear();
+      await showNext();
+    } catch (error) {
+      notice("Не удалось открыть список звуков. " + error.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  openButton.addEventListener("click", openFolder);
+  replayButton.addEventListener("click", play);
+  undoButton.addEventListener("click", undo);
+  reviewButton.addEventListener("click", switchQueue);
+  document.addEventListener("keydown", event => {
+    if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+    if (event.code === "Space" && current) {
+      event.preventDefault();
+      if (!event.repeat && !busy) void play();
+    }
+    const category = categories.find(([key]) => key === event.key);
+    if (category && current) {
+      event.preventDefault();
+      if (!event.repeat) void assign(category[1]);
+    }
+  });
+  setBusy(false);
+  if (typeof window.showDirectoryPicker !== "function") {
+    notice("Откройте этот HTML-файл в Chrome или Edge для доступа к папке.");
+  }
+</script>
+</body>
+</html>
