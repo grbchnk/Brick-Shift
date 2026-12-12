@@ -7,10 +7,12 @@ namespace BrickShift
     [RequireComponent(typeof(CanvasRenderer))]
     sealed class StrengthOverlay : MaskableGraphic
     {
-        static readonly Color32 Failed = new(255, 95, 63, 235);
+        // Preserve contrast above the nominal limit. A whole seam may also
+        // release studs whose individual load was below the limit.
+        internal static float BreakScale(float ratio) =>
+            Mathf.Clamp01(ratio / (1 + ratio) / .9f);
+
         static readonly Color32 Selected = new(255, 222, 79, 255);
-        static readonly Color32 Weakened = new(255, 151, 42, 255);
-        static readonly Color32 Recovered = new(109, 238, 128, 255);
         static readonly Color32 Outline = new(30, 26, 22, 255);
         static readonly Vector2[] Corners = { Vector2.up, Vector2.right, Vector2.down, Vector2.left };
         Camera view;
@@ -35,8 +37,9 @@ namespace BrickShift
             foreach (TestVehicle.BrokenMount mount in broken)
             {
                 if (mount.A == null || mount.B == null) continue;
-                if (Project(mount.A.TransformPoint(mount.PointA), out Vector2 a)) Marker(mesh, a, 4, Failed);
-                if (Project(mount.B.TransformPoint(mount.PointB), out Vector2 b)) Marker(mesh, b, 4, Failed);
+                Color32 tint = BrickShiftGame.LoadColor(BreakScale(mount.LoadRatio));
+                if (Project(mount.A.TransformPoint(mount.PointA), out Vector2 a)) Marker(mesh, a, 4, tint);
+                if (Project(mount.B.TransformPoint(mount.PointB), out Vector2 b)) Marker(mesh, b, 4, tint);
                 if (mesh.currentVertCount >= 60000) break;
             }
             foreach (TestVehicle.RecoveringMount mount in recovering)
@@ -45,8 +48,7 @@ namespace BrickShift
                 if (mount.Part == null || !Project(mount.Part.TransformPoint(mount.LocalPoint), out Vector2 position))
                     continue;
                 float progress = mount.Recovery;
-                Color32 color = progress < .33f ? Color32.Lerp(Weakened, Selected, Mathf.InverseLerp(0, .33f, progress)) :
-                    Color32.Lerp(Selected, Recovered, Mathf.InverseLerp(.65f, .9f, progress));
+                Color32 color = BrickShiftGame.LoadColor(1 - progress);
                 if (!mount.Opening)
                     color.a = (byte)(255 * (1 - Mathf.InverseLerp(.85f, 1, progress)));
                 RingMarker(mesh, position, color);

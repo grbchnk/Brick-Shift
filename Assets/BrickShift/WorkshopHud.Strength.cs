@@ -18,9 +18,9 @@ namespace BrickShift
         int shownDriveBreaks = -1, shownTrackBreaks = -1, shownImpactPart = -2;
         int shownDriveRecovering = -1, shownStrengthRecovering = -1;
         StudReleaseMode shownDriveMode, shownStrengthMode;
-        const string IndividualLegend = "Красная точка — разомкнутый шип";
-        const string RecoveryLegend = "Красная точка — разрыв\nКонтур — восстановление от оранжевого к зелёному";
-        const string OpeningLegend = "Красная точка — разрыв\nКонтур — зацепление от нуля к полному";
+        const string IndividualLegend = "Точки — нагрузка при разрыве";
+        const string RecoveryLegend = IndividualLegend + "\nКонтур зеленеет при восстановлении";
+        const string OpeningLegend = IndividualLegend + "\nКонтур краснеет при раскрытии";
         readonly List<TestVehicle.RecoveringMount> strengthRecoveringMounts = new();
         InputField force, azimuth, elevation, height, dropPitch, dropRoll;
         Text targetLabel, strengthResult, aimReading;
@@ -48,6 +48,19 @@ namespace BrickShift
             }
         }
 
+        void BreakLegend(RectTransform panel, float y)
+        {
+            Picture(panel, "Break load", TopLeft, 15, y, 274, 7).texture = strengthRamp;
+            foreach (int ratio in new[] { 0, 1, 3, 9 })
+            {
+                float x = 15 + 274 * StrengthOverlay.BreakScale(ratio);
+                TextAnchor align = ratio == 0 ? TextAnchor.MiddleLeft :
+                    ratio == 9 ? TextAnchor.MiddleRight : TextAnchor.MiddleCenter;
+                Label(panel, ratio == 9 ? "900%+" : $"{ratio * 100}%", TopLeft,
+                    Mathf.Clamp(x - 21, 15, 247), y - 7, 42, 18, 12, WorkshopPalette.Muted, align);
+            }
+        }
+
         void CreateStrengthControls()
         {
             RectTransform overlay = MakeRect(root, "Strength markers", TopLeft, 0, 0, 0, 0);
@@ -62,13 +75,14 @@ namespace BrickShift
 
             analysisButton = Action(root, "Анализ удара · I", TopLeft, 24, -HeaderHeight - 10, 168, 36,
                 game.ToggleDriveAnalysis, 16);
-            analysisPanel = Block(root, "Drive impact analysis", TopLeft, 24, -HeaderHeight - 50, 304, 128,
+            analysisPanel = Block(root, "Drive impact analysis", TopLeft, 24, -HeaderHeight - 50, 304, 159,
                 WorkshopPalette.Panel);
             analysisCounts = Label(analysisPanel, "", TopLeft, 12, -6, 280, 21, 15, WorkshopPalette.Ink);
             analysisRecovery = Label(analysisPanel, "", TopLeft, 12, -27, 280, 21, 15, WorkshopPalette.Ink);
             analysisContact = Label(analysisPanel, "", TopLeft, 12, -48, 280, 21, 15, WorkshopPalette.Ink);
             analysisLegend = Label(analysisPanel, RecoveryLegend + "\nЖёлтая точка — место удара",
                 TopLeft, 12, -72, 280, 54, 13, WorkshopPalette.Muted, TextAnchor.UpperLeft);
+            BreakLegend(analysisPanel, -126);
             SetDriveAnalysis(available: false, visible: false);
 
             strengthStart = Action(header, "Тест прочности", TopRight, -494, -11, 205, 46, game.StartStrength, 21);
@@ -89,8 +103,9 @@ namespace BrickShift
             Action(strengthPanel, "Восстановить сборку", TopLeft, 15, -461, 274, 36, game.ResetRun);
             strengthResult = Label(strengthPanel, "", TopLeft, 15, -506, 274, 83, 16, WorkshopPalette.Ink, TextAnchor.UpperLeft);
             strengthLegend = Label(strengthPanel, RecoveryLegend,
-                TopLeft, 15, -590, 274, 47, 13, WorkshopPalette.Muted, TextAnchor.UpperLeft);
-            Label(strengthPanel, "ПКМ — обзор    •    Колесо — масштаб", TopLeft, 15, -638, 274, 25, 14, WorkshopPalette.Muted);
+                TopLeft, 15, -587, 274, 34, 13, WorkshopPalette.Muted, TextAnchor.UpperLeft);
+            BreakLegend(strengthPanel, -622);
+            Label(strengthPanel, "ПКМ — обзор    •    Колесо — масштаб", TopLeft, 15, -647, 274, 20, 14, WorkshopPalette.Muted);
         }
 
         internal void DropAtSettings() => game.DropStrength(Value(height,

@@ -28,7 +28,7 @@ namespace BrickShift
         {
             public int A, B;
             public int MountA, MountB;
-            public int Bundle;
+            public int Bundle, Edge;
             public Vector3 Normal, ArmA, ArmB, SeamArm;
             public bool Hub, Failed, TrackingRecovery;
             public float SeatingLoss;
@@ -228,7 +228,7 @@ namespace BrickShift
                 bundles[bundle].Point += point;
                 Fasteners[i] = new Fastener
                 {
-                    A = a, B = b, MountA = mountA, MountB = mountB, Bundle = bundle,
+                    A = a, B = b, MountA = mountA, MountB = mountB, Bundle = bundle, Edge = i,
                     Normal = mount.Normal, ArmA = point - centers[a], ArmB = point - centers[b],
                     Hub = mount.Kind is MountKind.AxlePin or MountKind.WheelHub,
                     StudJoint = mount.Kind is MountKind.Stud or MountKind.Socket
@@ -791,6 +791,10 @@ namespace BrickShift
                 if (!Fasteners[edge].Failed) peak = Mathf.Max(peak, Demand(edge, time));
             return peak;
         }
+
+        // Capture the last solved local load before the next physics sample.
+        internal float LoadRatio(Fastener mount, double time) =>
+            Mathf.Sqrt(Mathf.Max(0, Demand(mount.Edge, time)));
 
         float Demand(int edge, double time)
         {

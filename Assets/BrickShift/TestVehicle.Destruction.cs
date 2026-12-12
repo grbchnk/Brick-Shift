@@ -60,10 +60,12 @@ namespace BrickShift
             public readonly int PartA, PartB;
             public readonly Transform A, B;
             public readonly Vector3 PointA, PointB;
+            public readonly float LoadRatio;
 
-            public BrokenMount(VehiclePart a, VehiclePart b, Transform viewA, Transform viewB, int mountA, int mountB)
+            public BrokenMount(VehiclePart a, VehiclePart b, Transform viewA, Transform viewB, int mountA, int mountB, float loadRatio)
             {
                 (PartA, PartB, A, B) = (a.Id, b.Id, viewA, viewB);
+                LoadRatio = loadRatio;
                 PointA = a.LocalMount(mountA).Position;
                 PointB = b.LocalMount(mountB).Position;
             }
@@ -530,7 +532,7 @@ namespace BrickShift
             if (failures.Count == 0) return;
             foreach (VehicleStrength.Fastener f in failures)
                 brokenMounts.Add(new BrokenMount(strength.Parts[f.A], strength.Parts[f.B],
-                    partViews[f.A], partViews[f.B], f.MountA, f.MountB));
+                    partViews[f.A], partViews[f.B], f.MountA, f.MountB, strength.LoadRatio(f, time)));
             strength.Partition(fragment.Parts, groups);
             BrickAudio.Break(failures.Count, fragment.Mass);
             if (groups.Count > 1)
