@@ -19,6 +19,7 @@ namespace BrickShift
             public int version;
             public string name;
             public long savedUtcTicks;
+            [NonSerialized] internal string FilePath;
             public SavedPart[] parts;
             public SavedLink[] connections;
 
@@ -39,7 +40,19 @@ namespace BrickShift
                         throw new InvalidDataException("Некорректная деталь в сохранении.");
                     var part = new VehiclePart(saved.id, saved.ResolveKind(), saved.position, saved.rotation.normalized,
                         saved.role, saved.paint, saved.customColor ? saved.color : (Color32?)null, saved.mirrored,
-                        saved.controlRoot);
+                        saved.controlRoot).WithGroup(saved.group);
+                    if (saved.jointAngles is { Length: > 0 })
+                    {
+                        int length = part.Spec.Articulation?.segments.Length ?? (part.Spec.Turntable || part.Spec.PivotDoor ? 1 : 0);
+                        if (length != saved.jointAngles.Length) throw new InvalidDataException("Неверное число шарниров.");
+                        for (int i = 0; i < length; i++)
+                        {
+                            float angle = saved.jointAngles[i];
+                            Vector2 limits = part.Spec.WorkshopLimits(i);
+                            if (!(angle >= limits.x && angle <= limits.y)) throw new InvalidDataException("Недопустимый угол шарнира.");
+                        }
+                        part = part.WithAngles((float[])saved.jointAngles.Clone());
+                    }
                     index.Add(part.Id, part);
                     result.Add(part);
                 }
@@ -59,19 +72,22 @@ namespace BrickShift
         [Serializable] internal sealed class SavedPart
         {
             public int id;
-            public string stock, ldraw;
+            public string stock, ldraw, group;
             public DriveClass axleVariant;
             public Vector3 position;
             public Quaternion rotation;
             public PartPaint paint;
             public WheelRole role;
             public bool customColor, mirrored, controlRoot;
+            public float[] jointAngles;
             public Color32 color;
 
             internal SavedPart(VehiclePart part)
             {
                 id = part.Id;
+                group = part.GroupId;
                 controlRoot = part.IsControlRoot;
+                jointAngles = part.JointAngles;
                 PartKind baseKind = part.Spec.AxleBaseKind ?? part.Kind;
                 if (part.Spec.AxleBaseKind.HasValue)
                     axleVariant = part.Spec.AxleTuning.Class;
@@ -193,6 +209,7 @@ namespace BrickShift
                     if (entry == null || string.IsNullOrWhiteSpace(entry.name) || entry.name.Length > 80 ||
                         entry.parts == null || entry.parts.Length == 0 || entry.parts.Length > MaximumParts)
                         throw new InvalidDataException("Повреждён заголовок сохранения.");
+                    entry.FilePath = file;
                     result.Add(entry);
                 }
                 catch (Exception error) when (error is InvalidDataException or IOException or ArgumentException or UnauthorizedAccessException)
@@ -226,17 +243,36 @@ namespace BrickShift
             Directory.CreateDirectory(directory);
             // Each save is a new snapshot. Only the completed rename makes it visible to the catalogue.
             string path = Path.Combine(directory, Guid.NewGuid().ToString("N") + Extension);
+            Write(path, json);
+            entry.FilePath = path;
+            return entry;
+        }
+
+        internal void Rename(Entry entry, string name)
+        {
+            name = name?.Trim();
+            if (string.IsNullOrEmpty(name) || name.Length > 80) throw new InvalidDataException("Введите название модуля.");
+            string old = entry.name;
+            entry.name = name;
+            try { Write(entry.FilePath, JsonUtility.ToJson(entry), true); }
+            catch { entry.name = old; throw; }
+        }
+
+        internal void Delete(Entry entry) => File.Delete(entry.FilePath);
+
+        static void Write(string path, string json, bool replace = false)
+        {
             string staging = path + ".tmp";
             try
             {
                 File.WriteAllText(staging, json);
-                File.Move(staging, path);
+                if (replace) File.Replace(staging, path, null);
+                else File.Move(staging, path);
             }
             finally
             {
                 if (File.Exists(staging)) File.Delete(staging);
             }
-            return entry;
         }
 
         static bool Finite(Vector3 point) =>

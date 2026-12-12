@@ -20,6 +20,7 @@ namespace BrickShift
 
         static readonly System.Comparison<Piece> NearestFirst = (a, b) => a.ReleaseDistance.CompareTo(b.ReleaseDistance);
         readonly List<Piece> pieces = new();
+        float soundMassGrams;
         int preparedPieces;
         Rigidbody debrisTemplate;
         Vector3 impactPoint, impactVelocity;
@@ -34,8 +35,11 @@ namespace BrickShift
         internal float LastReleaseTime { get; private set; } = float.NegativeInfinity;
         internal bool CanBreakAt(Vector3 velocity) => !fractured && velocity.sqrMagnitude >= 64;
 
-        internal void Add(Transform piece, float grams) =>
+        internal void Add(Transform piece, float grams)
+        {
+            soundMassGrams += grams;
             pieces.Add(new Piece { View = piece, Mass = SimulationScale.Active.Kilograms(grams) });
+        }
 
         // Unity delivers collision messages to disabled behaviours. Keep the
         // frame callbacks off until a collision actually starts a release.
@@ -84,6 +88,8 @@ namespace BrickShift
             if (!pending) return;
             pending = false;
             fractured = true;
+            // This obstacle has no fastener graph. Estimate breaks from released pieces.
+            BrickAudio.Break(Mathf.Max(1, PieceCount - 1), soundMassGrams);
             batch = GamePreferences.Current.BatchImpactDebris && PieceCount >= LargeStructure;
             if (batch)
             {

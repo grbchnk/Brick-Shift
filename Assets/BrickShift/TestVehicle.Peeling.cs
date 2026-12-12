@@ -11,18 +11,86 @@ namespace BrickShift
         readonly Dictionary<int, Transform> openingVisuals = new();
         readonly List<int> activeOpeningVisuals = new();
 
-        internal StudReleaseMode StudRelease => strength?.StudRelease ?? StudReleaseMode.Recovery;
+        internal StudReleaseMode StudRelease => strength?.StudRelease ?? GamePreferences.DefaultStudRelease;
         bool ShowsProgressiveRelease => StudRelease == StudReleaseMode.Progressive;
 
-        void UpdateOpeningVisuals()
+        readonly HashSet<int> axleParts = new();
+
+        void SyncOpeningPoses(bool reconnect = false)
         {
-            if (!ShowsProgressiveRelease) return;
-            openingPoses.Clear();
-            strength.CollectOpeningVisuals(openingPoses, Time.timeAsDouble);
+            if (ShowsProgressiveRelease && strength.CollectOpeningVisuals(openingPoses, Time.fixedTimeAsDouble))
+                ApplyOpeningPoses();
+            else if (!reconnect) return;
+
+            foreach (RunningWheel wheel in wheels)
+            {
+                if (wheel.Bearing == null || wheel.AxlePart < 0) continue;
+                bool opened = visibleOpenings.TryGetValue(wheel.AxlePart, out var pose);
+                BindBearing(wheel, opened ? pose.Rotation : Quaternion.identity, pose.Offset);
+            }
+        }
+
+        // Unity captures the connected angular frame when a joint is bound.
+        // Bind in the design pose, never in the current steered or deflected pose.
+        static void BindBearing(RunningWheel wheel, Quaternion rotation, Vector3 offset)
+        {
+            Rigidbody host = wheel.Fragment.Body;
+            Joint joint = wheel.Steering != null ? wheel.Steering : wheel.Bearing;
+            if (joint.connectedBody == host && rotation.Equals(wheel.MountRotation) &&
+                offset.Equals(wheel.MountOffset)) return;
+
+            Quaternion frame = host.rotation;
+            Quaternion delta = frame * rotation * Quaternion.Inverse(wheel.MountRotation) * Quaternion.Inverse(frame);
+            Vector3 anchor = rotation * wheel.MountPoint + offset;
+            Vector3 point = host.position + frame * anchor;
+            Rigidbody carrier = wheel.Knuckle != null ? wheel.Knuckle : wheel.Tire;
+            Quaternion neutral = frame * rotation * wheel.Upright;
+            Quaternion current = delta * carrier.rotation;
+            // Keep only the permitted relative rotation (steering or spin).
+            Quaternion relative = Quaternion.Inverse(neutral) * current;
+            Vector3 axis = wheel.Knuckle != null ? Vector3.up : Vector3.right;
+            Vector3 twist = Vector3.Project(new Vector3(relative.x, relative.y, relative.z), axis);
+            Quaternion aligned = neutral * new Quaternion(twist.x, twist.y, twist.z, relative.w).normalized;
+            Quaternion correction = aligned * Quaternion.Inverse(carrier.rotation);
+            // Transport spin with the bearing instead of feeding the old
+            // transverse angular velocity back as a constraint impulse.
+            if (!wheel.Tire.isKinematic)
+                wheel.Tire.angularVelocity = host.angularVelocity +
+                    correction * (wheel.Tire.angularVelocity - host.angularVelocity);
+            Vector3 center = point - aligned * joint.anchor;
+            if (wheel.Knuckle != null)
+            {
+                Quaternion tireRotation = correction * wheel.Tire.rotation;
+                Vector3 bearing = aligned * wheel.AxleInKnuckle;
+                tireRotation = Quaternion.FromToRotation(tireRotation * Vector3.right, bearing) * tireRotation;
+                SetBearingPose(wheel.Tire, center - tireRotation * wheel.Bearing.anchor, tireRotation);
+            }
+            // The joint frame is built from Transforms, which can still contain
+            // the interpolated render pose after a Rigidbody teleport.
+            host.transform.SetPositionAndRotation(host.position, frame);
+            joint.connectedBody = null;
+            SetBearingPose(carrier, point - neutral * joint.anchor, neutral);
+            joint.connectedBody = host;
+            joint.connectedAnchor = anchor;
+            SetBearingPose(carrier, center, aligned);
+            wheel.HubMoved = true;
+            wheel.MountRotation = rotation;
+            wheel.MountOffset = offset;
+        }
+
+        static void SetBearingPose(Rigidbody body, Vector3 position, Quaternion rotation)
+        {
+            body.transform.SetPositionAndRotation(position, rotation);
+            body.position = position;
+            body.rotation = rotation;
+        }
+
+        void ApplyOpeningPoses()
+        {
             visibleOpenings.Clear();
             foreach (VehicleStrength.OpeningPose pose in openingPoses)
             {
-                if (partViews[pose.Part] == null) continue;
+                if (partViews[pose.Part] == null || wheelsByPart[pose.Part] != null) continue;
                 visibleOpenings[pose.Part] = visibleOpenings.TryGetValue(pose.Part, out var parent)
                     ? new VehicleStrength.OpeningPose(pose.Part, parent.Offset + parent.Rotation * pose.Offset,
                         parent.Rotation * pose.Rotation) : pose;
@@ -30,12 +98,25 @@ namespace BrickShift
 
             foreach (int index in activeOpeningVisuals)
             {
-                if (!visibleOpenings.ContainsKey(index))
-                    openingVisuals[index].SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+                if (visibleOpenings.ContainsKey(index)) continue;
+                if (axleParts.Contains(index))
+                {
+                    VehiclePart part = strength.Parts[index];
+                    partViews[index].SetLocalPositionAndRotation(part.Position, part.Rotation);
+                }
+                else openingVisuals[index].SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
             }
             activeOpeningVisuals.Clear();
             foreach (var (index, pose) in visibleOpenings)
             {
+                activeOpeningVisuals.Add(index);
+                if (axleParts.Contains(index))
+                {
+                    VehiclePart part = strength.Parts[index];
+                    partViews[index].SetLocalPositionAndRotation(pose.Rotation * part.Position + pose.Offset,
+                        pose.Rotation * part.Rotation);
+                    continue;
+                }
                 if (!openingVisuals.TryGetValue(index, out Transform visual))
                 {
                     visual = CreateOpeningVisual(index);
@@ -49,7 +130,6 @@ namespace BrickShift
                 Quaternion turn = bodyToPart * pose.Rotation * Quaternion.Inverse(bodyToPart);
                 if (strength.Parts[index].Mirrored) turn = VehiclePart.ReflectRotation(turn);
                 visual.SetLocalPositionAndRotation(root.InverseTransformPoint(target), turn);
-                activeOpeningVisuals.Add(index);
             }
         }
 

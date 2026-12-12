@@ -7,11 +7,12 @@ using UnityEngine;
 
 namespace BrickShift
 {
-    internal sealed class VehicleModelImport
+    internal sealed partial class VehicleModelImport
     {
         const long MaximumBytes = 12 * 1024 * 1024;
         const int MaximumReferences = 15000;
         const float Ldu = PartSpec.Stud / 20;
+        const float WheelComponentTolerance = 1.5f; // LDU, including rounded legacy poses.
         static readonly char[] Separators = { ' ', '\t' };
 
         sealed class Section
@@ -29,10 +30,18 @@ namespace BrickShift
         [Serializable] sealed class Palette { public Swatch[] colors; }
         [Serializable] sealed class Swatch { public int code; public string rgba; }
 
+        static readonly (string Rim, string Tyre, string Id, float Offset)[] wheelAssemblies =
+        {
+            ("6014a", "6015", "6014ac01", -6),
+            ("30027a", "30028b", "30027ac01", 0),
+            ("93595", "50951", "93595-50951", 0)
+        };
+
         readonly Dictionary<string, Document> files = new(StringComparer.OrdinalIgnoreCase);
         readonly Dictionary<int, Color32> palette = new();
-        readonly HashSet<string> unavailable = new(StringComparer.OrdinalIgnoreCase);
+        readonly List<(string Name, Matrix4x4 Pose, Color32? Color)> missing = new();
         readonly HashSet<Section> active = new();
+        readonly List<(string Name, Matrix4x4 Pose, Color32? Color)> references = new();
         readonly List<VehiclePart> parts = new();
         readonly string rootFolder;
         int visits;
@@ -50,21 +59,34 @@ namespace BrickShift
 
         internal static (string Name, VehicleAssembly Assembly) Read(string path)
         {
+            var result = Import(path, true);
+            return (result.Name, result.Assembly);
+        }
+
+        internal static (string Name, VehicleAssembly Assembly, int Replaced, int Skipped) Import(string path, bool replaceOptional)
+        {
             path = Path.GetFullPath(path.Trim().Trim('"'));
             if (!IsModel(path))
                 throw new InvalidDataException("Выберите модель LDraw с расширением .ldr или .mpd.");
             var reader = new VehicleModelImport(Path.GetDirectoryName(path));
             Document document = reader.ReadDocument(path);
             reader.Expand(document, document.Root, Matrix4x4.identity, null, 0);
-            if (reader.unavailable.Count > 0)
-            {
-                string shown = string.Join(", ", reader.unavailable.OrderBy(id => id).Take(12));
-                string extra = reader.unavailable.Count > 12 ? $" и ещё {reader.unavailable.Count - 12}" : "";
-                throw new InvalidDataException($"Нет совместимых деталей или подмоделей: {shown}{extra}.");
-            }
+            reader.BuildParts();
+            int replaced = reader.RestoreMissing(replaceOptional);
             if (reader.parts.Count == 0)
                 throw new InvalidDataException("В файле нет деталей для мастерской.");
-            return (Path.GetFileNameWithoutExtension(path), VehicleAssembly.FromPlacedParts(Center(reader.parts)));
+            SeatWheels(reader.parts);
+            SeatLooseStuds(reader.parts);
+            try
+            {
+                var assembly = VehicleAssembly.FromPlacedParts(Center(reader.parts));
+                return (Path.GetFileNameWithoutExtension(path), assembly, replaced, reader.missing.Count - replaced);
+            }
+            catch (InvalidDataException) when (reader.missing.Count > 0)
+            {
+                string names = string.Join(", ", reader.missing.Select(item => item.Name).Distinct().Take(6));
+                throw new InvalidDataException($"Не удалось сохранить все соединения. Проверьте недостающие детали — {names}.");
+            }
         }
 
         static List<VehiclePart> Center(List<VehiclePart> parts)
@@ -166,33 +188,171 @@ namespace BrickShift
                 {
                     if (IsModel(name) || child.Lines.Count > 0 && child.Lines.All(item => item.Line[0] == '1'))
                         Expand(document, child, pose, color, depth + 1);
-                    else unavailable.Add(name);
+                    else missing.Add((name, pose, color));
                 }
                 else if (IsModel(name))
                 {
                     string path = ResolveModelPath(document.Path, name);
-                    if (path == null) unavailable.Add(name);
+                    if (path == null) missing.Add((name, pose, color));
                     else
                     {
                         Document other = ReadDocument(path);
                         Expand(other, other.Root, pose, color, depth + 1);
                     }
                 }
-                else if (PartSpec.TryFindLDraw(name, out PartKind kind) &&
-                    PartSpec.Catalog[(int)kind].TryModelFrame(out Vector3 origin, out Quaternion basis))
-                {
-                    if (parts.Count >= VehicleLibrary.MaximumParts)
-                        throw new InvalidDataException("Модель содержит больше 2500 деталей.");
-                    Quaternion rotation = Rotation(pose) * Quaternion.Inverse(basis);
-                    Vector3 point = Convert(pose.GetColumn(3)) * Ldu - rotation * origin;
-                    if (!float.IsFinite(point.x) || !float.IsFinite(point.y) || !float.IsFinite(point.z))
-                        throw new InvalidDataException("В модели есть некорректное положение детали.");
-                    parts.Add(new VehiclePart(parts.Count + 1, kind, point, rotation, WheelRole.Automatic,
-                        importedColor: color));
-                }
-                else unavailable.Add(name);
+                else references.Add((name, pose, color));
             }
             active.Remove(section);
+        }
+
+        void BuildParts()
+        {
+            // LDraw files can place the rim and the rubber separately. The game
+            // simulates their known combinations as a single running wheel.
+            var tyres = references.Select((reference, index) => (Reference: reference, Index: index))
+                .ToLookup(item => CanonicalWheelComponent(item.Reference.Name));
+            var consumed = new HashSet<int>();
+            for (int i = 0; i < references.Count; i++)
+            {
+                var rim = references[i];
+                string id = CanonicalWheelComponent(rim.Name);
+                foreach (var combination in wheelAssemblies)
+                {
+                    if (combination.Rim != id ||
+                        !PartSpec.TryFindLDraw(combination.Id, out _))
+                        continue;
+                    Vector3 seat = rim.Pose.MultiplyPoint3x4(new Vector3(0, 0, combination.Offset));
+                    Vector3 axis = rim.Pose.GetColumn(2);
+                    float nearest = WheelComponentTolerance * WheelComponentTolerance;
+                    int match = -1;
+                    foreach (var item in tyres[combination.Tyre])
+                    {
+                        if (consumed.Contains(item.Index)) continue;
+                        Matrix4x4 pose = item.Reference.Pose;
+                        if (item.Reference.Name.Equals("30028.dat", StringComparison.OrdinalIgnoreCase))
+                            // The old DAT forwards to 30028b with an offset and a turn.
+                            pose *= Matrix4x4.TRS(new Vector3(5, 0, 0), Quaternion.AngleAxis(-90, Vector3.up), Vector3.one);
+                        float distance = ((Vector3)pose.GetColumn(3) - seat).sqrMagnitude;
+                        if (distance >= nearest || Mathf.Abs(Vector3.Dot(axis, pose.GetColumn(2))) < .999f)
+                            continue;
+                        nearest = distance;
+                        match = item.Index;
+                    }
+                    if (match < 0) continue;
+                    references[i] = (combination.Id, rim.Pose, rim.Color);
+                    consumed.Add(match);
+                    break;
+                }
+            }
+
+            for (int i = 0; i < references.Count; i++)
+            {
+                if (consumed.Contains(i)) continue;
+                var reference = references[i];
+                if (!PartSpec.TryFindLDraw(reference.Name, out PartKind kind) ||
+                    !PartSpec.Catalog[(int)kind].TryModelFrame(out Vector3 origin, out Quaternion basis))
+                {
+                    missing.Add(reference);
+                    continue;
+                }
+                if (parts.Count >= VehicleLibrary.MaximumParts)
+                    throw new InvalidDataException("Модель содержит больше 2500 деталей.");
+                Quaternion rotation = Rotation(reference.Pose) * Quaternion.Inverse(basis);
+                Vector3 point = Convert(reference.Pose.GetColumn(3)) * Ldu - rotation * origin;
+                if (!float.IsFinite(point.x) || !float.IsFinite(point.y) || !float.IsFinite(point.z))
+                    throw new InvalidDataException("В модели есть некорректное положение детали.");
+                parts.Add(new VehiclePart(parts.Count + 1, kind, point, rotation, WheelRole.Automatic,
+                    importedColor: reference.Color));
+            }
+        }
+
+        static string CanonicalWheelComponent(string name)
+        {
+            string id = name.ToLowerInvariant();
+            if (id.EndsWith(".dat", StringComparison.Ordinal)) id = id[..^4];
+            return id switch { "6014" => "6014a", "30028" => "30028b", _ => id };
+        }
+
+        static void SeatWheels(List<VehiclePart> parts)
+        {
+            var pins = parts.Where(part => part.Spec.Shape == PartShape.Axle)
+                .SelectMany(part => Enumerable.Range(0, part.Spec.Mounts.Count)
+                    .Select(part.WorldMount).Where(mount => mount.Kind == MountKind.AxlePin)).ToArray();
+            var used = new HashSet<int>();
+            foreach (VehiclePart wheel in parts.Where(part => part.IsWheel).ToArray())
+            {
+                float nearest = PartSpec.PinReach * PartSpec.PinReach;
+                int match = -1;
+                Vector3 offset = default;
+                for (int i = 0; i < wheel.Spec.Mounts.Count; i++)
+                {
+                    Mount hub = wheel.WorldMount(i);
+                    if (hub.Kind != MountKind.WheelHub) continue;
+                    for (int j = 0; j < pins.Length; j++)
+                    {
+                        Mount pin = pins[j];
+                        Vector3 delta = pin.Position - hub.Position;
+                        if (used.Contains(j) || !hub.Faces(pin, Quaternion.identity) || delta.sqrMagnitude >= nearest ||
+                            Vector3.ProjectOnPlane(delta, pin.Normal).sqrMagnitude > Ldu * Ldu)
+                            continue;
+                        nearest = delta.sqrMagnitude;
+                        match = j;
+                        offset = delta;
+                    }
+                }
+                if (match < 0) continue;
+                used.Add(match);
+                parts[wheel.Id - 1] = wheel.At(wheel.Position + offset, wheel.Rotation);
+            }
+        }
+
+        static void SeatLooseStuds(List<VehiclePart> parts)
+        {
+            // Some models seat a loose decorative part a fraction of a plate
+            // away from its studs. Move only isolated parts onto free mounts.
+            var links = VehicleAssembly.FindPlacedConnections(parts);
+            var occupied = new HashSet<(int, int)>();
+            foreach (PartConnection link in links)
+            {
+                occupied.Add((link.PartA, link.MountA));
+                occupied.Add((link.PartB, link.MountB));
+            }
+            var connected = occupied.Select(mount => mount.Item1).ToHashSet();
+            var seats = parts.Where(part => connected.Contains(part.Id))
+                .SelectMany(part => Enumerable.Range(0, part.Spec.Mounts.Count)
+                    .Where(i => !occupied.Contains((part.Id, i)))
+                    .Select(i => (Part: part.Id, Index: i, Mount: part.WorldMount(i))))
+                .Where(seat => seat.Mount.Kind is MountKind.Stud or MountKind.Socket).ToArray();
+            float reach = PartSpec.Plate / 2 + .001f;
+            foreach (VehiclePart part in parts.Where(part => !part.IsWheel && !connected.Contains(part.Id)).ToArray())
+            {
+                Vector3 best = default;
+                int bestCount = 0;
+                var mounts = Enumerable.Range(0, part.Spec.Mounts.Count).Select(part.WorldMount)
+                    .Where(mount => mount.Kind is MountKind.Stud or MountKind.Socket).ToArray();
+                var pairs = (from mount in mounts
+                             from seat in seats
+                             let target = seat.Mount
+                             where mount.Accepts(target) && mount.Faces(target, Quaternion.identity)
+                             let delta = target.Position - mount.Position
+                             where delta.sqrMagnitude <= reach * reach
+                             select (seat.Part, seat.Index, Delta: delta)).ToArray();
+                foreach (var pair in pairs)
+                {
+                    if (occupied.Contains((pair.Part, pair.Index))) continue;
+                    int count = pairs.Count(other => !occupied.Contains((other.Part, other.Index)) &&
+                        (other.Delta - pair.Delta).sqrMagnitude < .000001f);
+                    if (count < bestCount || count == bestCount && pair.Delta.sqrMagnitude >= best.sqrMagnitude)
+                        continue;
+                    best = pair.Delta;
+                    bestCount = count;
+                }
+                if (bestCount == 0) continue;
+                parts[part.Id - 1] = part.At(part.Position + best, part.Rotation);
+                foreach (var pair in pairs)
+                    if ((pair.Delta - best).sqrMagnitude < .000001f)
+                        occupied.Add((pair.Part, pair.Index));
+            }
         }
 
         string ResolveModelPath(string document, string relative)

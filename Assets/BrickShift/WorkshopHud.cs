@@ -15,8 +15,8 @@ namespace BrickShift
         const float CardWidth = 119;
         const float CardHeight = 133;
         const float ToolGroupGap = 9;
-        const float PaletteWidth = 201;
-        const float PaletteHeight = 164;
+        const float PaletteWidth = 284;
+        const float PaletteHeight = 370;
         static readonly Vector2 TopLeft = new(0, 1);
         static readonly Vector2 TopRight = new(1, 1);
         static readonly Vector2 BottomLeft = Vector2.zero;
@@ -148,7 +148,7 @@ namespace BrickShift
             sidebar = Block(root, "Catalog", TopLeft, 0, -HeaderHeight, SidebarWidth, -HeaderHeight, WorkshopPalette.Panel, square: true);
             sidebar.anchorMin = BottomLeft;
             Block(sidebar, "Catalog edge", TopRight, -1, 0, 1, 0, WorkshopPalette.Line, square: true).anchorMin = new Vector2(1, 0);
-            string[] names = { "Брики", "Пластины", "Плитки", "Арки", "Округлые", "Скосы", "Консоли", "Колёса", "Крепления", "Двери", "Окна", "Стёкла", "Крылья", "Люди", "Экстрим" };
+            string[] names = { "Брики", "Пластины", "Плитки", "Арки", "Округлые", "Скосы", "Консоли", "Колёса", "Крепления", "Двери", "Окна", "Стёкла", "Крылья", "Люди", "Экстрим", "Шарниры", "Кузов", "Клипсы", "Аксесс.", "Модули" };
             for (int i = 0; i < tabs.Length; i++)
             {
                 PartCategory tab = (PartCategory)i;
@@ -156,7 +156,8 @@ namespace BrickShift
                     74, 32, () => ShowCategory(tab), 14);
             }
 
-            RectTransform viewport = Block(sidebar, "Catalog viewport", TopLeft, 14, -134, -26, -196,
+            int catalogTop = 23 + (tabs.Length + 4) / 5 * 37;
+            RectTransform viewport = Block(sidebar, "Catalog viewport", TopLeft, 14, -catalogTop, -26, -catalogTop - 62,
                 Color.clear, square: true);
             viewport.anchorMin = BottomLeft;
             viewport.anchorMax = TopRight;
@@ -177,6 +178,9 @@ namespace BrickShift
             BindHover(symmetry.gameObject, "Зеркальная установка относительно продольной плоскости");
             padClearButton = Action(sidebar, "Очистить", BottomLeft, 275, 49, 120, 36, game.ClearAssembly);
 
+            CreateVisibilityControls();
+            CreateNavigation();
+            CreateEngineering();
             toolbar = MakeRect(root, "Part tools", TopLeft, 0, 0, 0, 36);
             partActions = Block(toolbar, "Part actions", TopLeft, 0, 0, 0, 36, WithAlpha(WorkshopPalette.Panel, .88f));
             partProperties = Block(toolbar, "Part properties", TopLeft, 0, 0, 0, 36, WorkshopPalette.Panel);
@@ -184,6 +188,9 @@ namespace BrickShift
             flip = IconAction(partActions, ToolIcon.Flip, "Перевернуть на 180°", game.FlipPart);
             copy = IconAction(partActions, ToolIcon.Copy, "Копировать", game.DuplicatePart);
             move = IconAction(partActions, ToolIcon.Move, "Снять и переместить", game.PickUpPart);
+            IconAction(partActions, ToolIcon.Hide, "Скрыть выделение  H", game.HideSelection);
+            IconAction(partActions, ToolIcon.Isolate, "Изолировать / вернуть  /", game.ToggleIsolation);
+            CreateGroupTools();
             remove = IconAction(partActions, ToolIcon.Remove, "Удалить", game.RemovePart);
             paint = Action(partProperties, "", TopLeft, 0, 0, 30, 30, TogglePaintPalette, objectName: "Цвет детали");
             paintSwatch = MakeSwatch(paint, 5, 20);
@@ -198,14 +205,15 @@ namespace BrickShift
             for (int i = 0; i < PaintColors.Length; i++)
             {
                 var (color, name) = PaintColors[i];
-                Button chip = Action(paintPalette, "", TopLeft, 8 + i % 7 * 27, -8 - i / 7 * 29, 24, 24,
+                Button chip = Action(paintPalette, "", TopLeft, 12 + i % 7 * 38, -10 - i / 7 * 31, 32, 28,
                     () => ApplyPaint(color), objectName: name);
-                MakeSwatch(chip, 2, 20).color = WorkshopPalette.Plastic(new VehiclePart(0, PartKind.Brick,
+                MakeSwatch(chip, 3, 22).color = WorkshopPalette.Plastic(new VehiclePart(0, PartKind.Brick,
                     Vector3.zero, Quaternion.identity, WheelRole.Free, color));
                 BindHover(chip.gameObject, name);
                 paintButtons.Add(color, chip);
             }
-            padCatalogColor = Action(paintPalette, "Цвет из каталога", TopLeft, 8, -127, PaletteWidth - 16, 29,
+            CreateColorPicker();
+            padCatalogColor = Action(paintPalette, "Из каталога", TopLeft, 12, -325, 122, 34,
                 () => ApplyPaint(PartPaint.Catalog), 14);
             paintPalette.gameObject.SetActive(false);
             selectionInfo = Block(root, "Selected part specifications", new Vector2(1, 0), -348, PartStats.Height + 42,
@@ -246,13 +254,20 @@ namespace BrickShift
 
         public void Dispose()
         {
+            ClearModules();
             ClearGarageCards();
             thumbs.Dispose();
+            UnityEngine.Object.Destroy(strengthRamp);
+            UnityEngine.Object.Destroy(hueTexture);
+            UnityEngine.Object.Destroy(colorTexture);
             UnityEngine.Object.Destroy(rounded);
             UnityEngine.Object.Destroy(roundTexture);
         }
 
         public bool Covers(Vector2 point) => GarageOpen || OptionsVisible || Contains(header, point) || Contains(sidebar, point) ||
+            Contains(engineeringPanel, point) || Contains((RectTransform)engineeringButton.transform, point) ||
+            Contains(navigationPanel, point) || Contains((RectTransform)layersButton.transform, point) || Contains(slicePanel, point) ||
+            Contains((RectTransform)restoreButton.transform, point) || Contains((RectTransform)exitIsolation.transform, point) ||
             Contains(partActions, point) || Contains(partProperties, point) || Contains(paintPalette, point) ||
             Contains(strengthPanel, point) || Contains(rampControls, point) ||
             Contains((RectTransform)analysisButton.transform, point) || Contains(analysisPanel, point);
@@ -269,8 +284,9 @@ namespace BrickShift
         {
             if (ClosePaintPalette() || game.Selected == null) return;
             palettePartId = game.Selected.Id;
+            ResetColorPicker();
             foreach (var chip in paintButtons)
-                Tint(chip.Value, game.SelectedParts.All(part => part.Paint == chip.Key && !part.SourceColor.HasValue) ?
+                Tint(chip.Value, game.SelectedParts.All(part => part.Paint == chip.Key) ?
                     WorkshopPalette.Gold : WorkshopPalette.Line);
             tooltip.gameObject.SetActive(false);
             paintPalette.SetAsLastSibling();
@@ -303,10 +319,7 @@ namespace BrickShift
             item.gameObject.activeInHierarchy && RectTransformUtility.RectangleContainsScreenPoint(item, point);
 
         public static PartKind[] CatalogOrder(PartCategory tab) => Enumerable.Range(0, PartSpec.Catalog.Length).Select(i => (PartKind)i)
-            // Legacy motorized copies still resolve from saves. LightAxle is
-            // the catalog entry for the shared lightweight 1 × 4 housing.
-            .Where(k => PartSpec.Catalog[(int)k].Category == tab &&
-                !PartSpec.Catalog[(int)k].AxleBaseKind.HasValue && k != PartKind.GentleAxle14)
+            .Where(k => PartSpec.Catalog[(int)k].Category == tab)
             .OrderBy(k => PartSpec.Catalog[(int)k].Shape)
             .ThenBy(k => PartSpec.Catalog[(int)k].AxleTuning.Class)
             .ThenBy(k => PartSpec.Catalog[(int)k].TireTuning.Material)
@@ -325,6 +338,7 @@ namespace BrickShift
         void ShowCategory(PartCategory tab)
         {
             tooltip.gameObject.SetActive(false);
+            ClearModules();
             category = tab;
             foreach (Button card in cards.Values)
             {
@@ -334,6 +348,12 @@ namespace BrickShift
             cards.Clear();
             cardPreviews.Clear();
             int index = 0;
+            if (tab == PartCategory.Modules)
+            {
+                BuildModules();
+                UpdateCards();
+                return;
+            }
             foreach (PartKind kind in CatalogOrder(tab))
             {
                 PartSpec part = PartSpec.Catalog[(int)kind];
@@ -378,6 +398,7 @@ namespace BrickShift
         {
             if (!sidebar.gameObject.activeInHierarchy)
                 return;
+            if (category == PartCategory.Modules) { DrawModulePreview(); return; }
             int remaining = 6;
             foreach (var card in cardPreviews)
             {
@@ -403,6 +424,11 @@ namespace BrickShift
             bool wheel = selected && game.CanSetWheelRoles;
             bool multiple = selected && game.SelectionCount > 1;
             sidebar.gameObject.SetActive(!run);
+            navigationPanel.gameObject.SetActive(!run);
+            RefreshEngineering();
+            contactLayer.gameObject.SetActive(!run);
+            if (run) ShowArrows(false);
+            RefreshVisibilityControls();
             Tint(symmetry, game.SymmetricBuild ? WorkshopPalette.Gold : WorkshopPalette.Tile);
             if (run) CloseGarage();
             toolbar.gameObject.SetActive(selected);
@@ -414,13 +440,16 @@ namespace BrickShift
             steering.gameObject.SetActive(wheel && game.CanSetSteeringRole);
             driven.gameObject.SetActive(wheel && game.CanSetDrivenRole);
             inverted.gameObject.SetActive(wheel && game.CanInvertSteering);
-            bool hasActions = rotate.gameObject.activeSelf || flip.gameObject.activeSelf ||
-                copy.gameObject.activeSelf || move.gameObject.activeSelf || remove.gameObject.activeSelf;
+            groupTool.gameObject.SetActive(selected && game.CanGroup);
+            ungroupTool.gameObject.SetActive(selected && game.CanUngroup);
+            moduleTool.gameObject.SetActive(selected && game.CanCopySelection);
+            bool hasActions = selected;
             partActions.gameObject.SetActive(hasActions);
             float propertiesX = hasActions ? LayoutTools(partActions) + ToolGroupGap : 0;
             partProperties.anchoredPosition = new Vector2(propertiesX, 0);
             toolbar.sizeDelta = new Vector2(propertiesX + LayoutTools(partProperties), 36);
             if (!selected || game.Selected.Id != palettePartId) ClosePaintPalette();
+            else if (paintPalette.gameObject.activeSelf) RefreshTransparency();
             if (selected)
             {
                 paintSwatch.color = SelectionPaint(game.Selected);
@@ -494,12 +523,15 @@ namespace BrickShift
             string cycle = game.CanCycleHeld ? "     Shift + ЛКМ — ставить подряд     Ctrl + колесо — сменить деталь" : "";
             string discard = game.CarryingMovedParts ? "ПКМ — удалить     Esc — вернуть" : "ПКМ — отменить";
             string copyHelp = game.CanCopySelection ? "     Ctrl + D или ПКМ по выделению — копировать" : "";
-            SetStatus(game.DraggingPart ? "Отпустите ЛКМ, чтобы установить деталь     Esc — вернуть" :
+            SetStatus(game.DraggingAxis ? "Отпустите ЛКМ для установки     Esc — вернуть" :
+                game.DraggingPart ? "Отпустите ЛКМ, чтобы установить деталь     Esc — вернуть" :
                 game.Held?.IsWheel == true ? "ЛКМ — поставить     " + discard + cycle :
                 game.Held != null ? "Колесо / R — поворот     ЛКМ — поставить     " + discard + cycle :
                 multiple ? $"Выбрано деталей: {game.SelectionCount}     Shift + ЛКМ — изменить выделение" + copyHelp :
+                selected && BrickShiftGame.CanPose(game.Selected.Spec) ?
+                    "Потяните за подвижную часть     Shift — шаг 15°     Alt + ЛКМ — переместить целиком" :
                 selected ? "Shift + ЛКМ — выбрать ещё     ПКМ по детали — копировать     Колесо — масштаб" :
-                "Shift + ЛКМ — выбрать несколько     ПКМ — камера     Колесо — масштаб     F — вся сборка", false);
+                "ЛКМ на фоне — рамка     Shift — добавить     Ctrl — исключить     Ctrl + A — выделить всё", false);
         }
 
         Color SelectionPaint(VehiclePart part) => WorkshopPalette.Plastic(part.IsWheel ?
@@ -535,9 +567,32 @@ namespace BrickShift
             float width = toolbar.rect.width;
             float x = Mathf.Clamp(upper.x - width / 2, SidebarWidth + 10, root.rect.width - width - 10);
             float y = upper.y + 44;
+            if (game.CanMoveSelection)
+                y = Mathf.Max(y, (upper.y + lower.y) * .5f + 144);
             if (y > -HeaderHeight - 8)
-                y = lower.y - 9;
-            toolbar.anchoredPosition = new Vector2(x, Mathf.Clamp(y, -root.rect.height + 49, -HeaderHeight - 8));
+                y = Mathf.Min(lower.y - 9, (upper.y + lower.y) * .5f - 106);
+            y = Mathf.Clamp(y, -root.rect.height + 49, -HeaderHeight - 8);
+            // Leave room for the FPS badge and the view controls even at the right edge.
+            float navigationBottom = game.Engineering ? engineeringPanel.anchoredPosition.y - engineeringPanel.rect.height - 6 :
+                navigationPanel.anchoredPosition.y - navigationPanel.rect.height - 6;
+            float rightLimit = root.rect.width + (game.Engineering ? engineeringPanel.anchoredPosition.x :
+                navigationPanel.anchoredPosition.x) - 6;
+            if (y > -HeaderHeight - 48)
+                rightLimit = Mathf.Min(rightLimit, root.rect.width + ((RectTransform)engineeringButton.transform).anchoredPosition.x - 6);
+            if (y > navigationBottom && x + width > rightLimit)
+            {
+                if (rightLimit - width >= SidebarWidth + 10) x = rightLimit - width;
+                else y = navigationBottom;
+            }
+            float barEnd = visibilityBar.anchoredPosition.x + (game.Isolating ? 411 : game.HasVisibilityFilter ? 240 : 96);
+            if (x < barEnd + 6) y = Mathf.Min(y, visibilityBar.anchoredPosition.y - 42);
+            if (slicePanel.gameObject.activeSelf && y > visibilityBar.anchoredPosition.y - 378)
+            {
+                float panelEnd = visibilityBar.anchoredPosition.x + slicePanel.rect.width + 6;
+                if (panelEnd + width <= (y > navigationBottom ? rightLimit : root.rect.width - 10)) x = Mathf.Max(x, panelEnd);
+                else y = visibilityBar.anchoredPosition.y - 378;
+            }
+            toolbar.anchoredPosition = new Vector2(x, y);
             if (paintPalette.gameObject.activeSelf)
                 PositionPaintPalette();
         }
@@ -547,10 +602,13 @@ namespace BrickShift
             Vector2 tool = toolbar.anchoredPosition;
             float x = Mathf.Clamp(tool.x + partProperties.anchoredPosition.x,
                 SidebarWidth + 10, root.rect.width - PaletteWidth - 10);
+            float rightLimit = root.rect.width + (game.Engineering ? engineeringPanel.anchoredPosition.x :
+                navigationPanel.anchoredPosition.x) - 6;
+            if (rightLimit - PaletteWidth > SidebarWidth + 10) x = Mathf.Min(x, rightLimit - PaletteWidth);
             float y = tool.y - toolbar.rect.height - 6;
             if (y - PaletteHeight < -root.rect.height + 8)
                 y = tool.y + PaletteHeight + 6;
-            paintPalette.anchoredPosition = new Vector2(x, y);
+            paintPalette.anchoredPosition = new Vector2(x, Mathf.Clamp(y, PaletteHeight - root.rect.height + 8, -8));
         }
 
         Vector2 CanvasPoint(Vector2 screenPoint)
@@ -697,7 +755,7 @@ namespace BrickShift
             button.navigation = new Navigation { mode = Navigation.Mode.None };
             if (label.Length != 0 || objectName == null)
                 Label(rect, label, TopLeft, 0, 0, width, height, size, WorkshopPalette.Ink, TextAnchor.MiddleCenter, true);
-            button.onClick.AddListener(() => { BrickAudio.Play("Select"); callback(); });
+            button.onClick.AddListener(() => { callback(); BrickAudio.Editor(BrickAudio.Cue.Ui); });
             Tint(button, WorkshopPalette.Tile);
             return button;
         }

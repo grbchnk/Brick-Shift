@@ -22,6 +22,8 @@ namespace BrickShift
         ScrollRect garageScroll;
         InputField garageName, importPath;
         Button garageSave, garageBrowse, garageImport, garageClose;
+        Button replaceMissing, skipMissing;
+        bool replaceOptional = true;
         Text garageMessage;
         string suggestedName;
         int damagedVehicles;
@@ -73,7 +75,11 @@ namespace BrickShift
             garageContent = MakeRect(view, "Vehicle catalogue cards", TopLeft, 0, 0, 844, 0);
             garageScroll.content = garageContent;
 
-            Label(panel, "Импорт LDraw · эксперимент", TopLeft, 28, -526, 630, 32, 18, WorkshopPalette.Ink, bold: true);
+            Label(panel, "Импорт LDraw", TopLeft, 28, -521, 163, 34, 18, WorkshopPalette.Ink, bold: true);
+            Label(panel, "Недостающие детали", TopLeft, 205, -521, 195, 34, 16, WorkshopPalette.Muted);
+            replaceMissing = Action(panel, "Автозамена", TopLeft, 406, -521, 160, 34, () => SelectMissingMode(true), 16);
+            skipMissing = Action(panel, "Пропустить необязательные", TopLeft, 576, -521, 296, 34, () => SelectMissingMode(false), 16);
+            SelectMissingMode(true);
             importPath = GarageField(panel, "LDraw file path", "Путь к файлу .ldr или .mpd", 28, -561, 550, 1024);
             garageBrowse = Action(panel, "Выбрать файл", TopLeft, 590, -561, 142, 42, BrowseGarageImport, 16);
             garageBrowse.interactable = VehicleFilePicker.Available;
@@ -256,15 +262,25 @@ namespace BrickShift
             if (!string.IsNullOrEmpty(path)) importPath.SetTextWithoutNotify(path);
         }
 
+        void SelectMissingMode(bool replace)
+        {
+            replaceOptional = replace;
+            Tint(replaceMissing, replace ? WorkshopPalette.Gold : WorkshopPalette.Tile);
+            Tint(skipMissing, replace ? WorkshopPalette.Tile : WorkshopPalette.Gold);
+            if (garageMessage != null)
+                GarageMessage("В обоих режимах автоматическая замена сохраняет соединения между частями машины.");
+        }
+
         void ImportGarageVehicle()
         {
             try
             {
                 if (string.IsNullOrWhiteSpace(importPath.text))
                     throw new InvalidDataException("Выберите файл .ldr или .mpd.");
-                var result = VehicleModelImport.Read(importPath.text);
+                var result = VehicleModelImport.Import(importPath.text, replaceOptional);
                 ApplyGarageVehicle(result.Name, result.Assembly);
-                SetStatus($"Импортирована машина «{result.Name}».", false);
+                SetStatus(result.Replaced + result.Skipped == 0 ? $"Импортирована машина «{result.Name}»." :
+                    $"Импорт завершён. Заменено {result.Replaced}, пропущено {result.Skipped}.", false);
             }
             catch (Exception error) when (IsGarageError(error))
             {
@@ -282,7 +298,7 @@ namespace BrickShift
             error is InvalidDataException or IOException or UnauthorizedAccessException or ArgumentException or
                 InvalidOperationException or NotSupportedException;
 
-        internal Button[] GarageButtons() => new[] { garageClose, garageSave, garageBrowse, garageImport }
+        internal Button[] GarageButtons() => new[] { garageClose, garageSave, replaceMissing, skipMissing, garageBrowse, garageImport }
             .Where(button => button.interactable).Concat(garageCards.Select(card => card.Button)).ToArray();
 
         internal void ScrollGarageTo(Button button)

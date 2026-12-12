@@ -641,7 +641,8 @@ namespace BrickShift
         readonly Vector3[] scales;
         readonly List<DrawGroup> draws;
         readonly Frame[] frames = new Frame[Capacity];
-        readonly Queue<(double Time, string Category)> sounds = new();
+        readonly (double Time, BrickAudio.Mix Mix)[] sounds = new (double, BrickAudio.Mix)[Capacity];
+        int soundHead, soundCount;
         int first, count;
         double contact = double.PositiveInfinity;
         double cursor;
@@ -739,11 +740,28 @@ namespace BrickShift
 
         internal void MarkContact(double time) => contact = time;
 
-        internal bool DeferSound(string category)
+        internal void DeferSound(BrickAudio.Hit hit)
         {
-            if (category is not ("Impact" or "Detach" or "Delete")) return false;
-            sounds.Enqueue((Time.timeAsDouble, category));
-            return true;
+            double time = Time.timeAsDouble;
+            int last = (soundHead + soundCount + Capacity - 1) % Capacity;
+            if (soundCount == 0 || sounds[last].Time != time)
+            {
+                last = (last + 1) % Capacity;
+                sounds[last] = (time, default);
+                if (soundCount == Capacity) soundHead = (soundHead + 1) % Capacity;
+                else soundCount++;
+            }
+            sounds[last].Mix.Add(hit);
+        }
+
+        void DrainSounds(double until)
+        {
+            while (soundCount > 0 && sounds[soundHead].Time <= until)
+            {
+                BrickAudio.Merge(sounds[soundHead].Mix);
+                soundHead = (soundHead + 1) % Capacity;
+                soundCount--;
+            }
         }
 
         internal void Advance(double time, double reserve)
@@ -760,8 +778,7 @@ namespace BrickShift
                 Vector3.Lerp(from.Car.size, to.Car.size, blend));
             Speed = Mathf.Lerp(from.Speed, to.Speed, blend);
             GroundedWheels = blend < .5f ? from.GroundedWheels : to.GroundedWheels;
-            while (sounds.Count != 0 && sounds.Peek().Time <= cursor)
-                BrickAudio.PlayNow(sounds.Dequeue().Category);
+            DrainSounds(cursor);
         }
 
         float Blend(Frame from, Frame to) =>
@@ -802,9 +819,8 @@ namespace BrickShift
                     if (renderer != null) renderer.forceRenderingOff = false;
                 first = count = 0;
             }
-            if (finishSounds)
-                while (sounds.Count != 0) BrickAudio.PlayNow(sounds.Dequeue().Category);
-            else sounds.Clear();
+            if (finishSounds) DrainSounds(double.PositiveInfinity);
+            else soundCount = 0;
         }
 
         internal void Dispose()

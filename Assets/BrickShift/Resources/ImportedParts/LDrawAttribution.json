@@ -12603,6 +12603,739 @@
       "p/stug-1x2.dat",
       "p/stug2-2x1.dat",
       "parts/99781.dat"
+    ],
+    "2429": [
+      "p/1-4cyli.dat",
+      "p/1-4cylo.dat",
+      "p/1-4edge.dat",
+      "p/1-4ndis.dat",
+      "p/1-4tang.dat",
+      "p/3-4cyli.dat",
+      "p/3-4cylo.dat",
+      "p/3-4edge.dat",
+      "p/3-4ring1.dat",
+      "p/4-4cyli.dat",
+      "p/4-4cylo.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/4-4ring1.dat",
+      "p/48/1-12chrd.dat",
+      "p/48/1-12cyli.dat",
+      "p/48/1-12cylo.dat",
+      "p/48/1-12edge.dat",
+      "p/box2-5.dat",
+      "p/rect3.dat",
+      "p/stud.dat",
+      "p/stud3.dat",
+      "p/stug-1x2.dat",
+      "parts/2429.dat"
+    ],
+    "2430": [
+      "p/1-4cyli.dat",
+      "p/1-4edge.dat",
+      "p/1-4ndis.dat",
+      "p/3-4cyli.dat",
+      "p/3-4edge.dat",
+      "p/3-8cyli.dat",
+      "p/3-8edge.dat",
+      "p/3-8ring12.dat",
+      "p/3-8ring2.dat",
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/connect2.dat",
+      "p/rect.dat",
+      "p/rect2p.dat",
+      "p/rect3.dat",
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/2430.dat"
+    ],
+    "2440": [
+      "p/1-4cyli.dat",
+      "p/1-4disc.dat",
+      "p/1-4edge.dat",
+      "p/1-8cyli.dat",
+      "p/1-8disc.dat",
+      "p/1-8edge.dat",
+      "p/2-4cyli.dat",
+      "p/2-4edge.dat",
+      "p/2-4ndis.dat",
+      "p/4-4cyli.dat",
+      "p/4-4edge.dat",
+      "p/4-4ring3.dat",
+      "p/box4-1.dat",
+      "p/rect.dat",
+      "p/rect2p.dat",
+      "p/rect3.dat",
+      "p/stud4.dat",
+      "parts/2440.dat",
+      "parts/s/2440s01.dat"
+    ],
+    "2582": [
+      "p/2-4cyli.dat",
+      "p/2-4disc.dat",
+      "p/2-4edge.dat",
+      "p/2-4ndis.dat",
+      "p/4-4con0.dat",
+      "p/4-4con1.dat",
+      "p/4-4con3.dat",
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/4-4ring7.dat",
+      "p/bump5000.dat",
+      "p/rect.dat",
+      "p/stud.dat",
+      "parts/2582.dat",
+      "parts/s/2582s01.dat"
+    ],
+    "3937": [
+      "p/1-16tndis.dat",
+      "p/1-8chrd.dat",
+      "p/1-8cyli.dat",
+      "p/1-8cylo.dat",
+      "p/1-8edge.dat",
+      "p/2-4chrd.dat",
+      "p/2-4cyli.dat",
+      "p/2-4cylo.dat",
+      "p/2-4edge.dat",
+      "p/2-4ndis.dat",
+      "p/5-16cyli.dat",
+      "p/5-16cylo.dat",
+      "p/5-16edge.dat",
+      "p/8/3-8chrd.dat",
+      "p/8/3-8cyli.dat",
+      "p/8/3-8cylo.dat",
+      "p/8/3-8edge.dat",
+      "p/box2-5.dat",
+      "p/box3u8p.dat",
+      "p/box4-2p.dat",
+      "p/box4o4a.dat",
+      "p/rect.dat",
+      "p/rect2p.dat",
+      "p/rect3.dat",
+      "parts/3937.dat"
+    ],
+    "3938": [
+      "p/1-16chrd.dat",
+      "p/1-8chrd.dat",
+      "p/2-4cyli.dat",
+      "p/2-4cylo.dat",
+      "p/2-4edge.dat",
+      "p/3-16chrd.dat",
+      "p/4-4cyli.dat",
+      "p/4-4cylo.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/4-4ndis.dat",
+      "p/4-4ring1.dat",
+      "p/4-4ring2.dat",
+      "p/box.dat",
+      "p/box2-5.dat",
+      "p/empty.dat",
+      "p/rect.dat",
+      "p/rect3.dat",
+      "p/stud2.dat",
+      "parts/3938.dat",
+      "parts/s/3938s01.dat"
+    ],
+    "4213": [
+      "p/2-4cylc.dat",
+      "p/2-4cyli.dat",
+      "p/2-4disc.dat",
+      "p/2-4edge.dat",
+      "p/2-4ndis.dat",
+      "p/3-8cyli.dat",
+      "p/3-8cylo.dat",
+      "p/3-8edge.dat",
+      "p/3-8ring3.dat",
+      "p/4-4con0.dat",
+      "p/4-4con1.dat",
+      "p/4-4con3.dat",
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/4-4ring3.dat",
+      "p/4-4ring7.dat",
+      "p/48/1-4edge.dat",
+      "p/48/2-4cylc.dat",
+      "p/48/2-4cyli.dat",
+      "p/48/2-4disc.dat",
+      "p/48/2-4edge.dat",
+      "p/48/2-4ndis.dat",
+      "p/box3u2p.dat",
+      "p/box3u4a.dat",
+      "p/box3u5p.dat",
+      "p/box4-1.dat",
+      "p/box4-2p.dat",
+      "p/bump5000.dat",
+      "p/rect.dat",
+      "p/rect1.dat",
+      "p/rect3.dat",
+      "p/stud.dat",
+      "p/stud4.dat",
+      "p/stug-4x1.dat",
+      "parts/4213.dat"
+    ],
+    "4214": [
+      "p/1-4cyli.dat",
+      "p/1-4cylo.dat",
+      "p/1-4edge.dat",
+      "p/1-4ndis.dat",
+      "p/2-4chrd.dat",
+      "p/2-4cyli.dat",
+      "p/2-4cylo.dat",
+      "p/2-4edge.dat",
+      "p/4-4con0.dat",
+      "p/4-4con1.dat",
+      "p/4-4con3.dat",
+      "p/4-4edge.dat",
+      "p/box2-11.dat",
+      "p/box2-5.dat",
+      "p/box2-9p.dat",
+      "p/box4o8a.dat",
+      "p/box5.dat",
+      "p/bump5000.dat",
+      "p/rect.dat",
+      "parts/4214.dat"
+    ],
+    "4275b": [
+      "p/2-4cylc.dat",
+      "p/2-4cyli.dat",
+      "p/2-4cylo.dat",
+      "p/2-4disc.dat",
+      "p/2-4edge.dat",
+      "p/2-4ndis.dat",
+      "p/4-4con0.dat",
+      "p/4-4con1.dat",
+      "p/4-4con3.dat",
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/4-4ring2.dat",
+      "p/4-4ring7.dat",
+      "p/box3u8p.dat",
+      "p/box4o8a.dat",
+      "p/box5.dat",
+      "p/bump5000.dat",
+      "p/h2.dat",
+      "p/rect.dat",
+      "p/rect2p.dat",
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/4275b.dat"
+    ],
+    "4276b": [
+      "p/2-4cylc.dat",
+      "p/2-4cyli.dat",
+      "p/2-4disc.dat",
+      "p/2-4edge.dat",
+      "p/2-4ndis.dat",
+      "p/4-4con0.dat",
+      "p/4-4con1.dat",
+      "p/4-4con3.dat",
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/4-4ring2.dat",
+      "p/4-4ring7.dat",
+      "p/box4o8a.dat",
+      "p/box5.dat",
+      "p/bump5000.dat",
+      "p/h1.dat",
+      "p/rect.dat",
+      "p/rect2p.dat",
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/4276b.dat"
+    ],
+    "4315": [
+      "p/2-4cylc.dat",
+      "p/2-4cyli.dat",
+      "p/2-4disc.dat",
+      "p/2-4edge.dat",
+      "p/2-4ndis.dat",
+      "p/4-4con0.dat",
+      "p/4-4con1.dat",
+      "p/4-4con3.dat",
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/4-4ring7.dat",
+      "p/box3u4a.dat",
+      "p/box4o8a.dat",
+      "p/box5.dat",
+      "p/bump5000.dat",
+      "p/rect.dat",
+      "p/rect1.dat",
+      "p/stud.dat",
+      "p/stud3.dat",
+      "p/stug-4x1.dat",
+      "p/stug3-1x3.dat",
+      "parts/4315.dat"
+    ],
+    "44301a": [
+      "p/1-8tndis.dat",
+      "p/2-4ndis.dat",
+      "p/3-8con3.dat",
+      "p/3-8edge.dat",
+      "p/4-4con3.dat",
+      "p/4-4cylc.dat",
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/8/1-4chrd.dat",
+      "p/8/1-4cyli.dat",
+      "p/8/1-4cylo.dat",
+      "p/8/1-4cyls.dat",
+      "p/8/1-4edge.dat",
+      "p/8/1-8sphe.dat",
+      "p/8/2-4chrd.dat",
+      "p/8/2-4cyli.dat",
+      "p/8/2-4cylo.dat",
+      "p/8/2-4edge.dat",
+      "p/8/2-4ndis.dat",
+      "p/box2-5.dat",
+      "p/box5.dat",
+      "p/clh6.dat",
+      "p/clh6c.dat",
+      "p/rect.dat",
+      "p/rect2p.dat",
+      "p/rect3.dat",
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/44301a.dat",
+      "parts/s/44301s01.dat"
+    ],
+    "44302a": [
+      "p/4-4con3.dat",
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/box2-5.dat",
+      "p/box4o8a.dat",
+      "p/box5.dat",
+      "p/clh-base.dat",
+      "p/clh-finger.dat",
+      "p/clh4.dat",
+      "p/rect.dat",
+      "p/rect2p.dat",
+      "p/rect3.dat",
+      "p/stud.dat",
+      "p/stud3.dat",
+      "p/stug-1x2.dat",
+      "parts/44302a.dat"
+    ],
+    "61485c01": [
+      "p/1-4cyli.dat",
+      "p/1-4disc.dat",
+      "p/1-4edge.dat",
+      "p/1-4ndis.dat",
+      "p/1-4ring3.dat",
+      "p/1-8cyli.dat",
+      "p/1-8edge.dat",
+      "p/1-8ring3.dat",
+      "p/1-8ring6.dat",
+      "p/1-8sphe.dat",
+      "p/2-4cylc.dat",
+      "p/2-4cyli.dat",
+      "p/2-4disc.dat",
+      "p/2-4edge.dat",
+      "p/2-8sphe.dat",
+      "p/4-4cyli.dat",
+      "p/4-4cylo.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/4-4ndis.dat",
+      "p/4-4ring15.dat",
+      "p/4-4ring3.dat",
+      "p/4-4ring4.dat",
+      "p/4-4ring7.dat",
+      "p/48/1-12cyli.dat",
+      "p/48/1-12edge.dat",
+      "p/48/1-48edge.dat",
+      "p/48/1-48ring9.dat",
+      "p/48/1-4cyli.dat",
+      "p/48/1-4edge.dat",
+      "p/48/1-8cyli.dat",
+      "p/48/1-8edge.dat",
+      "p/48/1-8ring1.dat",
+      "p/48/1-8ring4.dat",
+      "p/48/1-8ring8.dat",
+      "p/48/4-4aring.dat",
+      "p/48/4-4cyli.dat",
+      "p/48/4-4edge.dat",
+      "p/48/4-4ring22.dat",
+      "p/box4-7a.dat",
+      "p/box4.dat",
+      "p/rect3.dat",
+      "p/stud.dat",
+      "p/stud18a.dat",
+      "p/stud4.dat",
+      "p/stug-2x2.dat",
+      "p/t16o1429.dat",
+      "parts/60474.dat",
+      "parts/61485.dat",
+      "parts/61485c01.dat",
+      "parts/s/60474s01.dat"
+    ],
+    "15573": [
+      "p/4-4cyli.dat",
+      "p/4-4edge.dat",
+      "p/4-4ring2.dat",
+      "p/box2-5.dat",
+      "p/box3u4a.dat",
+      "p/box3u6.dat",
+      "p/box4.dat",
+      "p/box5.dat",
+      "p/rect1.dat",
+      "p/stud2.dat",
+      "parts/15573.dat"
+    ],
+    "20482": [
+      "p/4-4cyli.dat",
+      "p/4-4cylo.dat",
+      "p/4-4edge.dat",
+      "p/4-4ring1.dat",
+      "p/4-4ring2.dat",
+      "p/4-4ring3.dat",
+      "p/4-4ring4.dat",
+      "parts/20482.dat"
+    ],
+    "2412b": [
+      "p/2-4cyli.dat",
+      "p/2-4disc.dat",
+      "p/2-4edge.dat",
+      "p/box4.dat",
+      "p/rect.dat",
+      "parts/2412b.dat"
+    ],
+    "3068bp7b": [
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/4-4ndis.dat",
+      "p/4-4ring3.dat",
+      "p/box4.dat",
+      "p/stud4.dat",
+      "parts/3068bp7b.dat",
+      "parts/s/3068bs01.dat"
+    ],
+    "32028": [
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/box4-4a.dat",
+      "p/box4o8a.dat",
+      "p/box5-4a.dat",
+      "p/box5.dat",
+      "p/rect.dat",
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/32028.dat"
+    ],
+    "3829c01": [
+      "p/1-4cyls.dat",
+      "p/2-4cyli.dat",
+      "p/2-4disc.dat",
+      "p/2-4edge.dat",
+      "p/3-16edge.dat",
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/48/1-4cyli.dat",
+      "p/48/1-4edge.dat",
+      "p/48/4-4cyli.dat",
+      "p/48/4-4edge.dat",
+      "p/48/4-4ring2.dat",
+      "p/48/4-4ring6.dat",
+      "p/5-8edge.dat",
+      "p/box2-5.dat",
+      "p/box3u2p.dat",
+      "p/box5.dat",
+      "p/rect1.dat",
+      "p/stud3.dat",
+      "parts/3828.dat",
+      "parts/3829a.dat",
+      "parts/3829c01.dat"
+    ],
+    "3835": [
+      "p/1-8sphe.dat",
+      "p/4-4cyli.dat",
+      "p/4-8sphe.dat",
+      "p/rect.dat",
+      "parts/3835.dat"
+    ],
+    "4083": [
+      "p/2-4edge.dat",
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/4-4ring2.dat",
+      "p/4-4ring3.dat",
+      "p/cylj4x6.dat",
+      "p/stud2a.dat",
+      "p/stud4a.dat",
+      "p/t04q4000.dat",
+      "parts/4083.dat"
+    ],
+    "4085c": [
+      "p/2-4cyli.dat",
+      "p/2-4edge.dat",
+      "p/2-4ndis.dat",
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/box3u2p.dat",
+      "p/box4o8a.dat",
+      "p/box5.dat",
+      "p/clip2.dat",
+      "p/rect2p.dat",
+      "p/rect3.dat",
+      "p/stud.dat",
+      "parts/4085c.dat"
+    ],
+    "4211": [
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/4-4ring3.dat",
+      "p/box3u2p.dat",
+      "p/box4-2p.dat",
+      "p/rect.dat",
+      "p/rect1.dat",
+      "p/rect2p.dat",
+      "p/rect3.dat",
+      "p/stud.dat",
+      "p/stud3.dat",
+      "p/stud4.dat",
+      "p/stug-2x2.dat",
+      "p/stug2.dat",
+      "parts/4211.dat"
+    ],
+    "43719": [
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/4-4ring3.dat",
+      "p/rect.dat",
+      "p/rect2p.dat",
+      "p/stud.dat",
+      "p/stud4.dat",
+      "p/stug-2x2.dat",
+      "p/stug2.dat",
+      "parts/43719.dat"
+    ],
+    "4599a": [
+      "p/1-4cyls.dat",
+      "p/2-4edge.dat",
+      "p/4-4con3.dat",
+      "p/4-4cylc.dat",
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/4-4ring1.dat",
+      "p/4-4ring2.dat",
+      "p/4-4ring3.dat",
+      "p/r04o1000.dat",
+      "p/stud.dat",
+      "p/stud4o.dat",
+      "parts/4599a.dat"
+    ],
+    "48336": [
+      "p/1-16tang.dat",
+      "p/1-4ndis.dat",
+      "p/2-4chrd.dat",
+      "p/2-4cyli.dat",
+      "p/2-4cylo.dat",
+      "p/2-4edge.dat",
+      "p/2-4ring2.dat",
+      "p/3-16chrd.dat",
+      "p/3-16cyli.dat",
+      "p/3-16cylo.dat",
+      "p/3-16edge.dat",
+      "p/3-16ring2.dat",
+      "p/4-4cyli.dat",
+      "p/4-4cylo.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/box3u4a.dat",
+      "p/box5.dat",
+      "p/phandle1.dat",
+      "p/rect.dat",
+      "p/rect2p.dat",
+      "p/rect3.dat",
+      "p/stud.dat",
+      "p/stud3.dat",
+      "p/stug-2x1.dat",
+      "parts/48336.dat"
+    ],
+    "51739": [
+      "p/3-16chrd.dat",
+      "p/3-16cyli.dat",
+      "p/3-16cylo.dat",
+      "p/3-16edge.dat",
+      "p/3-16tndis.dat",
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/4-4ring3.dat",
+      "p/box2-5.dat",
+      "p/box2-7.dat",
+      "p/box3u4a.dat",
+      "p/box5.dat",
+      "p/rect.dat",
+      "p/rect3.dat",
+      "p/stud.dat",
+      "p/stud4.dat",
+      "p/stug-2x2.dat",
+      "parts/51739.dat",
+      "parts/s/51739s01.dat"
+    ],
+    "92280": [
+      "p/1-16ndis.dat",
+      "p/1-4cyli.dat",
+      "p/1-4cylo.dat",
+      "p/1-4edge.dat",
+      "p/2-4cyli.dat",
+      "p/2-4cylo.dat",
+      "p/2-4edge.dat",
+      "p/2-4ndis.dat",
+      "p/3-16chrd.dat",
+      "p/3-16cyli.dat",
+      "p/3-16cylo.dat",
+      "p/3-16edge.dat",
+      "p/3-16ndis.dat",
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/box2-5.dat",
+      "p/box2-7.dat",
+      "p/box5.dat",
+      "p/clip8.dat",
+      "p/rect2p.dat",
+      "p/rect3.dat",
+      "p/recte4.dat",
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/92280.dat"
+    ],
+    "92593": [
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/box5.dat",
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/92593.dat"
+    ],
+    "93595": [
+      "p/1-16chrd.dat",
+      "p/1-16edge.dat",
+      "p/1-16ring6.dat",
+      "p/1-4chrd.dat",
+      "p/1-4con6.dat",
+      "p/1-4cyli.dat",
+      "p/1-4cylo.dat",
+      "p/1-4edge.dat",
+      "p/1-4ring13.dat",
+      "p/1-4ring6.dat",
+      "p/1-8cyli.dat",
+      "p/1-8edge.dat",
+      "p/1-8ndis.dat",
+      "p/1-8ring2.dat",
+      "p/1-8ring6.dat",
+      "p/2-4ring6.dat",
+      "p/3-4cyli.dat",
+      "p/3-4edge.dat",
+      "p/4-4con0.dat",
+      "p/4-4con1.dat",
+      "p/4-4con2.dat",
+      "p/4-4con3.dat",
+      "p/4-4con6.dat",
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/4-4ering.dat",
+      "p/4-4ring1.dat",
+      "p/4-4ring13.dat",
+      "p/4-4ring7.dat",
+      "p/bump5000.dat",
+      "p/empty.dat",
+      "p/rect.dat",
+      "p/rect2p.dat",
+      "p/rect3.dat",
+      "parts/93595.dat",
+      "parts/s/93593s01.dat",
+      "parts/s/93595s01.dat",
+      "parts/s/93595s02.dat"
+    ],
+    "99206": [
+      "p/1-4chrd.dat",
+      "p/3-16cyli.dat",
+      "p/3-16edge.dat",
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/4-4ring2.dat",
+      "p/4-4ring3.dat",
+      "p/5-16edge.dat",
+      "p/box2-5.dat",
+      "p/box2-7.dat",
+      "p/rect.dat",
+      "p/rect2p.dat",
+      "p/rect3.dat",
+      "p/recte4.dat",
+      "p/stud.dat",
+      "p/stud2.dat",
+      "p/stud4a.dat",
+      "parts/99206.dat",
+      "parts/s/99206s01.dat"
+    ],
+    "93595-50951": [
+      "p/1-16chrd.dat",
+      "p/1-16edge.dat",
+      "p/1-16ring6.dat",
+      "p/1-4chrd.dat",
+      "p/1-4con6.dat",
+      "p/1-4cyli.dat",
+      "p/1-4cylo.dat",
+      "p/1-4edge.dat",
+      "p/1-4ring13.dat",
+      "p/1-4ring6.dat",
+      "p/1-8cyli.dat",
+      "p/1-8edge.dat",
+      "p/1-8ndis.dat",
+      "p/1-8ring2.dat",
+      "p/1-8ring6.dat",
+      "p/2-4ring6.dat",
+      "p/3-4cyli.dat",
+      "p/3-4edge.dat",
+      "p/4-4con0.dat",
+      "p/4-4con1.dat",
+      "p/4-4con2.dat",
+      "p/4-4con3.dat",
+      "p/4-4con6.dat",
+      "p/4-4cyli.dat",
+      "p/4-4disc.dat",
+      "p/4-4edge.dat",
+      "p/4-4ering.dat",
+      "p/4-4ring1.dat",
+      "p/4-4ring13.dat",
+      "p/4-4ring7.dat",
+      "p/4-4ring8.dat",
+      "p/bump5000.dat",
+      "p/empty.dat",
+      "p/rect.dat",
+      "p/rect2p.dat",
+      "p/rect3.dat",
+      "p/t01o0556.dat",
+      "parts/50951.dat",
+      "parts/93595.dat",
+      "parts/s/93593s01.dat",
+      "parts/s/93595s01.dat",
+      "parts/s/93595s02.dat"
     ]
   },
   "files": {
@@ -13503,6 +14236,16 @@
         "2022-12-20 [PTadmin] Official Update 2022-06"
       ]
     },
+    "p/2-8sphe.dat": {
+      "author": "James Jessiman",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2002-08-31 [izanette] Modified with WINDZ for BFC compliance",
+        "2003-08-01 [PTadmin] Official Update 2003-02",
+        "2007-06-24 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01"
+      ]
+    },
     "p/3-16chrd.dat": {
       "author": "Niels Karsdorp [nielsk]",
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
@@ -13702,6 +14445,15 @@
         "2012-03-30 [PTadmin] Official Update 2012-01"
       ]
     },
+    "p/3-4ring1.dat": {
+      "author": "Willy Tschager [Holly-Wood]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2010-07-05 [PTadmin] Official Update 2010-02",
+        "2024-01-19 [Holly-Wood] Complete regeneration, original by guyvivan",
+        "2024-01-29 [OrionP] Official Update 2024-01"
+      ]
+    },
     "p/3-4ring2.dat": {
       "author": "Mark Kennedy [mkennedy]",
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
@@ -13760,6 +14512,13 @@
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
       "history": [
         "2012-12-28 [PTadmin] Official Update 2012-03"
+      ]
+    },
+    "p/3-8con3.dat": {
+      "author": "Ulrich Röder [UR]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2020-12-29 [PTadmin] Official Update 2020-03"
       ]
     },
     "p/3-8cyli.dat": {
@@ -14460,6 +15219,22 @@
         "2024-05-28 [OrionP] Official Update 2024-04"
       ]
     },
+    "p/48/1-48edge.dat": {
+      "author": "Alex Taylor [anathema]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2010-04-05 [PTadmin] Official Update 2010-01"
+      ]
+    },
+    "p/48/1-48ring9.dat": {
+      "author": "Alex Taylor [anathema]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2010-04-05 [PTadmin] Official Update 2010-01",
+        "2024-03-23 [OrionP] Moved from 48\\1-48rin9.dat",
+        "2024-03-24 [OrionP] Official Update 2024-02"
+      ]
+    },
     "p/48/1-4aring.dat": {
       "author": "Max Martin Richter [MMR1988]",
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
@@ -14884,11 +15659,32 @@
         "2017-12-30 [PTadmin] Official Update 2017-01"
       ]
     },
+    "p/48/1-8ring1.dat": {
+      "author": "Alex Taylor [anathema]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2010-04-05 [PTadmin] Official Update 2010-01"
+      ]
+    },
     "p/48/1-8ring15.dat": {
       "author": "Massimo Maso [Sirio]",
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
       "history": [
         "2023-11-19 [OrionP] Official Update 2023-06"
+      ]
+    },
+    "p/48/1-8ring4.dat": {
+      "author": "Alex Taylor [anathema]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2010-04-05 [PTadmin] Official Update 2010-01"
+      ]
+    },
+    "p/48/1-8ring8.dat": {
+      "author": "Philippe Hurbain [Philo]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2010-04-05 [PTadmin] Official Update 2010-01"
       ]
     },
     "p/48/1-8tang.dat": {
@@ -14961,6 +15757,13 @@
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
       "history": [
         "2017-12-30 [PTadmin] Official Update 2017-01"
+      ]
+    },
+    "p/48/2-4cylc.dat": {
+      "author": "Max Martin Richter [MMR1988]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2013-07-21 [PTadmin] Official Update 2013-01"
       ]
     },
     "p/48/2-4cyli.dat": {
@@ -15336,6 +16139,26 @@
         "2012-02-27 [Philo] Changed to CCW",
         "2012-08-09 [PTadmin] Official Update 2012-02",
         "2024-03-23 [OrionP] Moved from 48\\4-4rin19.dat",
+        "2024-03-24 [OrionP] Official Update 2024-02"
+      ]
+    },
+    "p/48/4-4ring2.dat": {
+      "author": "Willy Tschager [Holly-Wood]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2009-05-02 [PTadmin] Official Update 2009-01",
+        "2012-02-27 [Philo] Changed to CCW",
+        "2012-08-09 [PTadmin] Official Update 2012-02",
+        "2024-01-18 [Holly-Wood] Complete regeneration, original by SirBugge",
+        "2024-01-29 [OrionP] Official Update 2024-01"
+      ]
+    },
+    "p/48/4-4ring22.dat": {
+      "author": "Philippe Hurbain [Philo]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2009-12-29 [PTadmin] Official Update 2009-03",
+        "2024-03-23 [OrionP] Moved from 48\\4-4rin22.dat",
         "2024-03-24 [OrionP] Official Update 2024-02"
       ]
     },
@@ -15840,6 +16663,13 @@
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
       "history": [
         "2016-12-31 [PTadmin] Official Update 2016-01"
+      ]
+    },
+    "p/8/2-4ndis.dat": {
+      "author": "Magnus Forsberg [MagFors]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2018-12-08 [PTadmin] Official Update 2018-02"
       ]
     },
     "p/8/3-8chrd.dat": {
@@ -16399,6 +17229,32 @@
         "2026-09-30 [OrionP] Official Update 2026-09"
       ]
     },
+    "p/clh6.dat": {
+      "author": "Chris Dee [cwdee]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2003-12-19 [PTadmin] Official Update 2003-03",
+        "2007-06-24 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2012-02-16 [Philo] Changed to CCW, minor improvements",
+        "2012-03-30 [PTadmin] Official Update 2012-01",
+        "2019-07-21 [MagFors] Added missing edge, closed gaps",
+        "2021-03-10 [GeraldLasser] Closed gaps and simplified geometry",
+        "2022-09-15 [PTadmin] Official Update 2022-05",
+        "2026-07-22 [MagFors] adapted to lo-res",
+        "2026-09-30 [OrionP] Official Update 2026-09"
+      ]
+    },
+    "p/clh6c.dat": {
+      "author": "Gerald Lasser [GeraldLasser]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2021-03-10 [GeraldLasser] Subfiled from clh6 [cwdee] and simplyfied geometry",
+        "2022-09-15 [PTadmin] Official Update 2022-05",
+        "2026-07-21 [MagFors] adapted to lo-res",
+        "2026-09-30 [OrionP] Official Update 2026-09"
+      ]
+    },
     "p/clh7.dat": {
       "author": "Donald Sutter [technog]",
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
@@ -16408,6 +17264,14 @@
         "2023-11-19 [OrionP] Official Update 2023-06",
         "2026-07-12 [MagFors] used finger primitive",
         "2026-09-30 [OrionP] Official Update 2026-09"
+      ]
+    },
+    "p/clip2.dat": {
+      "author": "J.C. Tchang [tchang]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2010-10-16 [Holly-Wood] Changed origin, made primitive, rectified",
+        "2010-12-31 [PTadmin] Official Update 2010-03"
       ]
     },
     "p/clip8.dat": {
@@ -16431,6 +17295,21 @@
         "2010-01-15 [cwdee] Update ring3 to 4-4ring3",
         "2010-02-19 [Philo] Added condlines",
         "2010-04-05 [PTadmin] Official Update 2010-01",
+        "2024-03-23 [OrionP] Updated ring primitives",
+        "2024-03-24 [OrionP] Official Update 2024-02"
+      ]
+    },
+    "p/connect2.dat": {
+      "author": "James Jessiman",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2002-06-30 [OrionP] Applied lip code from connect5.dat",
+        "2002-07-03 [sbliss] Made BFC compliant; retitled",
+        "2002-08-18 [PTadmin] Official Update 2002-04",
+        "2004-12-19 [guyvivan] Improve holes and use more primitives",
+        "2005-12-28 [PTadmin] Official Update 2005-01",
+        "2007-06-24 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
         "2024-03-23 [OrionP] Updated ring primitives",
         "2024-03-24 [OrionP] Official Update 2024-02"
       ]
@@ -16459,6 +17338,15 @@
         "2009-09-03 [PTadmin] Official Update 2009-02",
         "2024-01-05 [MagFors] Complete rewrite, original by t.woelk",
         "2024-01-29 [OrionP] Official Update 2024-01"
+      ]
+    },
+    "p/cylj4x6.dat": {
+      "author": "J.C. Tchang [tchang]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2011-07-13 [tchang] Rebuild erroneous cylinder",
+        "2011-07-14 [tchang] Inverse BFC polygon",
+        "2011-12-29 [PTadmin] Official Update 2011-02"
       ]
     },
     "p/cylj4x8.dat": {
@@ -16513,6 +17401,31 @@
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
       "history": [
         "2009-05-02 [PTadmin] Official Update 2009-01"
+      ]
+    },
+    "p/h1.dat": {
+      "author": "James Jessiman",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2002-08-31 [izanette] Modified with WINDZ for BFC compliance",
+        "2003-08-01 [PTadmin] Official Update 2003-02",
+        "2007-06-24 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2010-07-15 [MMR1988] Add bumps and primitives substitution",
+        "2011-07-25 [PTadmin] Official Update 2011-01"
+      ]
+    },
+    "p/h2.dat": {
+      "author": "James Jessiman",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2002-08-31 [izanette] Modified with WINDZ for BFC compliance",
+        "2003-08-01 [PTadmin] Official Update 2003-02",
+        "2007-06-24 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2010-07-15 [MMR1988] Add bumps and primitives substitution",
+        "2010-07-16 [MagFors] Closed hairline gap, primitives substitution",
+        "2011-07-25 [PTadmin] Official Update 2011-01"
       ]
     },
     "p/npeghol2.dat": {
@@ -16593,6 +17506,13 @@
         "2022-12-20 [PTadmin] Official Update 2022-06",
         "2024-03-23 [OrionP] Updated ring primitives",
         "2024-03-24 [OrionP] Official Update 2024-02"
+      ]
+    },
+    "p/r04o1000.dat": {
+      "author": "Philippe Hurbain [Philo]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2013-12-23 [PTadmin] Official Update 2013-02"
       ]
     },
     "p/rect.dat": {
@@ -16732,6 +17652,13 @@
         "2008-07-01 [PTadmin] Official Update 2008-01",
         "2012-02-16 [Philo] Changed to CCW",
         "2012-03-30 [PTadmin] Official Update 2012-01"
+      ]
+    },
+    "p/stud18a.dat": {
+      "author": "Magnus Forsberg [MagFors]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2011-12-29 [PTadmin] Official Update 2011-02"
       ]
     },
     "p/stud2.dat": {
@@ -17336,6 +18263,26 @@
         "2012-12-28 [PTadmin] Official Update 2012-03"
       ]
     },
+    "p/t04q4000.dat": {
+      "author": "Donald Sutter [technog]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2004-03-02 [PTadmin] Official Update 2004-01",
+        "2007-06-24 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2012-02-22 [Philo] Rebuilt CCW",
+        "2012-03-30 [PTadmin] Official Update 2012-01"
+      ]
+    },
+    "p/t16o1429.dat": {
+      "author": "Magnus Forsberg [MagFors]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2011-12-29 [PTadmin] Official Update 2011-02",
+        "2013-09-27 [MMR1988] Recreated to fix condlines",
+        "2013-12-23 [PTadmin] Official Update 2013-02"
+      ]
+    },
     "p/tri3a1.dat": {
       "author": "Mark Kennedy [mkennedy]",
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
@@ -17608,6 +18555,13 @@
         "2015-12-30 [PTadmin] Official Update 2015-02"
       ]
     },
+    "parts/15573.dat": {
+      "author": "Magnus Forsberg [MagFors]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2013-07-21 [PTadmin] Official Update 2013-01"
+      ]
+    },
     "parts/15625.dat": {
       "author": "Chris Dee [cwdee]",
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
@@ -17786,6 +18740,13 @@
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
       "history": [
         "2023-10-31 [OrionP] Official Update 2023-05"
+      ]
+    },
+    "parts/20482.dat": {
+      "author": "Gerald Lasser [GeraldLasser]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2015-10-11 [PTadmin] Official Update 2015-01"
       ]
     },
     "parts/20684.dat": {
@@ -17983,6 +18944,13 @@
         "2020-12-29 [PTadmin] Official Update 2020-03"
       ]
     },
+    "parts/2412b.dat": {
+      "author": "Guy Vivan [guyvivan]",
+      "license": "Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2009-05-02 [PTadmin] Official Update 2009-01"
+      ]
+    },
     "parts/24151.dat": {
       "author": "Magnus Forsberg [MagFors]",
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
@@ -18043,6 +19011,34 @@
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
       "history": [
         "2017-12-30 [PTadmin] Official Update 2017-01"
+      ]
+    },
+    "parts/2429.dat": {
+      "author": "James Jessiman",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "1999-05-17 [PTadmin] Official Update 1999-03",
+        "1999-05-24 [PTadmin] Official Update 1999-04",
+        "1999-07-05 [PTadmin] Official Update 1999-05",
+        "2003-01-20 [sbliss] Completed header, BFC'ed, substituted primitives for polygons",
+        "2003-12-19 [PTadmin] Official Update 2003-03",
+        "2007-05-08 [PTadmin] header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2020-06-04 [Sirio] updated the use of primitives",
+        "2020-10-22 [MagFors] Removed surface bleeding",
+        "2020-12-29 [PTadmin] Official Update 2020-03",
+        "2026-11-29 [OrionP] Minor header edits",
+        "2026-11-29 [OrionP] Official Update 2026-11"
+      ]
+    },
+    "parts/2430.dat": {
+      "author": "James Jessiman",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2003-06-08 [jriley] BFC compliant",
+        "2003-12-19 [PTadmin] Official Update 2003-03",
+        "2007-05-08 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01"
       ]
     },
     "parts/24309.dat": {
@@ -18107,6 +19103,19 @@
         "2008-07-01 [PTadmin] Official Update 2008-01",
         "2019-01-13 [MagFors] Subfiled for patterned parts",
         "2022-07-18 [PTadmin] Official Update 2022-04"
+      ]
+    },
+    "parts/2440.dat": {
+      "author": "John Van Zwieten [jvan]",
+      "license": "Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "1998-09-15 [PTadmin] Official Update 1998-08",
+        "2004-10-19 [fwcain] Subfiled \"main\" (i.e., non-patterned) part",
+        "2005-12-28 [PTadmin] Official Update 2005-01",
+        "2007-05-12 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2008-07-07 [nielsk] BFC'd (2006-01-04)",
+        "2011-07-25 [PTadmin] Official Update 2011-01"
       ]
     },
     "parts/2445.dat": {
@@ -18204,6 +19213,21 @@
         "2008-07-01 [PTadmin] Official Update 2008-01",
         "2025-09-27 [OrionP] Changed winding to CCW",
         "2025-09-29 [OrionP] Official Update 2025-09"
+      ]
+    },
+    "parts/2582.dat": {
+      "author": "James Jessiman",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "1999-02-01 [PTadmin] Official Update 1999-01",
+        "2003-01-21 [sbliss] Completed header, BFC'ed",
+        "2003-08-01 [PTadmin] Official Update 2003-02",
+        "2003-10-14 [westrate] Subfiled",
+        "2004-04-22 [PTadmin] Official Update 2004-02",
+        "2007-05-17 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2022-05-09 [OrionP] Updated Description",
+        "2022-07-18 [PTadmin] Official Update 2022-04"
       ]
     },
     "parts/2634c01.dat": {
@@ -19379,6 +20403,13 @@
         "2024-07-29 [OrionP] Official Update 2024-06"
       ]
     },
+    "parts/3068bp7b.dat": {
+      "author": "Marc Giraudet [Mad_Marc]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2020-09-05 [PTadmin] Official Update 2020-02"
+      ]
+    },
     "parts/3069b.dat": {
       "author": "Santeri Piippo [arezey]",
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
@@ -19651,6 +20682,24 @@
         "2008-07-01 [PTadmin] Official Update 2008-01",
         "2024-08-03 [RainbowDolphin] Made BFC CCW",
         "2025-08-31 [OrionP] Official Update 2025-08"
+      ]
+    },
+    "parts/32028.dat": {
+      "author": "Remco Braak [remco1974]",
+      "license": "Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "1997-12-05 [PTadmin] Official Update 1997-17",
+        "2003-06-08 [jriley] BFC compliant",
+        "2003-06-08 [guyvivan] Use more Primitives",
+        "2003-12-19 [PTadmin] Official Update 2003-03",
+        "2004-11-06 [PTadmin] Official Update 2004-04",
+        "2007-06-25 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2008-11-16 [boogie] corrected part and simplified code by use of box4-4a primitive",
+        "2009-01-02 [anathema] Corrected dimensions of tongue, optimised a bit",
+        "2009-05-02 [PTadmin] Official Update 2009-01",
+        "2025-07-27 [OrionP] Minor header edits",
+        "2025-07-27 [OrionP] Official Update 2025-07"
       ]
     },
     "parts/32083.dat": {
@@ -20223,6 +21272,38 @@
         "2025-09-29 [OrionP] Official Update 2025-09"
       ]
     },
+    "parts/3828.dat": {
+      "author": "James Jessiman",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2007-06-29 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2008-07-07 [guyvivan] BFC'd (2005-11-26)",
+        "2008-07-08 [PTadmin] Renamed from 3829b (2006-04-27)",
+        "2009-05-02 [PTadmin] Official Update 2009-01"
+      ]
+    },
+    "parts/3829a.dat": {
+      "author": "James Jessiman",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2007-06-29 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2008-07-07 [guyvivan] BFC'd (2005-11-26)",
+        "2009-05-02 [PTadmin] Official Update 2009-01"
+      ]
+    },
+    "parts/3829c01.dat": {
+      "author": "James Jessiman",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2007-06-29 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2008-07-07 [guyvivan] BFC'd (2005-11-26)",
+        "2009-04-08 [PTadmin] Renamed from 3829",
+        "2009-05-02 [PTadmin] Official Update 2009-01"
+      ]
+    },
     "parts/3832.dat": {
       "author": "James Jessiman",
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
@@ -20238,6 +21319,19 @@
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
       "history": [
         "2018-12-08 [PTadmin] Official Update 2018-02"
+      ]
+    },
+    "parts/3835.dat": {
+      "author": "Chris Dee [cwdee]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2003-08-01 [PTadmin] Official Update 2003-02",
+        "2007-07-22 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2008-07-07 [PTadmin] Renamed from 744",
+        "2009-05-02 [PTadmin] Official Update 2009-01",
+        "2025-09-27 [OrionP] Changed winding to CCW",
+        "2025-09-29 [OrionP] Official Update 2025-09"
       ]
     },
     "parts/3853.dat": {
@@ -20303,6 +21397,34 @@
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
       "history": [
         "2019-06-28 [PTadmin] Official Update 2019-01"
+      ]
+    },
+    "parts/3937.dat": {
+      "author": "James Jessiman",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2003-06-08 [jriley] BFC compliant",
+        "2003-12-19 [PTadmin] Official Update 2003-03",
+        "2004-03-02 [PTadmin] Official Update 2004-01",
+        "2007-10-12 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2020-07-29 [mkennedy] Used more primitives, rearranged some quads, moved bulk to subpart",
+        "2022-02-27 [MagFors] Inlined subpart, added more details",
+        "2022-05-07 [PTadmin] Official Update 2022-03"
+      ]
+    },
+    "parts/3938.dat": {
+      "author": "James Jessiman",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2003-06-08 [jriley] BFC compliant",
+        "2003-09-22 [OrionP] Rounded over bottom",
+        "2003-11-05 [Steffen] fixed L3P error",
+        "2003-12-19 [PTadmin] Official Update 2003-03",
+        "2007-06-30 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2024-11-11 [KnightOfTarenta] Sub-filed and side holes added",
+        "2025-04-27 [OrionP] Official Update 2025-04"
       ]
     },
     "parts/3939.dat": {
@@ -20404,6 +21526,20 @@
         "2010-07-05 [PTadmin] Official Update 2010-02"
       ]
     },
+    "parts/4083.dat": {
+      "author": "James Jessiman",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "1999-03-26 [PTadmin] Official Update 1999-02",
+        "2002-06-07 [BrickCaster] antistuds fixed, L3P warnings fixed, top studs fixed and capitalized, BFC Certification",
+        "2002-06-13 [BrickCaster] added 1-4cyls",
+        "2002-08-18 [PTadmin] Official Update 2002-04",
+        "2007-07-01 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2015-02-10 [MagFors] Redesign without peghole.dat",
+        "2015-10-11 [PTadmin] Official Update 2015-01"
+      ]
+    },
     "parts/4084.dat": {
       "author": "James Jessiman",
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
@@ -20414,6 +21550,20 @@
         "2010-07-05 [PTadmin] Official Update 2010-02",
         "2020-03-01 [MagFors] used primitives, added inner ridge, removed T-junctions",
         "2020-12-29 [PTadmin] Official Update 2020-03"
+      ]
+    },
+    "parts/4085c.dat": {
+      "author": "James Jessiman",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2001-11-29 [cwdee] rewrite",
+        "2001-11-30 [PTadmin] Official Update 2001-02",
+        "2003-01-28 [sbliss] Completed header",
+        "2003-08-01 [PTadmin] Official Update 2003-02",
+        "2007-07-01 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2013-08-07 [C3POwen] Utilised clip2.dat primitive",
+        "2013-12-23 [PTadmin] Official Update 2013-02"
       ]
     },
     "parts/4089.dat": {
@@ -20663,6 +21813,44 @@
         "2025-09-29 [OrionP] Official Update 2025-09"
       ]
     },
+    "parts/4211.dat": {
+      "author": "James Jessiman",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "1999-02-01 [PTadmin] Official Update 1999-01",
+        "2007-07-04 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2008-07-07 [guyvivan] Made BFC compliant, rotated studs (2005-11-22)",
+        "2009-05-02 [PTadmin] Official Update 2009-01"
+      ]
+    },
+    "parts/4213.dat": {
+      "author": "James Jessiman",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "1999-02-01 [PTadmin] Official Update 1999-01",
+        "2007-07-04 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2008-07-07 [tchang] Add BFC (2008-02-07)",
+        "2009-09-03 [PTadmin] Official Update 2009-02",
+        "2013-03-05 [MMR1988] Rewritten (based on 2349s01.dat)",
+        "2013-07-21 [PTadmin] Official Update 2013-01"
+      ]
+    },
+    "parts/4214.dat": {
+      "author": "James Jessiman",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "1999-02-01 [PTadmin] Official Update 1999-01",
+        "2007-07-04 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2008-07-07 [tchang] Add BFC (2008-02-07)",
+        "2009-09-03 [PTadmin] Official Update 2009-02",
+        "2024-03-12 [rschiele] Added bumps, made BFC CCW compliant",
+        "2025-09-20 [WUIt] Fixed surface bleeding, used more primitives, removed T-junctions",
+        "2025-09-29 [OrionP] Official Update 2025-09"
+      ]
+    },
     "parts/42205.dat": {
       "author": "Gerald Lasser [GeraldLasser]",
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
@@ -20702,6 +21890,32 @@
       "history": [
         "2019-07-15 [GeraldLasser] Derived from 57895",
         "2020-09-05 [PTadmin] Official Update 2020-02"
+      ]
+    },
+    "parts/4275b.dat": {
+      "author": "James Jessiman",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "1999-02-01 [PTadmin] Official Update 1999-01",
+        "2004-08-02 [guyvivan] Made BFC Compliant",
+        "2004-11-06 [PTadmin] Official Update 2004-04",
+        "2007-07-04 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2008-07-07 [PTadmin] Renamed from 4275",
+        "2009-05-02 [PTadmin] Official Update 2009-01"
+      ]
+    },
+    "parts/4276b.dat": {
+      "author": "James Jessiman",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "1999-02-01 [PTadmin] Official Update 1999-01",
+        "2004-08-02 [guyvivan] Made BFC Compliant",
+        "2004-11-06 [PTadmin] Official Update 2004-04",
+        "2007-07-04 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2008-07-07 [PTadmin] Renamed from 4276",
+        "2009-05-02 [PTadmin] Official Update 2009-01"
       ]
     },
     "parts/4282.dat": {
@@ -20775,6 +21989,19 @@
         "2019-09-09 [PTadmin] Official Update 2019-02"
       ]
     },
+    "parts/4315.dat": {
+      "author": "James Jessiman",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "1999-02-01 [PTadmin] Official Update 1999-01",
+        "2005-08-29 [DeannaEarley] BFC'd and tidied",
+        "2005-12-28 [PTadmin] Official Update 2005-01",
+        "2007-07-04 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2013-03-05 [MMR1988] Used more prims, added bumps, removed t-junctions",
+        "2013-07-21 [PTadmin] Official Update 2013-01"
+      ]
+    },
     "parts/4343.dat": {
       "author": "James Jessiman",
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
@@ -20823,6 +22050,14 @@
         "2015-10-11 [PTadmin] Official Update 2015-01"
       ]
     },
+    "parts/43719.dat": {
+      "author": "John Riley [jriley]",
+      "license": "Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2007-11-13 [mikeheide] changed origin, uses stug2.dat",
+        "2010-04-05 [PTadmin] Official Update 2010-01"
+      ]
+    },
     "parts/44126.dat": {
       "author": "Chris Böhnke [KnightOfTarenta]",
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
@@ -20833,6 +22068,34 @@
         "2007-07-04 [PTadmin] Header formatted for Contributor Agreement",
         "2008-07-01 [PTadmin] Official Update 2008-01",
         "2026-10-25 [KnightOfTarenta] Complete Rework, Original by Guy Vivan [guyvivan]",
+        "2026-11-29 [OrionP] Official Update 2026-11"
+      ]
+    },
+    "parts/44301a.dat": {
+      "author": "Chris Dee [cwdee]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2003-12-19 [PTadmin] Official Update 2003-03",
+        "2007-07-04 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2019-08-27 [Cheenzo] Renamed from 44301",
+        "2022-09-15 [PTadmin] Official Update 2022-05",
+        "2026-11-29 [OrionP] Minor header edits",
+        "2026-11-29 [OrionP] Official Update 2026-11"
+      ]
+    },
+    "parts/44302a.dat": {
+      "author": "Chris Dee [cwdee]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2003-12-19 [PTadmin] Official Update 2003-03",
+        "2004-01-26 [cwdee] Modified for corrected clh4",
+        "2004-03-02 [PTadmin] Official Update 2004-01",
+        "2007-07-04 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2019-03-02 [Philo] Renamed from initial 44302, minor improvements",
+        "2019-06-28 [PTadmin] Official Update 2019-01",
+        "2026-11-29 [OrionP] Minor header edits",
         "2026-11-29 [OrionP] Official Update 2026-11"
       ]
     },
@@ -21144,6 +22407,26 @@
         "2008-07-01 [PTadmin] Official Update 2008-01"
       ]
     },
+    "parts/4599a.dat": {
+      "author": "James Jessiman",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "1998-06-20 [PTadmin] Official Update 1998-06",
+        "1999-05-17 [PTadmin] Official Update 1999-03",
+        "2003-07-03 [technog] corrected errors, added primitives and BFC",
+        "2005-11-01 [Holly-Wood] added hole, fixed errors, added keywords",
+        "2005-12-28 [PTadmin] Official Update 2005-01",
+        "2007-07-08 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2012-12-06 [C3POwen] updated with more primitives",
+        "2012-12-07 [PTadmin] Renamed from 4599",
+        "2012-12-28 [PTadmin] Official Update 2012-03",
+        "2018-03-26 [cwdee] Replace t04ounit with identical r04o1000",
+        "2018-12-08 [PTadmin] Official Update 2018-02",
+        "2026-06-28 [OrionP] Minor header edits",
+        "2026-06-28 [OrionP] Official Update 2026-06"
+      ]
+    },
     "parts/4608.dat": {
       "author": "Tore Eriksson [Tore_Eriksson]",
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
@@ -21360,6 +22643,15 @@
         "2008-07-01 [PTadmin] Official Update 2008-01",
         "2025-09-27 [OrionP] Changed winding to CCW",
         "2025-09-29 [OrionP] Official Update 2025-09"
+      ]
+    },
+    "parts/48336.dat": {
+      "author": "Guy Vivan [guyvivan]",
+      "license": "Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2009-09-03 [PTadmin] Official Update 2009-02",
+        "2021-11-03 [MagFors] used handle primitive",
+        "2024-01-29 [OrionP] Official Update 2024-01"
       ]
     },
     "parts/4854.dat": {
@@ -21624,6 +22916,21 @@
       "history": [
         "2025-01-10 [GeraldLasser] added oriented corner studs",
         "2025-01-20 [OrionP] Official Update 2025-01"
+      ]
+    },
+    "parts/51739.dat": {
+      "author": "Chris Dee [cwdee]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2005-12-28 [PTadmin] Official Update 2005-01",
+        "2007-07-09 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2016-03-06 [MagFors] Corrected angle, subfiled",
+        "2017-12-30 [PTadmin] Official Update 2017-01",
+        "2025-07-12 [MagFors] Reworked top surface, made CCW",
+        "2025-07-27 [OrionP] Official Update 2025-07",
+        "2025-09-26 [Jaco] Add keywords",
+        "2025-09-29 [OrionP] Official Update 2025-09"
       ]
     },
     "parts/5175.dat": {
@@ -21912,6 +23219,15 @@
         "2003-12-19 [PTadmin] Official Update 2003-03",
         "2007-07-09 [PTadmin] Header formatted for Contributor Agreement",
         "2008-07-01 [PTadmin] Official Update 2008-01"
+      ]
+    },
+    "parts/60474.dat": {
+      "author": "Alex Taylor [anathema]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2010-04-05 [PTadmin] Official Update 2010-01",
+        "2010-11-06 [MagFors] Added new primitive, modified subfile",
+        "2011-12-29 [PTadmin] Official Update 2011-02"
       ]
     },
     "parts/60477.dat": {
@@ -22310,6 +23626,23 @@
         "2010-04-05 [PTadmin] Official Update 2010-01",
         "2019-06-01 [cwdee] Align description with 32739",
         "2019-09-09 [PTadmin] Official Update 2019-02"
+      ]
+    },
+    "parts/61485.dat": {
+      "author": "Santeri Piippo [arezey]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2010-11-01 [MagFors] Reduced hight on clic-ring.",
+        "2010-12-31 [PTadmin] Official Update 2010-03",
+        "2024-03-23 [OrionP] Updated ring primitives",
+        "2024-03-24 [OrionP] Official Update 2024-02"
+      ]
+    },
+    "parts/61485c01.dat": {
+      "author": "Joerg Sommerer [Brickaneer]",
+      "license": "Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2012-03-30 [PTadmin] Official Update 2012-01"
       ]
     },
     "parts/61487.dat": {
@@ -23458,6 +24791,13 @@
         "2011-12-29 [PTadmin] Official Update 2011-02"
       ]
     },
+    "parts/92280.dat": {
+      "author": "Magnus Forsberg [MagFors]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2013-12-23 [PTadmin] Official Update 2013-02"
+      ]
+    },
     "parts/92409.dat": {
       "author": "Massimo Maso [Sirio]",
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
@@ -23502,6 +24842,13 @@
       ]
     },
     "parts/92583.dat": {
+      "author": "Magnus Forsberg [MagFors]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2010-12-31 [PTadmin] Official Update 2010-03"
+      ]
+    },
+    "parts/92593.dat": {
       "author": "Magnus Forsberg [MagFors]",
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
       "history": [
@@ -23675,6 +25022,15 @@
         "2013-11-29 {LEGO Digital Designer} Original part shape",
         "2013-11-29 [Philo] File preparation for LDraw Parts Tracker",
         "2014-06-21 [PTadmin] Official Update 2014-01"
+      ]
+    },
+    "parts/99206.dat": {
+      "author": "J.C. Tchang [tchang]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2013-07-21 [PTadmin] Official Update 2013-01",
+        "2024-03-03 [MMR1988] Subparted and used common subpart",
+        "2024-06-30 [OrionP] Official Update 2024-05"
       ]
     },
     "parts/99207.dat": {
@@ -23967,6 +25323,19 @@
         "2022-07-18 [PTadmin] Official Update 2022-04"
       ]
     },
+    "parts/s/2440s01.dat": {
+      "author": "John Van Zwieten [jvan]",
+      "license": "Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2004-10-19 [fwcain] Subfiled \"main\" (i.e., non-patterned) part",
+        "2004-12-12 [cwdee] Correct stud4 usage and BFCd",
+        "2005-12-28 [PTadmin] Official Update 2005-01",
+        "2007-08-28 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2008-07-07 [nielsk] Fixed incorrect lines, update using more primitives (2006-01-09)",
+        "2011-07-25 [PTadmin] Official Update 2011-01"
+      ]
+    },
     "parts/s/2465s01.dat": {
       "author": "Michael Heidemann [mikeheide]",
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
@@ -23995,6 +25364,17 @@
         "2003-11-24 [OrionP] Co-authors: James Jessiman, DAT Code, Orion Pobursky, File Prep",
         "2011-05-04 [MagFors] closed gaps, \"rectified\", \"boxified\"",
         "2011-07-25 [PTadmin] Official Update 2011-01"
+      ]
+    },
+    "parts/s/2582s01.dat": {
+      "author": "Andy Westrate [westrate]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2004-04-22 [PTadmin] Official Update 2004-02",
+        "2007-08-28 [PTadmin] Header formatted for Contributor Agreement",
+        "2008-07-01 [PTadmin] Official Update 2008-01",
+        "2017-09-13 [gaia] Replaced 'stud2.dat' with 'stud.dat'",
+        "2020-12-29 [PTadmin] Official Update 2020-03"
       ]
     },
     "parts/s/2634s01.dat": {
@@ -24870,6 +26250,14 @@
         "2019-06-28 [PTadmin] Official Update 2019-01"
       ]
     },
+    "parts/s/3938s01.dat": {
+      "author": "Chris Böhnke [KnightOfTarenta]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2024-11-12 [KnightOfTarenta] subfiled from Lutz Uhlmann 6134",
+        "2025-04-27 [OrionP] Official Update 2025-04"
+      ]
+    },
     "parts/s/3939s01.dat": {
       "author": "James Jessiman",
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
@@ -25152,6 +26540,13 @@
       "history": [
         "2026-10-24 [KnightOfTarenta] Sub-filed from 44126.dat by Guy Vivan [guyvivan]",
         "2026-11-29 [OrionP] Official Update 2026-11"
+      ]
+    },
+    "parts/s/44301s01.dat": {
+      "author": "Vincent Messenet [Cheenzo]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2022-09-15 [PTadmin] Official Update 2022-05"
       ]
     },
     "parts/s/44571s01.dat": {
@@ -25446,6 +26841,16 @@
         "2025-02-27 [OrionP] Official Update 2025-02"
       ]
     },
+    "parts/s/51739s01.dat": {
+      "author": "Magnus Forsberg [MagFors]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2017-12-30 [PTadmin] Official Update 2017-01",
+        "2025-04-19 [Blechtaler] used cylo prim for the stud dent",
+        "2025-07-12 [MagFors] Removed top surface for prints",
+        "2025-07-27 [OrionP] Official Update 2025-07"
+      ]
+    },
     "parts/s/5258s01.dat": {
       "author": "Philippe Hurbain [Philo]",
       "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
@@ -25612,6 +27017,17 @@
         "2012-08-09 [PTadmin] Official Update 2012-02",
         "2016-01-09 [MagFors] Updated with new studs",
         "2016-12-31 [PTadmin] Official Update 2016-01"
+      ]
+    },
+    "parts/s/60474s01.dat": {
+      "author": "Alex Taylor [anathema]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2010-04-05 [PTadmin] Official Update 2010-01",
+        "2010-11-06 [MagFors] Removed some areas to allow new primitive",
+        "2011-12-29 [PTadmin] Official Update 2011-02",
+        "2024-03-23 [OrionP] Updated ring primitives",
+        "2024-03-24 [OrionP] Official Update 2024-02"
       ]
     },
     "parts/s/60477s01.dat": {
@@ -26342,6 +27758,13 @@
         "2013-11-29 {LEGO Digital Designer} Original part shape",
         "2013-11-29 [Philo] File preparation for LDraw Parts Tracker",
         "2014-06-21 [PTadmin] Official Update 2014-01"
+      ]
+    },
+    "parts/s/99206s01.dat": {
+      "author": "Max Martin Richter [MMR1988]",
+      "license": "Licensed under CC BY 4.0 : see CAreadme.txt",
+      "history": [
+        "2024-06-30 [OrionP] Official Update 2024-05"
       ]
     },
     "parts/u9076.dat": {

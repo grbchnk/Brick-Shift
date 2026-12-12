@@ -27,8 +27,17 @@ namespace BrickShift
             public bool modelFrame;
             public Volume bounds, visualBounds;
             public Volume[] volumes;
+            public RotaryJoint rotaryJoint;
             public bool wheel, rubber;
+            public string tyreTread;
             internal uint MainColor => uint.Parse(rgba, NumberStyles.HexNumber, CultureInfo.InvariantCulture);
+        }
+
+        [Serializable] internal sealed class RotaryJoint
+        {
+            public string kind, baseId, topId;
+            public string[] mateIds;
+            public Vector3 pivot, axis;
         }
 
         [Serializable] sealed class Alias { public string id, target; }
@@ -125,7 +134,7 @@ namespace BrickShift
             }
         }
 
-        internal static (Mesh Mesh, uint[] Colors) ReadMesh(Item part, bool keepReadable = false)
+        internal static (Mesh Mesh, uint[] Colors) ReadMesh(Item part, bool keepReadable = false, bool? turntableTop = null)
         {
             TextAsset asset = Resources.Load<TextAsset>(ResourceRoot + part.mesh);
             if (asset == null)
@@ -149,6 +158,20 @@ namespace BrickShift
                 colors[i] = reader.ReadUInt32();
                 var indices = new int[reader.ReadInt32()];
                 for (int j = 0; j < indices.Length; j++) indices[j] = reader.ReadInt32();
+                if (turntableTop.HasValue)
+                {
+                    // The 61485c01 import has one material. The stationary lower plate
+                    // ends at y=0, with its concentric bearing rising half a plate.
+                    int used = 0;
+                    for (int j = 0; j < indices.Length; j += 3)
+                    {
+                        Vector3 a = vertices[indices[j]], b = vertices[indices[j+1]], c = vertices[indices[j+2]];
+                        bool top = Mathf.Max(a.y, Mathf.Max(b.y, c.y)) > PartSpec.Plate * .51f;
+                        if (top != turntableTop.Value) continue;
+                        for (int k = 0; k < 3; k++) indices[used++] = indices[j+k];
+                    }
+                    Array.Resize(ref indices, used);
+                }
                 surfaces[i] = indices;
             }
             uint main = part.MainColor;

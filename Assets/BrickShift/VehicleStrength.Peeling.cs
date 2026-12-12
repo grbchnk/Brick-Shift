@@ -19,6 +19,8 @@ namespace BrickShift
         bool[] openingVisited;
         int[] openingQueue;
         int openingTopologyRevision;
+        int openingRevision;
+        int collectedRevision = -1, collectedTopology = -1;
         internal int OpeningAnchorPart { get; set; } = -1;
 
         bool ProgressiveStudRelease => StudRelease == StudReleaseMode.Progressive;
@@ -53,13 +55,11 @@ namespace BrickShift
             {
                 Bundle seam = bundles[index];
                 float peak = PeakDemand(seam, time);
-                if (peak <= .04f && !seam.HasOpening) continue;
+                if (peak <= .04f && seam.OpeningIndex < 0) continue;
 
                 // Studs share a mating plane. Axle pins and other connector
                 // types keep the existing component-specific release rules.
-                bool studs = seam.Remaining > 1;
-                foreach (int edge in seam.Edges) studs &= Fasteners[edge].StudJoint;
-                if (!studs)
+                if (!SharedStudPlane(seam))
                 {
                     foreach (int edge in seam.Edges)
                     {
@@ -68,15 +68,14 @@ namespace BrickShift
                     }
                     continue;
                 }
-                SolveOpening(seam, SeamLoad(seam, tree), peak > releaseLimit, time, duration, broken);
+                SolveOpening(seam, tree, peak > releaseLimit, time, duration, broken);
             }
         }
 
-        void SolveOpening(Bundle seam, Wrench load, bool mayBreak, double time, float duration, List<Fastener> broken)
+        void SolveOpening(Bundle seam, bool tree, bool mayBreak, double time, float duration, List<Fastener> broken)
         {
-            int sample = 0;
-            while (sample < openings.Count && openings[sample].Joint != seam) sample++;
-            bool hadOpening = sample < openings.Count;
+            int sample = seam.OpeningIndex;
+            bool hadOpening = sample >= 0;
             bool braced = OpeningGroup(seam, out _).Count == 0;
             if (braced && hadOpening)
             {
@@ -84,6 +83,7 @@ namespace BrickShift
                 hadOpening = false;
             }
             if (braced && !mayBreak) return;
+            Wrench load = SeamLoad(seam, tree);
             bool retained = hadOpening && openings[sample].Retained;
             Wrench previous = retained ? openings[sample].Motion : default;
             Quaternion turn = OpeningRotation(previous.Angular);
@@ -92,19 +92,23 @@ namespace BrickShift
                 RemoveOpening(sample);
                 return;
             }
-            foreach (int edge in seam.Edges)
+            if (retained)
             {
-                Fastener f = Fasteners[edge];
-                float gap = OpeningGap(f, previous.Linear, turn);
-                f.Engagement = EngagementAtGap(gap);
-                f.Compression = gap <= MinimumOpening;
+                foreach (int edge in seam.Edges)
+                {
+                    Fastener f = Fasteners[edge];
+                    float gap = OpeningGap(f, previous.Linear, turn);
+                    f.Engagement = EngagementAtGap(gap);
+                    f.Compression = gap <= MinimumOpening;
+                }
             }
 
             // A fresh load sample can move the plate once. The shared pose sets
             // engagement at every stud for the next sample's stiffness.
             Vector3 normal = Fasteners[seam.Edges[0]].Normal;
-            RefreshSeam(seam);
-            Wrench intact = SolveSeamMotion(load, seam.Diagonal, seam.Stiffness);
+            // SolveTree already evaluated the same six-dimensional system.
+            if (!tree) RefreshSeam(seam);
+            Wrench intact = tree ? seam.SeatedMotion : SolveSeamMotion(load, seam.Diagonal, seam.Stiffness);
             bool extraction = false, allOverloaded = true;
             foreach (int edge in seam.Edges)
             {
@@ -137,7 +141,7 @@ namespace BrickShift
                 maxGap = Mathf.Max(maxGap, gap);
             }
             if (mayBreak && (extraction ? maxGap >= PartSpec.StudHeight : allOverloaded) &&
-                ExceedsSeatedCapacity(seam, load, time))
+                ExceedsSeatedCapacity(seam, load, time, retained))
             {
                 foreach (int edge in seam.Edges) BreakMount(Fasteners[edge], broken);
                 return;
@@ -177,11 +181,12 @@ namespace BrickShift
                         OpeningGap(f, motion.Linear, candidate) < earlier - .05f * MinimumOpening) return;
                 }
             }
+            openingRevision++;
             var updated = new OpeningSample(seam, motion, time, retained || extraction);
             if (hadOpening) openings[sample] = updated;
             else
             {
-                seam.HasOpening = true;
+                seam.OpeningIndex = openings.Count;
                 openings.Add(updated);
             }
         }
@@ -262,9 +267,16 @@ namespace BrickShift
         void RemoveOpening(int index)
         {
             Bundle seam = openings[index].Joint;
-            seam.HasOpening = false;
-            openings.RemoveAt(index);
-            openingGroups.Remove(seam);
+            seam.OpeningIndex = -1;
+            int last = openings.Count - 1;
+            if (index != last)
+            {
+                openings[index] = openings[last];
+                openings[index].Joint.OpeningIndex = index;
+            }
+            openings.RemoveAt(last);
+            if (seam.Remaining == 0) openingGroups.Remove(seam);
+            openingRevision++;
         }
 
         void PruneOpeningSamples(double time)
@@ -279,7 +291,8 @@ namespace BrickShift
 
         internal void CollectOpeningMounts(List<(Fastener Fastener, int Part, float Engagement)> mounts, double time)
         {
-            CollectVisibleBranches(time);
+            PruneOpeningSamples(time);
+            CollectVisibleBranches();
             foreach (var (sample, _, side) in visibleBranches)
             {
                 Bundle seam = sample.Joint;
@@ -294,9 +307,14 @@ namespace BrickShift
             }
         }
 
-        internal void CollectOpeningVisuals(List<OpeningPose> poses, double time)
+        internal bool CollectOpeningVisuals(List<OpeningPose> poses, double time)
         {
-            CollectVisibleBranches(time);
+            PruneOpeningSamples(time);
+            if (collectedRevision == openingRevision && collectedTopology == openingTopologyRevision) return false;
+            collectedRevision = openingRevision;
+            collectedTopology = openingTopologyRevision;
+            poses.Clear();
+            CollectVisibleBranches();
             foreach (var (sample, parts, moving) in visibleBranches)
             {
                 Bundle seam = sample.Joint;
@@ -307,11 +325,11 @@ namespace BrickShift
                 Vector3 shift = motion.Linear * sign + pivot - turn * pivot;
                 foreach (int part in parts) poses.Add(new OpeningPose(part, shift, turn));
             }
+            return true;
         }
 
-        void CollectVisibleBranches(double time)
+        void CollectVisibleBranches()
         {
-            PruneOpeningSamples(time);
             visibleBranches.Clear();
             foreach (OpeningSample sample in openings)
             {

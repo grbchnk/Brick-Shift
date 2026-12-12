@@ -9,7 +9,8 @@ namespace BrickShift
         int worldHoverId;
         float worldHoverStarted;
 
-        static string PartDisplayName(PartSpec part) => !string.IsNullOrWhiteSpace(part.Name) ? part.Name :
+        static string PartDisplayName(PartSpec part) => part.AxleBaseKind.HasValue ? AxleProfile.ClassName(part.AxleTuning.Class) :
+            !string.IsNullOrWhiteSpace(part.Name) ? part.Name :
             !string.IsNullOrWhiteSpace(part.OfficialName) ? part.OfficialName : "Деталь";
 
         static string PartDisplaySize(PartSpec part) => part.Imported == null ? part.Format : $"{part.Format} мм";
@@ -19,7 +20,7 @@ namespace BrickShift
 
         internal void HoverWorkshopPart(VehiclePart part, Vector2 point)
         {
-            if (part == null || (!part.Spec.UsesLDrawGeometry && part.Spec.Shape is not (PartShape.Tire or PartShape.Axle)))
+            if ((game.Engineering && game.LinkView) || part == null || (!part.Spec.UsesLDrawGeometry && part.Spec.Shape is not (PartShape.Tire or PartShape.Axle)))
             {
                 if (worldHoverId != 0) tooltip.gameObject.SetActive(false);
                 worldHoverId = 0;
@@ -138,6 +139,12 @@ namespace BrickShift
                 sizeText.text = $"Размер {size}";
                 idText.text = PartDisplayId(part, kind);
                 detailText.text = detail.Length > 0 ? detail : type;
+                if (compact)
+                {
+                    Vector3 sizeMm = part.Bounds.size / PartSpec.Millimeter;
+                    string dimensions = $"Ш × Г × В   {sizeMm.x:0.#} × {sizeMm.z:0.#} × {sizeMm.y:0.#} мм";
+                    detailText.text = type.Length == 0 ? dimensions : type + "\n" + dimensions;
+                }
                 for (int i = 0; i < rows.Length; i++)
                     rows[i].Root.gameObject.SetActive(false);
                 if (axlePart && pinCount > 0)

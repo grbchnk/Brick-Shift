@@ -73,9 +73,10 @@ namespace BrickShift
 
             float dt = Time.unscaledDeltaTime;
             look = GamePreferences.CameraMotion(look);
+            if (look != Vector2.zero) changingView = false;
             yaw += look.x * 140 * dt;
-            pitch = Mathf.Clamp(pitch - look.y * 105 * dt, -80, 80);
-            orbitDistance = Mathf.Clamp(orbitDistance * Mathf.Exp(-zoom * 1.65f * dt), 2.2f, 66);
+            if (look.y != 0) pitch = Mathf.Clamp(pitch - look.y * 105 * dt, -90, 90);
+            zoomGoal = Mathf.Clamp(zoomGoal * Mathf.Exp(-zoom * 1.65f * dt), 1.1f, 66);
             if (pad.leftStickButton.wasPressedThisFrame) FitCamera();
             UpdateCamera(false);
 
@@ -199,11 +200,15 @@ namespace BrickShift
             SetSelection(part?.Id ?? 0);
         }
 
+        readonly List<VehiclePart> visiblePadParts = new();
         VehiclePart FindPadPart(Vector2Int step)
         {
             VehiclePart current = Selected;
-            int index = PickProjected(assembly.Parts, current, step, orbitCenter);
-            return index < 0 ? current : assembly.Parts[index];
+            visiblePadParts.Clear();
+            foreach (var part in assembly.Parts)
+                if (!fadedParts.ContainsKey(part.Id)) visiblePadParts.Add(part);
+            int index = PickProjected(visiblePadParts, current, step, orbitCenter);
+            return index < 0 ? current : visiblePadParts[index];
         }
 
         int PickProjected(IReadOnlyList<VehiclePart> choices, VehiclePart current, Vector2Int step, Vector3 focus)
@@ -252,13 +257,16 @@ namespace BrickShift
                     if (assembly.CanPlace(first, heldGroup, mirrorX)) padPlacements.Add(first);
                 }
                 foreach (VehiclePart target in assembly.Parts)
-                for (int i = 0; i < target.Spec.Mounts.Count; i++)
-                foreach (var (candidate, _) in SnapHeldAt(target.Id, i, target.WorldMount(i)))
                 {
-                    var key = (Vector3Int.RoundToInt(candidate.Position * 2000), candidate.Rotation);
-                    if (padPositions.Contains(key) || !assembly.CanPlace(candidate, heldGroup, mirrorX)) continue;
-                    padPositions.Add(key);
-                    padPlacements.Add(candidate);
+                    if (fadedParts.ContainsKey(target.Id)) continue;
+                    for (int i = 0; i < target.Spec.Mounts.Count; i++)
+                    foreach (var (candidate, _) in SnapHeldAt(target.Id, i, target.WorldMount(i)))
+                    {
+                        var key = (Vector3Int.RoundToInt(candidate.Position * 2000), candidate.Rotation);
+                        if (padPositions.Contains(key) || !assembly.CanPlace(candidate, heldGroup, mirrorX)) continue;
+                        padPositions.Add(key);
+                        padPlacements.Add(candidate);
+                    }
                 }
                 int index = PickProjected(padPlacements, null, Vector2Int.zero, focus);
                 padSnap = index < 0 ? null : padPlacements[index];

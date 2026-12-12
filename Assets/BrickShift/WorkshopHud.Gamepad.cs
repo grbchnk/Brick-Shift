@@ -23,6 +23,7 @@ namespace BrickShift
             switch (mode)
             {
                 case WorkshopPadMenu.Catalog:
+                    if (category == PartCategory.Modules) return moduleCards.Select(c => c.Button).ToArray();
                     columns = 3;
                     return CatalogOrder(category).Select(kind => cards[kind]).ToArray();
                 case WorkshopPadMenu.Part:
@@ -32,7 +33,8 @@ namespace BrickShift
                         .Where(button => button.interactable).ToArray();
                 case WorkshopPadMenu.Paint:
                     columns = 7;
-                    return PaintColors.Select(color => paintButtons[color.Paint]).Append(padCatalogColor).ToArray();
+                    return PaintColors.Select(color => paintButtons[color.Paint]).Append(transparencyButton)
+                        .Append(padCatalogColor).Append(applyCustomColor).ToArray();
                 case WorkshopPadMenu.Workshop:
                     return new[] { start, rampStart, strengthStart, optionsButton, padGarageButton, undo, redo, symmetry, padClearButton }
                         .Where(button => button.interactable && button.gameObject.activeInHierarchy).ToArray();

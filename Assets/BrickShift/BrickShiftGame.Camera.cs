@@ -13,14 +13,70 @@ namespace BrickShift
         float driveZoom = 1;
         bool driveMouseDrag;
 
+        float zoomGoal = 8.5f;
+        Vector3 zoomShift, zoomTarget;
+        int animationFrame = -1;
+        float startYaw, startPitch, endYaw, endPitch, viewStarted;
+        bool changingView, parallelView;
+
+        internal void OrientView(float horizontal, float vertical)
+        {
+            startYaw = yaw;
+            startPitch = pitch;
+            endYaw = horizontal;
+            endPitch = vertical;
+            viewStarted = Time.unscaledTime;
+            changingView = true;
+        }
+
+        internal void SwitchProjection()
+        {
+            parallelView = !parallelView;
+            InvalidateSnap();
+        }
+
+        void ZoomAt(Vector2 point, float steps)
+        {
+            if (steps == 0) return;
+            float next = Mathf.Clamp(zoomGoal * Mathf.Pow(.78f, Mathf.Clamp(steps, -6, 6)), 1.1f, 66);
+            Ray ray = view.ScreenPointToRay(point);
+            Vector3 center = orbitCenter + zoomShift;
+            Vector3 anchor = Physics.Raycast(ray, out var hit, view.farClipPlane) && pickIds.ContainsKey(hit.collider)
+                ? hit.point : view.ScreenToWorldPoint(new Vector3(point.x, point.y, orbitDistance));
+            Vector3 offset = anchor - center;
+            if (parallelView) offset = Vector3.ProjectOnPlane(offset, view.transform.forward);
+            zoomTarget = zoomShift + offset * (1 - next / orbitDistance);
+            zoomGoal = next;
+        }
+
+        void AnimateView(bool immediate)
+        {
+            if (animationFrame == Time.frameCount && !immediate) return;
+            animationFrame = Time.frameCount;
+            if (drawingBox || jointDrag != null || axisDragging) return;
+            if (changingView)
+            {
+                float t = Mathf.SmoothStep(0, 1, (Time.unscaledTime - viewStarted) / .32f);
+                yaw = Mathf.LerpAngle(startYaw, endYaw, t);
+                pitch = Mathf.Lerp(startPitch, endPitch, t);
+                if (t >= 1) changingView = false;
+            }
+            float blend = immediate ? 1 : 1 - Mathf.Exp(-17 * Time.unscaledDeltaTime);
+            orbitDistance = Mathf.Lerp(orbitDistance, zoomGoal, blend);
+            zoomShift = Vector3.Lerp(zoomShift, zoomTarget, blend);
+            if (Mathf.Abs(orbitDistance - zoomGoal) < .0005f) orbitDistance = zoomGoal;
+            if ((zoomTarget - zoomShift).sqrMagnitude < 1e-8f) zoomShift = zoomTarget;
+        }
+
         void UpdateWorkshopFocus(bool immediate)
         {
+            if (jointDrag != null || drawingBox || axisDragging) return;
             if (pointerDraggingPart)
             {
                 orbitCenter = orbitOrigin = orbitDestination = pointerDragFocus;
                 return;
             }
-            Vector3 destination = pickedSelection != null ? pickedBounds.center :
+            Vector3 destination = beforePickup != null ? pickedBounds.center :
                 assembly.Find(heldSourceId)?.Bounds.center ??
                 (SelectionCount > 0 ? SelectionBounds().center : AssemblyBounds().center);
             if (immediate)
@@ -30,6 +86,7 @@ namespace BrickShift
             }
             if (destination != orbitDestination)
             {
+                zoomTarget = Vector3.zero;
                 orbitOrigin = orbitCenter;
                 orbitDestination = destination;
                 orbitStarted = Time.unscaledTime;

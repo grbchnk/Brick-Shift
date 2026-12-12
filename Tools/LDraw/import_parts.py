@@ -19,6 +19,8 @@ from ldraw import Library, SnapLibrary, add, cross, dot, mul
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "Assets/BrickShift/Resources/ImportedParts"
 EXCLUDED_CSV = Path(__file__).with_name("Excluded.csv")
+ROTARY_PARTS = json.loads(Path(__file__).with_name("RotaryParts.json").read_text(encoding="utf-8"))
+VEHICLE_PARTS = json.loads(Path(__file__).with_name("VehicleParts.json").read_text(encoding="utf-8"))
 LDRAW_URL = "https://library.ldraw.org/library/updates/complete.zip"
 SHADOW_URL = "https://github.com/RolandMelkert/LDCadShadowLibrary"
 SHADOW_ZIP = "https://codeload.github.com/RolandMelkert/LDCadShadowLibrary/zip/refs/heads/main"
@@ -53,6 +55,12 @@ def normalized_name(name):
 
 
 def category(part_id, name):
+    if part_id in ("13760", "17454"):
+        return "Windows"
+    if part_id in ROTARY_PARTS:
+        return "Hinges"
+    if part_id in VEHICLE_PARTS:
+        return VEHICLE_PARTS[part_id]["category"]
     if part_id in WHEELS or re.search(r"^Wheel Rim .* (?:with Tyre|[Rr]ound Hole|[Nn]otched Hole)\b", name):
         return "Wheels"
     if part_id in HOLDERS or re.search(r"^Plate .* with [12] Wheel Pins?$", name):
@@ -137,7 +145,7 @@ def collision_boxes(triangles, envelope):
     raise ValueError("could not build a compound collider (24 boxes maximum)")
 
 
-def mount_records(bindings, group, lo, hi, local, direction):
+def mount_records(bindings, group, lo, hi, local, direction, rotary=None, extra_mounts=(), part_id=None):
     output = {}
 
     def record(kind, p, normal, key="", guide=None):
@@ -203,6 +211,29 @@ def mount_records(bindings, group, lo, hi, local, direction):
             key = f"fingers:{attrs['group'].lower()}:{sequence[len(sequence)//2]:g}"
             record("Insert" if male else "Receptacle", pos,
                    normal if male else tuple(-x for x in normal), key)
+    if rotary and (mount := rotary.get("mount")):
+        record(mount["kind"], rotary["pivot"], direction(mount["normal"]),
+               mount["key"], direction(mount.get("guide", rotary["axis"])))
+    for mount in extra_mounts:
+        record(mount["kind"], mount["position"], direction(mount["normal"]), mount.get("key", ""),
+               direction(guide) if (guide := mount.get("guide")) else None)
+    # Keep old mount indices stable. The center of a handle accepts one clip,
+    # while the two outer seats accept clips spaced a stud apart.
+    for kind, attrs, pos, ori in bindings:
+        if kind != "SNAP_CYL" or attrs.get("gender") != "M" or attrs.get("slide") != "true":
+            continue
+        axis = ori[1::3]
+        if attrs.get("secs") == "R 4 28" and (group == "Glazing" or part_id == "48336"):
+            offsets = (0,) if part_id == "48336" else (0, -10, 10)
+            facing = (0, 1, 0)
+        elif part_id == "4083" and attrs.get("secs") in ("R 4 16", "R 4 44"):
+            offsets = (0,) if abs(axis[1]) > .99 else (0, -10, 10)
+            facing = (0, 0, -1)
+        else:
+            continue
+        for offset in offsets:
+            record("Insert", add(pos, tuple(v * offset for v in axis)), direction(facing),
+                   "clip:bar-4", direction(axis))
     return list(output.values())
 
 
@@ -311,6 +342,12 @@ def source_geometry_frame(triangles, wheel, bindings):
 
 def build_part(part_id, path, title, group, geo, shadow, colors, fields, rb, builtin=False):
     triangles, used = geo.triangles(path)
+    vehicle_part = VEHICLE_PARTS.get(part_id, {})
+    if tyre := vehicle_part.get("tyre"):
+        tyre_triangles, tyre_files = geo.triangles(geo.resolve(tyre + ".dat"))
+        triangles.extend((256 if code == 16 else code, points, two_sided, stud)
+                         for code, points, two_sided, stud in tyre_triangles)
+        used.update(tyre_files)
     licenses = {file: geo.credit(file) for file in sorted(used)}
     lines = geo.lines(path)
     keywords = " ".join(line for line in lines if line.startswith("0 !KEYWORDS"))
@@ -338,7 +375,8 @@ def build_part(part_id, path, title, group, geo, shadow, colors, fields, rb, bui
     lo, hi = bounds([p for pts in physical for p in pts])
     render_lo, render_hi = bounds([p for _, pts, _, _ in faces for p in pts])
     size = [x-y for x, y in zip(render_hi, render_lo)]
-    mounts = mount_records(bindings, group, lo, hi, local, direction)
+    rotary = ROTARY_PARTS.get(part_id)
+    mounts = mount_records(bindings, group, lo, hi, local, direction, rotary, vehicle_part.get("mounts", ()), part_id)
     if not mounts:
         raise ValueError("no compatible points in LDCad shadow data")
     if wheel and not any(m["kind"] == "WheelHub" for m in mounts):
@@ -346,7 +384,7 @@ def build_part(part_id, path, title, group, geo, shadow, colors, fields, rb, bui
     if group == "WheelMounts" and not any(m["kind"] == "AxlePin" for m in mounts):
         raise ValueError("no supported round wheel pin")
     boxes = ([box(lo, hi)] if builtin or wheel or group in ("Bricks", "Plates", "Tiles") else
-             collision_boxes(physical, group in ("Slopes", "Arches", "Fenders", "Side")))
+             collision_boxes(physical, group in ("Slopes", "Arches", "Fenders", "Side", "Accessories", "Body", "Clips")))
     enclosure = math.prod(b-a for a, b in zip(lo, hi))
     volume = abs(sum(dot(a, cross(b, c))/6 for _, (a, b, c), _, _ in faces))
     if not .015*enclosure <= volume <= 1.1*enclosure:
@@ -359,7 +397,7 @@ def build_part(part_id, path, title, group, geo, shadow, colors, fields, rb, bui
     mass = float(fields["mass_g"]) if fields.get("mass_g") else 0
     if not math.isfinite(mass) or mass < 0:
         raise ValueError("invalid catalog mass")
-    name = fields.get("name") or rb_row.get("name") or title
+    name = fields.get("name") or (rotary and rotary["name"]) or vehicle_part.get("name") or rb_row.get("name") or title
     data = mesh_bytes(faces, colors)
     tag = hashlib.sha256(data).hexdigest()[:12]
     entry = {
@@ -373,6 +411,12 @@ def build_part(part_id, path, title, group, geo, shadow, colors, fields, rb, bui
         "volumes": boxes, "mesh": f"Meshes/{part_id}-{tag}", "rgba": f"{rgba:08x}",
         "wheel": wheel, "rubber": wheel and "tyre" in title.lower(),
     }
+    if tyre:
+        entry["tyreTread"] = "Slick"
+    if rotary:
+        entry["rotaryJoint"] = {key: rotary[key] for key in ("kind", "mateIds", "baseId", "topId") if key in rotary}
+        entry["rotaryJoint"].update(pivot=vec(v*SCALE for v in local(rotary["pivot"])),
+                                    axis=vec(direction(rotary["axis"])))
     return entry, data, mounts, licenses, set(shadow.used)
 
 
@@ -463,13 +507,13 @@ def run(args):
     exclusions = read_metadata(EXCLUDED_CSV, "ldraw_id") if EXCLUDED_CSV.is_file() else {}
     success, failures, skipped = Counter(), {}, Counter()
     files, file_credit, shadow_paths = {}, {}, {}
-    for path in sorted(geo.paths):
-        match = PART_PATH.fullmatch(path)
-        if not match:
-            continue
-        part_id = match[1]
+    candidates = [(match[1], path) for path in sorted(geo.paths) if (match := PART_PATH.fullmatch(path))]
+    candidates.extend((part_id, geo.resolve(config["rim"] + ".dat"))
+                      for part_id, config in VEHICLE_PARTS.items() if "rim" in config)
+    for part_id, path in candidates:
         with geo.zip.open(geo.paths[path]) as stream:
             title = normalized_name(stream.readline().decode("utf-8-sig", errors="replace")[2:])
+        title = VEHICLE_PARTS.get(part_id, {}).get("officialName", title)
         if title.startswith(("~Moved to ", "=")):
             refs = geo.definition(path)[1]
             if len(refs) == 1 and (target := PART_PATH.fullmatch(refs[0][0])):
@@ -485,8 +529,9 @@ def run(args):
         if part_id in exclusions:
             failures[part_id] = f"{title}: {exclusions[part_id]['reason']}"
             continue
-        if (not group or not re.fullmatch(r"[0-9]{3,6}[a-z]?(?:c[0-9]{2})?", part_id) or
-                title.startswith(("~", "_")) or EXCLUDED.search(title)):
+        curated = part_id in ROTARY_PARTS or part_id in VEHICLE_PARTS
+        if (not group or (not curated and (not re.fullmatch(r"[0-9]{3,6}[a-z]?(?:c[0-9]{2})?", part_id) or
+                                           EXCLUDED.search(title))) or title.startswith(("~", "_"))):
             continue
         if group in ("Windows", "Doors", "Glazing") and re.search(r" x\s*(?:1[0-9]|[2-9][0-9])\b", title):
             continue
@@ -545,7 +590,9 @@ def run(args):
     if not args.dry_run:
         out = args.output.resolve()
         if args.mode == "bulk" and not args.parts:
+            from replacement_sizes import export_sizes
             export_stock_visuals(geo, colors, out, False)
+            export_sizes(geo, out / "ReplacementSizes.json")
         for mesh, data in files.items():
             atomic_write(out / (mesh + ".bytes"), data)
         source_paths = {path for record in credit.values() for path in record["geometry"]}
@@ -597,7 +644,7 @@ def main():
     args = parser.parse_args()
     if args.output is None:
         args.output = cache / "pilot" if args.mode == "pilot" or args.parts else OUTPUT
-    allowed = {name for _, name in RULES} | {"WheelMounts", "Wheels"}
+    allowed = {name for _, name in RULES} | {"WheelMounts", "Wheels", "Hinges", "Accessories", "Body", "Clips"}
     try:
         args.include = dict(item.lower().split(":", 1) for item in args.include)
         args.include = {part: next(name for name in allowed if name.lower() == group) for part, group in args.include.items()}

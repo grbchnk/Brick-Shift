@@ -5,6 +5,7 @@ namespace BrickShift
     public sealed partial class BrickShiftGame
     {
         bool pendingWorkshopClick;
+        bool pendingToggle;
         int pressedPartId;
         Vector2 workshopPressPoint;
         bool pointerDraggingPart;
@@ -18,6 +19,12 @@ namespace BrickShift
             float threshold = Mathf.Clamp(Screen.height * .0075f, 5, 12);
             if ((point - workshopPressPoint).sqrMagnitude < threshold * threshold) return;
             pendingWorkshopClick = false;
+            if (StartJointDrag()) return;
+            if (pendingToggle)
+            {
+                SetSelection(pressedPartId, toggle: true);
+                return;
+            }
             int[] previousSelection = selectionIds.ToArray();
             if (!selectionIds.Contains(pressedPartId)) SetSelection(pressedPartId);
             if (!CanMoveSelection) return;
@@ -43,18 +50,20 @@ namespace BrickShift
             }
             if (leftDown)
             {
-                if (shift)
+                if (hitId != 0 && boxMode == BoxMode.Subtract)
                 {
-                    if (hitId != 0) SetSelection(hitId, toggle: true);
+                    if (selectionIds.Contains(hitId)) SetSelection(hitId, toggle: true);
                     return;
                 }
+                pendingToggle = shift && hitId != 0;
                 pendingWorkshopClick = true;
                 pressedPartId = hitId;
                 workshopPressPoint = point;
             }
             if (!leftReleased || !pendingWorkshopClick) return;
             pendingWorkshopClick = false;
-            if (pressedPartId != 0 && selectionIds.Contains(pressedPartId)) PickUpPart();
+            if (pendingToggle) SetSelection(pressedPartId, toggle: true);
+            else if (pressedPartId != 0 && selectionIds.Contains(pressedPartId)) PickUpPart();
             else SetSelection(pressedPartId);
         }
     }

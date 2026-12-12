@@ -182,7 +182,7 @@ namespace BrickShift
                             Physics.IgnoreCollision(own, other, false);
                 }
             }
-            if (branch.Count > 0) BrickAudio.Play("Detach");
+            if (branch.Count > 0) BrickAudio.Break(1, broken.Grams);
         }
 
         internal void TogglePanels()

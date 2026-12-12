@@ -55,6 +55,13 @@ namespace BrickShift
             }
         }
 
+        internal bool InBranch(int index, int ancestor)
+        {
+            for (; index >= 0; index = segments[index].parent)
+                if (index == ancestor) return true;
+            return false;
+        }
+
         internal Mount[] Mounts(Bounds bounds)
         {
             if (seated)

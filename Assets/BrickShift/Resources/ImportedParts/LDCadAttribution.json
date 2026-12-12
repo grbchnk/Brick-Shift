@@ -2545,6 +2545,158 @@
       "p/stud2.dat",
       "p/stud3.dat",
       "parts/99781.dat"
+    ],
+    "2429": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/2429.dat"
+    ],
+    "2430": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/2430.dat"
+    ],
+    "2440": [
+      "parts/s/2440s01.dat"
+    ],
+    "2582": [
+      "p/stud.dat",
+      "parts/s/2582s01.dat"
+    ],
+    "3937": [
+      "parts/3937.dat"
+    ],
+    "3938": [
+      "p/stud2.dat",
+      "parts/3938.dat"
+    ],
+    "4213": [
+      "p/stud.dat",
+      "parts/4213.dat"
+    ],
+    "4214": [
+      "parts/4214.dat"
+    ],
+    "4275b": [
+      "p/h2.dat",
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/4275b.dat"
+    ],
+    "4276b": [
+      "p/h1.dat",
+      "p/stud2.dat",
+      "p/stud3.dat",
+      "parts/4276b.dat"
+    ],
+    "4315": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/3710.dat",
+      "parts/4315.dat"
+    ],
+    "44301a": [
+      "p/clh6.dat",
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/s/44301s01.dat"
+    ],
+    "44302a": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/44302a.dat"
+    ],
+    "61485c01": [
+      "p/stud.dat",
+      "p/stud18a.dat",
+      "parts/60474.dat",
+      "parts/61485.dat"
+    ],
+    "15573": [
+      "p/stud2.dat",
+      "parts/15573.dat"
+    ],
+    "20482": [
+      "parts/20482.dat"
+    ],
+    "2412b": [
+      "parts/2412b.dat"
+    ],
+    "3068bp7b": [
+      "parts/s/3068bs01.dat"
+    ],
+    "32028": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/32028.dat"
+    ],
+    "3829c01": [
+      "p/stud3.dat",
+      "parts/3828.dat",
+      "parts/3829a.dat"
+    ],
+    "3835": [
+      "parts/3835.dat"
+    ],
+    "4083": [
+      "p/stud2a.dat",
+      "parts/4083.dat"
+    ],
+    "4085c": [
+      "p/clip2.dat",
+      "p/stud.dat",
+      "parts/4085a.dat",
+      "parts/4085c.dat"
+    ],
+    "4211": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/4211.dat"
+    ],
+    "43719": [
+      "p/stud.dat",
+      "parts/43719.dat"
+    ],
+    "4599a": [
+      "p/stud.dat",
+      "p/stud4o.dat",
+      "parts/4599a.dat",
+      "parts/4599b.dat"
+    ],
+    "48336": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/48336.dat"
+    ],
+    "51739": [
+      "p/stud.dat",
+      "parts/51739.dat"
+    ],
+    "92280": [
+      "p/clip8.dat",
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/92280.dat"
+    ],
+    "92593": [
+      "p/stud.dat",
+      "p/stud3.dat",
+      "parts/3710.dat",
+      "parts/92593.dat"
+    ],
+    "93595": [
+      "parts/s/50944s01.dat",
+      "parts/s/93593s01.dat"
+    ],
+    "99206": [
+      "p/stud.dat",
+      "p/stud2.dat",
+      "parts/3022.dat",
+      "parts/99206.dat"
+    ],
+    "93595-50951": [
+      "parts/s/50944s01.dat",
+      "parts/s/93593s01.dat"
     ]
   },
   "files": {
@@ -2563,6 +2715,14 @@
     "p/clh2.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2014-09-13 {Roland Melkert} Initial info for clh2.dat"
+    ],
+    "p/clh6.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-13 {Roland Melkert} Initial info for clh6.dat"
+    ],
+    "p/clip2.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-03 {Roland Melkert} Initial info for clip2.dat"
     ],
     "p/clip8.dat": [
       "0 Author: LDCad Shadow Library",
@@ -2585,9 +2745,21 @@
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2013-11-25 {Roland Melkert} Initial info for connhole.dat"
     ],
+    "p/h1.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-01 {Roland Melkert} Initial info for h1.dat"
+    ],
+    "p/h2.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-01 {Roland Melkert} Initial info for h2.dat"
+    ],
     "p/stud.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2013-11-22 {Roland Melkert} Initial info for stud.dat"
+    ],
+    "p/stud18a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2016-02-05 {Roland Melkert} Initial info for stud18a.dat"
     ],
     "p/stud2.dat": [
       "0 Author: LDCad Shadow Library",
@@ -2669,6 +2841,10 @@
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2016-02-05 {Roland Melkert} Initial info for 15571.dat"
     ],
+    "parts/15573.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-18 {Roland Melkert} Initial info for 15573.dat"
+    ],
     "parts/15672.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2018-01-04 {Roland Melkert} Initial info for 15672.dat"
@@ -2716,6 +2892,10 @@
     "parts/20309.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2015-10-25 {Roland Melkert} Initial info for 20309.dat"
+    ],
+    "parts/20482.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-25 {Roland Melkert} Initial info for 20482.dat"
     ],
     "parts/20684.dat": [
       "0 Author: LDCad Shadow Library",
@@ -2777,6 +2957,11 @@
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2024-06-08 {Roland Melkert} Initial info for 24055.dat"
     ],
+    "parts/2412b.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for 2412b.dat",
+      "0 !HISTORY 2023-07-03 {Roland Melkert} Added middle pen"
+    ],
     "parts/24151.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2020-04-05 {Roland Melkert} Initial info for 24151.dat"
@@ -2788,6 +2973,18 @@
     "parts/24248.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2018-01-04 {Roland Melkert} Initial info for 24248.dat"
+    ],
+    "parts/2429.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-13 {Roland Melkert} Initial info for 2429.dat",
+      "0 !HISTORY 2023-07-08 {Roland Melkert} Replaced 3023 include",
+      "0 !HISTORY 2024-05-15 {Fredrik Hareide} Fixed bug with antistuds"
+    ],
+    "parts/2430.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-13 {Roland Melkert} Initial info for 2430.dat",
+      "0 !HISTORY 2023-07-08 {Roland Melkert} Replaced 3023 include",
+      "0 !HISTORY 2024-05-15 {Fredrik Hareide} Fixed bug with antistuds"
     ],
     "parts/24326.dat": [
       "0 Author: LDCad Shadow Library",
@@ -3106,6 +3303,11 @@
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 3189.dat"
     ],
+    "parts/32028.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-18 {Roland Melkert} Initial info for 32028.dat",
+      "0 !HISTORY 2023-07-08 {Roland Melkert} Replaced 3023 include"
+    ],
     "parts/32083.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2014-02-07 {Roland Melkert} Initial info for 32083.dat"
@@ -3257,6 +3459,14 @@
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 3823.dat"
     ],
+    "parts/3828.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2016-02-05 {Roland Melkert} Initial info for 3828.dat"
+    ],
+    "parts/3829a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2016-02-05 {Roland Melkert} Initial info for 3829a.dat"
+    ],
     "parts/3832.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 3832.dat"
@@ -3265,6 +3475,10 @@
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2019-04-27 {Roland Melkert} Initial info for 38320.dat",
       "0 !HISTORY 2025-02-12 {Philippe Hurbain} Harmonized connectivity with other 2x2 windows"
+    ],
+    "parts/3835.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2018-01-09 {Roland Melkert} Initial info for 3835.dat"
     ],
     "parts/3853.dat": [
       "0 Author: LDCad Shadow Library",
@@ -3290,6 +3504,14 @@
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2022-05-09 {Roland Melkert} Initial info for 3861c.dat"
     ],
+    "parts/3937.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-15 {Roland Melkert} Initial info for 3937.dat"
+    ],
+    "parts/3938.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-15 {Roland Melkert} Initial info for 3938.dat"
+    ],
     "parts/3956.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 3956.dat"
@@ -3313,6 +3535,19 @@
     "parts/4072.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2018-01-04 {Roland Melkert} Initial info for 4072.dat"
+    ],
+    "parts/4083.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 4083.dat",
+      "0 !HISTORY 2020-05-05 {Alex Taylor} Added snap for top of bar"
+    ],
+    "parts/4085a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-03 {Roland Melkert} Initial info for 4085a.dat"
+    ],
+    "parts/4085c.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-18 {Roland Melkert} Initial info for 4085c.dat"
     ],
     "parts/4089.dat": [
       "0 Author: LDCad Shadow Library",
@@ -3374,6 +3609,18 @@
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2013-12-17 {Roland Melkert} Initial info for 4204.dat"
     ],
+    "parts/4211.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2016-02-05 {Roland Melkert} Initial info for 4211.dat"
+    ],
+    "parts/4213.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-15 {Roland Melkert} Initial info for 4213.dat"
+    ],
+    "parts/4214.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-15 {Roland Melkert} Initial info for 4214.dat"
+    ],
     "parts/42205.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2024-05-15 {Fredrik Hareide} Initial info for 42205.dat {unofficial}",
@@ -3387,6 +3634,16 @@
     "parts/42446.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 42446.dat"
+    ],
+    "parts/4275b.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-13 {Roland Melkert} Initial info for 4275b.dat",
+      "0 !HISTORY 2023-07-08 {Roland Melkert} Replaced 3023 include"
+    ],
+    "parts/4276b.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-13 {Roland Melkert} Initial info for 4276b.dat",
+      "0 !HISTORY 2023-07-08 {Roland Melkert} Replaced 3023 include"
     ],
     "parts/4282.dat": [
       "0 Author: LDCad Shadow Library",
@@ -3412,6 +3669,10 @@
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2018-01-04 {Roland Melkert} Initial info for 4287c.dat"
     ],
+    "parts/4315.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-13 {Roland Melkert} Initial info for 4315.dat"
+    ],
     "parts/4343.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2020-08-04 {Alex Taylor} Initial info for 4343.dat"
@@ -3428,9 +3689,18 @@
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 43708.dat"
     ],
+    "parts/43719.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 43719.dat"
+    ],
     "parts/44126.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 44126.dat"
+    ],
+    "parts/44302a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-12-01 {Roland Melkert} Initial info for 44302a.dat",
+      "0 !HISTORY 2023-07-08 {Roland Melkert} Replaced 3023 include"
     ],
     "parts/4445.dat": [
       "0 Author: LDCad Shadow Library",
@@ -3508,6 +3778,14 @@
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 4598.dat"
     ],
+    "parts/4599a.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-20 {Jason McReynolds} Initial info for 4599a.dat"
+    ],
+    "parts/4599b.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2015-10-20 {Jason McReynolds} Initial info for 4599b.dat"
+    ],
     "parts/4608.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2015-10-05 {Roland Melkert} Initial info for 4608.dat"
@@ -3557,6 +3835,11 @@
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 47844.dat",
       "0 !HISTORY 2026-01-11 {Roland Melkert} Added missing hinge group"
+    ],
+    "parts/48336.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-18 {Roland Melkert} Initial info for 48336.dat",
+      "0 !HISTORY 2023-07-08 {Roland Melkert} Replaced 3023 include"
     ],
     "parts/4854.dat": [
       "0 Author: LDCad Shadow Library",
@@ -3613,6 +3896,10 @@
     "parts/51239.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2025-11-01 {Philippe Hurbain} Initial info for 51239.dat"
+    ],
+    "parts/51739.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 51739.dat"
     ],
     "parts/52031.dat": [
       "0 Author: LDCad Shadow Library",
@@ -3688,6 +3975,10 @@
     "parts/6044.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2014-02-19 {Roland Melkert} Initial info for 6044.dat"
+    ],
+    "parts/60474.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 60474.dat"
     ],
     "parts/60479.dat": [
       "0 Author: LDCad Shadow Library",
@@ -3797,6 +4088,10 @@
     "parts/61484.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2014-02-17 {Roland Melkert} Initial info for 61484.dat"
+    ],
+    "parts/61485.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2019-12-15 {Philippe Hurbain} Initial info for 61485.dat"
     ],
     "parts/61487.dat": [
       "0 Author: LDCad Shadow Library",
@@ -4000,6 +4295,11 @@
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 91988.dat"
     ],
+    "parts/92280.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-30 {Roland Melkert} Initial info for 92280.dat",
+      "0 !HISTORY 2023-07-08 {Roland Melkert} Replaced 3023 include"
+    ],
     "parts/92438.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 92438.dat"
@@ -4019,6 +4319,10 @@
     "parts/92583.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2015-10-04 {Roland Melkert} Initial info for 92583.dat"
+    ],
+    "parts/92593.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-18 {Roland Melkert} Initial info for 92593.dat"
     ],
     "parts/92946.dat": [
       "0 Author: LDCad Shadow Library",
@@ -4047,6 +4351,10 @@
     "parts/98287.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2014-02-10 {Roland Melkert} Initial info for 98287.dat"
+    ],
+    "parts/99206.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2013-12-19 {Roland Melkert} Initial info for 99206.dat"
     ],
     "parts/99207.dat": [
       "0 Author: LDCad Shadow Library",
@@ -4110,6 +4418,11 @@
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2014-02-08 {Roland Melkert} Initial info for s\\2431s01.dat"
     ],
+    "parts/s/2440s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-15 {Roland Melkert} Initial info for s\\2440s01.dat",
+      "0 !HISTORY 2020-04-22 {Alex Taylor} Added snap to mate with 3938"
+    ],
     "parts/s/2465s01.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2013-12-15 {Roland Melkert} Initial info for s\\2465s01.dat"
@@ -4126,6 +4439,10 @@
     "parts/s/2513s01.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2015-12-17 {Philippe Hurbain} Initial info for s\\2513s01.dat"
+    ],
+    "parts/s/2582s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-15 {Roland Melkert} Initial info for s\\2582s01.dat"
     ],
     "parts/s/2634s01.dat": [
       "0 Author: LDCad Shadow Library",
@@ -4392,6 +4709,12 @@
     "parts/s/42918s01.dat": [
       "0 Author: LDCad Shadow Library",
       "0 !HISTORY 2019-12-11 {Roland Melkert} Initial info for s\\42918s01.dat"
+    ],
+    "parts/s/44301s01.dat": [
+      "0 Author: LDCad Shadow Library",
+      "0 !HISTORY 2014-09-13 {Roland Melkert} Initial info for 44301.dat",
+      "0 !HISTORY 2022-12-29 {Roland Melkert} Moved to s\\44301s01.dat",
+      "0 !HISTORY 2023-07-08 {Roland Melkert} Replaced 3023 include"
     ],
     "parts/s/4460s01.dat": [
       "0 Author: LDCad Shadow Library",

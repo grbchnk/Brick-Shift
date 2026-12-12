@@ -8,7 +8,7 @@ namespace BrickShift
     {
         const float MinimumImpactSpeed = .65f * PartSpec.UnitsPerMeter;
         const float MinimumImpactImpulse = .075f;
-        const float PressureResponseTime = .040f;
+        internal const float PressureResponseTime = .040f;
         const float ImpactResponseTime = .0035f;
         const float LegacyContactContinuationTime = .010f;
         const float SplitPenetrationTolerance = .05f * PartSpec.Millimeter;
@@ -198,13 +198,17 @@ namespace BrickShift
             supportForce = new Vector3[count];
             supportMoment = new Vector3[count];
             hasSupport = new bool[count];
-            int rootPriority = 0;
+            int rootPriority = 0, fallback = -1;
+            bool hasWheels = false;
             for (int i = 0; i < count; i++)
             {
                 VehiclePart part = assembly.Parts[i];
                 partIndex.Add(part.Id, i);
                 main.Parts.Add(i);
                 partFragments[i] = main;
+                hasWheels |= part.IsWheel;
+                if (!part.IsWheel && part.Spec.Shape != PartShape.Axle &&
+                    (fallback < 0 || part.Kind == PartKind.Chassis)) fallback = i;
                 int priority = ControlRootPriority(part);
                 if (priority > rootPriority || (priority != 0 && priority == rootPriority &&
                     part.Id < assembly.Parts[controlRootPart].Id))
@@ -213,6 +217,9 @@ namespace BrickShift
                     rootPriority = priority;
                 }
             }
+            // Without a designated seat, keep control on the chassis. Counting
+            // driven wheels after a split can otherwise promote a loose axle.
+            if (controlRootPart < 0 && !IsTrackStructure && hasWheels) controlRootPart = fallback;
             strength = new VehicleStrength(assembly, partIndex) { OpeningAnchorPart = controlRootPart };
             UpdateChaseBounds();
         }
@@ -313,6 +320,7 @@ namespace BrickShift
                     intoFragment * (point - fragment.Body.position)));
                 if (LocalMasonryFracture && StudRelease != StudReleaseMode.Individual) masonryImpactParts.Add(i);
                 ResolveImpact(fragment, 1, duration);
+                SyncOpeningPoses();
             }
             (wheelsByPart[i]?.Tire ?? ClosestArticulatedBody(i, point) ?? partFragments[i].Body)
                 .AddForceAtPosition(impulse, point, ForceMode.Impulse);
@@ -394,6 +402,7 @@ namespace BrickShift
                 if (fragment.Pairs.Count != 0 || fragment.SupportedParts.Count != 0)
                     ResolveContacts(fragment, step, samplePressure);
             }
+            SyncOpeningPoses();
         }
 
         static float ImpactShare(float closingSpeed, float normalImpulse) =>
@@ -504,9 +513,10 @@ namespace BrickShift
             foreach (int i in fragment.Parts)
             {
                 RunningWheel wheel = wheelsByPart[i];
-                if (wheel?.Steering == null) continue;
+                if (wheel?.Bearing == null || (wheel.Steering == null && !wheel.HubMoved)) continue;
                 strength.UpdateHubPose(i, toFragment * (wheel.Tire.worldCenterOfMass - fragment.Body.position),
-                    toFragment * (wheel.Tire.rotation * Vector3.right));
+                    toFragment * (wheel.Tire.rotation * Vector3.right), wheel.MountRotation, wheel.MountOffset);
+                wheel.HubMoved = !wheel.MountRotation.Equals(Quaternion.identity) || !wheel.MountOffset.Equals(Vector3.zero);
             }
             double time = Time.fixedTimeAsDouble;
             if (masonryImpactParts.Count != 0)
@@ -522,10 +532,9 @@ namespace BrickShift
                 brokenMounts.Add(new BrokenMount(strength.Parts[f.A], strength.Parts[f.B],
                     partViews[f.A], partViews[f.B], f.MountA, f.MountB));
             strength.Partition(fragment.Parts, groups);
-            BrickAudio.Play("Detach");
+            BrickAudio.Break(failures.Count, fragment.Mass);
             if (groups.Count > 1)
             {
-                BrickAudio.Play("Delete");
                 Separate(fragment);
             }
         }
@@ -574,9 +583,26 @@ namespace BrickShift
                         fragment.Body.automaticCenterOfMass = false;
                         fragment.Body.automaticInertiaTensor = false;
                     }
-                    fragment.Body.transform.SetPositionAndRotation(position, rotation);
-                    fragment.Body.position = position;
-                    fragment.Body.rotation = rotation;
+                    Vector3 origin = position;
+                    Quaternion orientation = rotation;
+                    if (visibleOpenings.Count > 0 && !IsTrackStructure)
+                    {
+                        // The lowest index becomes the fixed side of this new
+                        // branch. Carry its last opening into the rigid body.
+                        int reference = int.MaxValue;
+                        foreach (int i in group) reference = Mathf.Min(reference, i);
+                        if (visibleOpenings.TryGetValue(reference, out var pose))
+                        {
+                            origin += rotation * pose.Offset;
+                            orientation *= pose.Rotation;
+                            foreach (int i in group)
+                                if (wheelsByPart[i] is RunningWheel wheel)
+                                    wheel.MountRotation = Quaternion.Inverse(pose.Rotation) * wheel.MountRotation;
+                        }
+                    }
+                    fragment.Body.transform.SetPositionAndRotation(origin, orientation);
+                    fragment.Body.position = origin;
+                    fragment.Body.rotation = orientation;
                     fragment.Body.solverIterations = 10;
                     fragment.Body.solverVelocityIterations = 4;
                     // A standalone track brick has no seam to load and no vehicle event subscribers.
@@ -609,19 +635,12 @@ namespace BrickShift
                 RunningWheel wheel = wheelsByPart[i];
                 if (wheel == null) continue;
                 wheel.Fragment = partFragments[i];
-                if (wheel.Axle != null && wheel.AxlePart >= 0 && wheel.Fragment == partFragments[wheel.AxlePart])
-                {
-                    if (wheel.Steering != null)
-                        wheel.Steering.connectedBody = wheel.Fragment.Body;
-                    else
-                        wheel.Axle.connectedBody = wheel.Fragment.Body;
-                }
             }
             Fragment previousMain = main;
             SelectMainFragment();
-            ProtectSplitContacts(formerParts);
-            UpdateOpeningVisuals();
+            SyncOpeningPoses(reconnect: true);
             UpdateWheelGeometry();
+            ProtectSplitContacts(formerParts);
             UpdateChaseBounds();
             if (DebrisSleep != null)
             {
@@ -773,28 +792,74 @@ namespace BrickShift
             rotation = delta * rotation;
         }
 
-        void ReleaseWheel(RunningWheel wheel)
+        void ReleaseWheel(RunningWheel wheel) => ReplaceTireBody(wheel, false);
+
+        static void ConfigureLooseBearingBody(Rigidbody body)
+        {
+            // Sweep CCD can advance one link independently after projection.
+            // Speculative contacts also account for the rotating axle's sweep.
+            body.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
+            body.solverIterations = 48;
+            body.solverVelocityIterations = 16;
+        }
+
+        static void LimitJointDrift(ConfigurableJoint joint)
+        {
+            joint.projectionMode = JointProjectionMode.PositionAndRotation;
+            joint.projectionDistance = .1f * PartSpec.Millimeter;
+            joint.projectionAngle = .5f;
+        }
+
+        // A passive bearing has one free twist and no swing. Unlike HingeJoint,
+        // this constraint supports projection after large collision impulses.
+        void MakePassive(RunningWheel wheel)
+        {
+            Vector3 anchor = wheel.Axle.anchor;
+            Vector3 pin = wheel.Axle.connectedAnchor;
+            Rigidbody host = wheel.Axle.connectedBody;
+            if (wheel.Steering != null)
+            {
+                wheel.Steering.angularYZDrive = default;
+                LimitJointDrift(wheel.Steering);
+            }
+            ReplaceTireBody(wheel, true);
+            ConfigureLooseBearingBody(wheel.Tire);
+            ConfigureLooseBearingBody(wheel.Fragment.Body);
+            if (wheel.Knuckle != null) ConfigureLooseBearingBody(wheel.Knuckle);
+            var bearing = wheel.Tire.gameObject.AddComponent<ConfigurableJoint>();
+            bearing.autoConfigureConnectedAnchor = false;
+            bearing.anchor = anchor;
+            bearing.connectedBody = host;
+            bearing.connectedAnchor = pin;
+            bearing.xMotion = bearing.yMotion = bearing.zMotion = ConfigurableJointMotion.Locked;
+            bearing.angularXMotion = ConfigurableJointMotion.Free;
+            bearing.angularYMotion = bearing.angularZMotion = ConfigurableJointMotion.Locked;
+            LimitJointDrift(bearing);
+            wheel.PassiveAxle = bearing;
+        }
+
+        void ReplaceTireBody(RunningWheel wheel, bool mounted)
         {
             // Deactivating the old jointed body removes its constraints before the next
             // physics step, including when several fixed steps run in one rendered frame.
             Rigidbody previous = wheel.Tire;
-            Rigidbody pivot = wheel.Knuckle;
-            float mass = SimulationScale.Active.Kilograms(strength.Parts[wheel.Part].Mass);
+            Rigidbody pivot = mounted ? null : wheel.Knuckle;
+            float mass = mounted ? previous.mass : SimulationScale.Active.Kilograms(strength.Parts[wheel.Part].Mass);
             Vector3 linear = previous.linearVelocity * previous.mass;
             if (pivot != null) linear += pivot.linearVelocity * pivot.mass;
             Rigidbody free = JointBody("Detached wheel", Vector3.zero, Quaternion.identity, mass);
-            free.gameObject.AddComponent<BrickImpactAudio>();
-            Vector3 position = previous.position;
-            Quaternion rotation = previous.rotation.normalized;
-            free.transform.SetPositionAndRotation(position, rotation);
-            free.position = position;
-            free.rotation = rotation;
+            if (mounted) Listen(free);
+            else free.gameObject.AddComponent<BrickImpactAudio>();
+            SetBearingPose(free, previous.position, previous.rotation.normalized);
             free.angularDamping = previous.angularDamping;
             free.maxAngularVelocity = previous.maxAngularVelocity;
             free.linearVelocity = linear / mass;
             free.angularVelocity = previous.angularVelocity;
-            free.solverIterations = 10;
-            free.solverVelocityIterations = 4;
+            if (!mounted)
+            {
+                free.solverIterations = 10;
+                free.solverVelocityIterations = 4;
+            }
             wheel.View.SetParent(free.transform, false);
             if (wheel.WheelVisual != null)
                 wheel.WheelVisual.localRotation = Quaternion.identity;
@@ -804,13 +869,17 @@ namespace BrickShift
             wheel.Contact = free.gameObject.AddComponent<TireContact>();
             wheel.Tire = free;
             wheel.Axle = null;
-            wheel.Knuckle = null;
-            wheel.Steering = null;
+            wheel.PassiveAxle = null;
+            if (!mounted)
+            {
+                wheel.Knuckle = null;
+                wheel.Steering = null;
+            }
             previous.gameObject.SetActive(false);
             PartSpec spec = part.Spec;
             art.TireCollisionMesh(spec, out Vector2 tread);
             if (part.Mirrored) tread = new Vector2(-tread.y, -tread.x);
-            wheel.Contact.Initialize(wheel.Collider, spec.TireTuning, wheel.Radius, tread);
+            wheel.Contact.Initialize(wheel.Collider, spec.TireTuning, wheel.Radius, tread, wheel.Steering != null);
             Destroy(previous.gameObject);
             if (pivot != null)
             {
@@ -830,7 +899,18 @@ namespace BrickShift
             foreach (RunningWheel wheel in wheels)
             {
                 wheel.Drive = null;
-                if (wheel.Fragment != main || wheel.AxlePart < 0 || wheel.Axle == null) continue;
+                if (wheel.PassiveAxle != null)
+                {
+                    if (wheel.Fragment.Body.collisionDetectionMode != CollisionDetectionMode.ContinuousSpeculative)
+                        ConfigureLooseBearingBody(wheel.Fragment.Body);
+                    continue;
+                }
+                if (wheel.Axle == null || wheel.AxlePart < 0) continue;
+                if (wheel.Fragment != main)
+                {
+                    MakePassive(wheel);
+                    continue;
+                }
                 Vector3 axle = strength.Parts[wheel.AxlePart].Position;
                 minX = Mathf.Min(minX, wheel.Position.x);
                 maxX = Mathf.Max(maxX, wheel.Position.x);

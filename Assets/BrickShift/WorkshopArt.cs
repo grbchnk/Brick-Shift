@@ -30,7 +30,16 @@ namespace BrickShift
             Hex(0x2764b0), Hex(0xf0c72c), Hex(0x428264)
         };
 
-        public static Color Plastic(VehiclePart part) => part.SourceColor is Color32 source ? (Color)source : part.Paint switch
+        public static Color Plastic(VehiclePart part)
+        {
+            if (part.SourceColor is Color32 source) return source;
+            Color color = PaintColor(part);
+            if (part.Spec.Visual is { MainColor: > 0 } visual && part.Spec.Shape != PartShape.Axle)
+                color.a = ImportedPartCatalog.Color(visual.MainColor).a / 255f;
+            return color;
+        }
+
+        static Color PaintColor(VehiclePart part) => part.Paint switch
         {
             PartPaint.Black => Hex(0x252731),
             PartPaint.Silver => Hex(0x9ca7aa),
@@ -58,6 +67,7 @@ namespace BrickShift
             PartPaint.Mint => Hex(0x91cfaa),
             PartPaint.Lime => Hex(0xa9c849),
             _ when part.Spec.Shape == PartShape.Axle => DriveColor(part.Spec.AxleTuning.Class),
+            _ when part.Spec.Visual is { MainColor: > 0 } visual => ImportedPartCatalog.Color(visual.MainColor),
             _ => part.IsWheel ? CatalogRim(part.Role) : Parts[part.Spec.Tone]
         };
 
@@ -143,8 +153,23 @@ namespace BrickShift
 
         }
 
+        Material hiddenMaterial;
+        internal Material HiddenMaterial
+        {
+            get
+            {
+                if (hiddenMaterial == null)
+                {
+                    hiddenMaterial = new Material(snapShader) { name = "Hidden workshop plastic" };
+                    hiddenMaterial.color = new Color(.33f, .33f, .33f, .055f);
+                }
+                return hiddenMaterial;
+            }
+        }
+
         public void Dispose()
         {
+            if (hiddenMaterial != null) Object.Destroy(hiddenMaterial);
             foreach (Material material in materials.Values) Object.Destroy(material);
             foreach (Material material in surfaceMaterials.Values) Object.Destroy(material);
             foreach (Texture2D texture in surfaceTextures.Values) Object.Destroy(texture);
@@ -223,14 +248,45 @@ namespace BrickShift
             if (spec.Articulation != null)
             {
                 DrawRig(root, spec.Articulation, body, part.Paint != PartPaint.Catalog || part.SourceColor.HasValue, ghost, solid || picking);
+                if (!solid) PoseRig(root, part);
                 return root;
             }
-            if (spec.SwingDoor)
+            if (spec.Turntable)
+            {
+                Transform disk = new GameObject("Rotating plate").transform;
+                disk.SetParent(root, false);
+                DrawImported(root, part, body, ghost, false);
+                DrawImported(disk, part, body, ghost, true);
+                disk.localRotation = Quaternion.AngleAxis(part.Angle(0), spec.RotaryJoint.axis);
+                if (solid || picking)
+                {
+                    foreach (Bounds volume in spec.Volumes) AddBox(root, volume.center, volume.size);
+                    if (picking)
+                        foreach (Mount stud in spec.Mounts.Where(m => m.Kind == MountKind.Stud))
+                            AddBox(disk, stud.Position + Vector3.up * PartSpec.StudHeight * .5f,
+                                new Vector3(PartSpec.StudDiameter, PartSpec.StudHeight, PartSpec.StudDiameter));
+                }
+                return root;
+            }
+            if (spec.SwingDoor || (!solid && spec.PivotDoor))
             {
                 Transform leaf = new GameObject("Door leaf").transform;
                 leaf.SetParent(root, false);
                 DrawImported(leaf, part, body, ghost);
-                if (solid || picking)
+                if (!solid)
+                {
+                    Vector3 pivot = spec.Mounts[0].Position;
+                    Quaternion rotation = Quaternion.AngleAxis(part.Angle(0), Vector3.up);
+                    leaf.SetLocalPositionAndRotation(pivot - rotation * pivot, rotation);
+                }
+                if (picking && spec.SwingDoor)
+                {
+                    foreach (Bounds volume in spec.DoorLeaf)
+                        AddBox(leaf, volume.center, volume.size * .975f);
+                    foreach (Bounds volume in spec.DoorBarrel)
+                        AddBox(root, volume.center, volume.size * .975f);
+                }
+                else if (solid || picking)
                 {
                     foreach (Bounds volume in spec.Volumes)
                         AddBox(leaf, volume.center, volume.size * .975f);
@@ -334,6 +390,21 @@ namespace BrickShift
             return root;
         }
 
+        internal void TintJointArc(LineRenderer line, bool blocked) =>
+            line.sharedMaterial = MaterialFor(blocked ? WorkshopPalette.Error : WorkshopPalette.Gold, true, false);
+
+        internal LineRenderer JointArc(Transform parent)
+        {
+            var line = new GameObject("Joint angle").AddComponent<LineRenderer>();
+            line.transform.SetParent(parent, false);
+            line.sharedMaterial = MaterialFor(WorkshopPalette.Gold, true, false);
+            line.positionCount = 25;
+            line.numCapVertices = 4;
+            line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            line.receiveShadows = false;
+            return line;
+        }
+
         void DrawAxleCooling(Transform root, Bounds bounds, Color body, bool ghost)
         {
             float span = bounds.size.x * .72f;
@@ -353,6 +424,16 @@ namespace BrickShift
                     MeshObject(root, "Cooling rib", new Vector3(x, 0, face + side * .010f),
                         Bevel(new Vector3(pitch * .3f, height * .77f, .013f)), rib, ghost);
                 }
+            }
+        }
+
+        static void PoseRig(Transform root, VehiclePart part)
+        {
+            if (part.JointAngles == null) return;
+            for (int i = 1; i < part.Spec.Articulation.segments.Length; i++)
+            {
+                Pose pose = part.SegmentPose(i);
+                root.GetChild(i).SetLocalPositionAndRotation(pose.position, pose.rotation);
             }
         }
 
@@ -378,12 +459,13 @@ namespace BrickShift
             }
         }
 
-        (Mesh Mesh, uint[] Colors) ImportedMesh(ImportedPartCatalog.Item item)
+        (Mesh Mesh, uint[] Colors) ImportedMesh(ImportedPartCatalog.Item item, bool? top = null)
         {
-            if (!importedMeshes.TryGetValue(item.mesh, out var model))
+            string key = top.HasValue ? item.mesh + (top.Value ? "/top" : "/base") : item.mesh;
+            if (!importedMeshes.TryGetValue(key, out var model))
             {
-                model = ImportedPartCatalog.ReadMesh(item);
-                importedMeshes.Add(item.mesh, model);
+                model = ImportedPartCatalog.ReadMesh(item, turntableTop: top);
+                importedMeshes.Add(key, model);
             }
             return model;
         }
@@ -399,10 +481,10 @@ namespace BrickShift
             renderer.sharedMaterials = model.Colors.Select(_ => MaterialFor(color, ghost, ghost)).ToArray();
         }
 
-        void DrawImported(Transform root, VehiclePart part, Color body, bool ghost)
+        void DrawImported(Transform root, VehiclePart part, Color body, bool ghost, bool? top = null)
         {
             PartSpec spec = part.Spec;
-            var model = ImportedMesh(spec.Visual);
+            var model = ImportedMesh(spec.Visual, top);
             Transform view = MeshObject(root, "LDraw mesh", spec.VisualOffset, model.Mesh, body, ghost, spec.VisualRotation);
             view.localScale = spec.VisualScale;
             if (!part.IsWheel)
@@ -414,16 +496,11 @@ namespace BrickShift
                 view.localScale = Vector3.Scale(view.localScale, clearance);
             }
             var renderer = view.GetComponent<MeshRenderer>();
-            uint main = spec.Visual.MainColor;
             renderer.sharedMaterials = model.Colors.Select(rgba =>
             {
                 if (ghost) return MaterialFor(body, true, true);
                 if (rgba != 0) return MaterialFor(ImportedPartCatalog.Color(rgba), false, false);
-                if (main == 0) return MaterialFor(body, false, false);
-                Color color = ImportedPartCatalog.Color(main);
-                if (spec.Shape == PartShape.Axle || part.Paint != PartPaint.Catalog || part.SourceColor.HasValue)
-                    color = new Color(body.r, body.g, body.b, Mathf.Min(color.a, body.a));
-                return MaterialFor(color, false, false);
+                return MaterialFor(body, false, false);
             }).ToArray();
         }
 
@@ -964,6 +1041,8 @@ namespace BrickShift
             }
             return item.transform;
         }
+
+        internal Material InspectionMaterial(Color color) => MaterialFor(color, false, false);
 
         Material MaterialFor(Color color, bool unlit, bool ghost)
         {

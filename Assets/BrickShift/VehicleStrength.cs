@@ -34,6 +34,8 @@ namespace BrickShift
             public float SeatingLoss;
             public double SeatingSampleTime;
             public bool StudJoint;
+            public Vector3 PivotAxis;
+            public float PivotPull;
             public float Engagement;
             public bool Compression;
         }
@@ -44,9 +46,9 @@ namespace BrickShift
             public Vector3 Point;
             public readonly List<int> Edges = new();
             public SeamStiffness Stiffness;
-            public Wrench Diagonal, Load;
+            public Wrench Diagonal, Load, SeatedMotion;
             public Fastener Single;
-            public bool HasOpening;
+            public int OpeningIndex = -1;
             public bool Dirty = true;
 
         }
@@ -64,6 +66,7 @@ namespace BrickShift
         {
             public int A, B;
             public Vector3 ArmA, ArmB, Normal;
+            public Vector3 PivotAxis;
             public bool Single, Hub;
             public SeamStiffness Stiffness;
         }
@@ -97,7 +100,7 @@ namespace BrickShift
                         Vector3 slip = b.Linear - a.Linear + Vector3.Cross(b.Angular, seam.ArmB) -
                             Vector3.Cross(a.Angular, seam.ArmA);
                         Vector3 angle = b.Angular - a.Angular;
-                        Wrench spring = seam.Single ? Reaction(seam.Normal, seam.Hub, slip, angle) :
+                        Wrench spring = seam.Single ? Reaction(seam.Normal, seam.Hub, slip, angle, seam.PivotAxis) :
                             seam.Stiffness.React(new Wrench(slip, angle));
                         Product[seam.A] -= AtArm(spring, seam.ArmA);
                         Product[seam.B] += AtArm(spring, seam.ArmB);
@@ -171,9 +174,9 @@ namespace BrickShift
         public readonly Fastener[] Fasteners;
         internal StudReleaseMode StudRelease { get; }
 
-        public VehicleStrength(VehicleAssembly assembly, IReadOnlyDictionary<int, int> index)
+        public VehicleStrength(VehicleAssembly assembly, IReadOnlyDictionary<int, int> index, StudReleaseMode? release = null)
         {
-            StudRelease = SimulationScale.Active.StudRelease;
+            StudRelease = release ?? SimulationScale.Active.StudRelease;
             Parts = assembly.Parts;
             int count = Parts.Count;
             masses = new float[count];
@@ -231,6 +234,25 @@ namespace BrickShift
                     StudJoint = mount.Kind is MountKind.Stud or MountKind.Socket
                 };
                 if (Fasteners[i].Hub) hubs[Parts[a].IsWheel ? a : b] = Fasteners[i];
+                if (mount.HasPivot)
+                {
+                    Fastener joint = Fasteners[i];
+                    bool socketFirst = mount.Kind == MountKind.Receptacle;
+                    Mount socket = socketFirst ? mount : Parts[b].WorldMount(mountB);
+                    joint.PivotAxis = socket.Guide;
+                    // The opening follows the jaws even when the bar has turned.
+                    joint.Normal = socketFirst ? socket.Normal : -socket.Normal;
+                    if (socket.Key == "rotary:swivel-1x4")
+                        joint.Normal = socketFirst ? socket.Guide : -socket.Guide;
+                    // Gameplay estimates relative to the pull-out force of a stud.
+                    joint.PivotPull = StudPullOut * (socket.Key switch
+                    {
+                        "clip:bar-4" => .9f,
+                        "rotary:click-1x2" => 2f,
+                        "rotary:roof-4" => 2.4f,
+                        _ => 1.6f
+                    });
+                }
             }
             foreach (Bundle seam in bundles)
             {
@@ -243,7 +265,8 @@ namespace BrickShift
             }
         }
 
-        internal void UpdateHubPose(int wheel, Vector3 center, Vector3 spinAxis)
+        internal void UpdateHubPose(int wheel, Vector3 center, Vector3 spinAxis,
+            Quaternion mountRotation, Vector3 mountOffset)
         {
             Fastener hub = hubs[wheel];
             if (hub == null || hub.Failed) return;
@@ -251,7 +274,8 @@ namespace BrickShift
             int mount = hub.A == wheel ? hub.MountA : hub.MountB;
             Mount socket = Parts[wheel].WorldMount(mount);
             Quaternion steer = Quaternion.FromToRotation(Parts[wheel].Rotation * Vector3.right, spinAxis);
-            Vector3 point = bundles[hub.Bundle].Point;
+            Vector3 point = (mountRotation * socket.Position + mountOffset) / PartSpec.Stud;
+            bundles[hub.Bundle].Point = point;
             centers[wheel] = center / PartSpec.Stud;
             hub.Normal = steer * (hub.A == wheel ? socket.Normal : -socket.Normal);
             hub.ArmA = point - centers[hub.A];
@@ -442,6 +466,7 @@ namespace BrickShift
                 return;
             }
             Wrench motion = SolveSeamMotion(load, seam.Diagonal, seam.Stiffness);
+            seam.SeatedMotion = motion;
             foreach (int edge in seam.Edges)
             {
                 Fastener f = Fasteners[edge];
@@ -537,6 +562,7 @@ namespace BrickShift
                     ArmA = single?.ArmA ?? seam.Point - centers[seam.A],
                     ArmB = single?.ArmB ?? seam.Point - centers[seam.B],
                     Normal = single?.Normal ?? Vector3.zero, Hub = single?.Hub ?? false,
+                    PivotAxis = single?.PivotAxis ?? Vector3.zero,
                     Single = single != null, Stiffness = seam.Stiffness
                 };
             }
@@ -587,6 +613,15 @@ namespace BrickShift
         static float Stress(Fastener f, Wrench reaction)
         {
             float axial = Vector3.Dot(reaction.Linear, f.Normal);
+            if (f.PivotPull > 0)
+            {
+                float pull = Mathf.Max(0, axial) / f.PivotPull;
+                Vector3 shear = (reaction.Linear - axial * f.Normal) / (2 * f.PivotPull);
+                // Torque about the bearing can rotate it without prying the jaws apart.
+                Vector3 bend = Vector3.ProjectOnPlane(reaction.Angular, f.PivotAxis) /
+                    (StudBend * f.PivotPull / StudPullOut);
+                return pull * pull + shear.sqrMagnitude + bend.sqrMagnitude;
+            }
             // Positive extension is extraction for either ordering of the axle
             // and wheel. Compression seats the hub against the axle shoulder.
             float axialStress = axial >= 0 ? axial / (f.Hub ? HubPullOut : StudPullOut) :
@@ -625,6 +660,14 @@ namespace BrickShift
             broken.Add(f);
         }
 
+        bool SharedStudPlane(Bundle seam)
+        {
+            if (StudRelease == StudReleaseMode.Individual || seam.Remaining <= 1) return false;
+            foreach (int edge in seam.Edges)
+                if (!Fasteners[edge].StudJoint) return false;
+            return true;
+        }
+
         void ResolveSeatingOverload(bool tree, double time, float duration, List<Fastener> broken,
             HashSet<int> struckParts = null)
         {
@@ -643,12 +686,11 @@ namespace BrickShift
                 if (struckParts != null && !struckParts.Contains(seam.A) && !struckParts.Contains(seam.B)) continue;
                 if (PeakDemand(seam, time) <= limit) continue;
                 int overloaded = 0;
-                bool studs = seam.Remaining > 1;
+                bool studs = SharedStudPlane(seam);
                 foreach (int edge in seam.Edges)
                 {
                     Fastener f = Fasteners[edge];
                     if (f.Failed) continue;
-                    studs &= f.StudJoint;
                     if (Demand(edge, time) > 1) overloaded++;
                 }
                 bool release = studs ? ExceedsSeatedCapacity(seam, SeamLoad(seam, tree), time) :
@@ -691,7 +733,10 @@ namespace BrickShift
             return load;
         }
 
-        bool ExceedsSeatedCapacity(Bundle seam, Wrench load, double time)
+        bool ExceedsSeatedCapacity(Bundle seam, Wrench load, double time, bool partlyOpen = false) =>
+            SeatedDemandSquared(seam, load, time, partlyOpen) > 1;
+
+        float SeatedDemandSquared(Bundle seam, Wrench load, double time, bool partlyOpen)
         {
             Vector3 normal = Fasteners[seam.Edges[0]].Normal;
             float normalForce = Vector3.Dot(load.Linear, normal);
@@ -705,6 +750,9 @@ namespace BrickShift
                 Fastener f = Fasteners[edge];
                 if (f.Failed) continue;
                 float capacity = 1 - CurrentSeatingLoss(f, time);
+                // Only a previously retained gap weakens this sample. The closed
+                // edge still supplies the compression pivot for bending.
+                if (partlyOpen) capacity *= f.Engagement;
                 float lever = Vector3.Dot(f.SeamArm, liftDirection);
                 pivot = Mathf.Min(pivot, lever);
                 grip += capacity;
@@ -712,6 +760,7 @@ namespace BrickShift
                 twistMoment += capacity * Vector3.ProjectOnPlane(f.SeamArm, normal).magnitude;
             }
 
+            if (grip <= 0) return float.MaxValue;
             float pull = Mathf.Max(0, normalForce) / (grip * StudPullOut);
             float shear = Vector3.ProjectOnPlane(load.Linear, normal).magnitude / (grip * StudShear);
             float yaw = Mathf.Abs(twist) / (grip * StudTwist + twistMoment * StudShear);
@@ -720,7 +769,7 @@ namespace BrickShift
             float peel = Mathf.Max(0, bend.magnitude - pivot * normalForce) /
                 (grip * StudBend + (liftMoment - pivot * grip) * StudPullOut);
             float opening = Mathf.Max(pull, peel);
-            return opening * opening + shear * shear + yaw * yaw > 1;
+            return opening * opening + shear * shear + yaw * yaw;
         }
 
         void RecordSeatingOverload(Fastener f, float overload, double time, float duration)
@@ -781,11 +830,13 @@ namespace BrickShift
             return Reaction(f, slip, b.Angular - a.Angular);
         }
 
-        static Wrench Reaction(Fastener f, Vector3 slip, Vector3 angle) => Reaction(f.Normal, f.Hub, slip, angle);
+        static Wrench Reaction(Fastener f, Vector3 slip, Vector3 angle) =>
+            Reaction(f.Normal, f.Hub, slip, angle, f.PivotAxis);
 
-        static Wrench Reaction(Vector3 normal, bool hub, Vector3 slip, Vector3 angle)
+        static Wrench Reaction(Vector3 normal, bool hub, Vector3 slip, Vector3 angle, Vector3 pivotAxis)
         {
             Vector3 axial = normal * Vector3.Dot(slip, normal);
+            angle -= pivotAxis * Vector3.Dot(angle, pivotAxis);
             Vector3 twist = normal * Vector3.Dot(angle, normal);
             return new Wrench(slip + axial * (NormalStiffness - 1),
                 hub ? (angle - twist) * .075f : angle * .043f);

@@ -1,0 +1,115 @@
+{
+  "4275b": {
+    "name": "Петля 1×2, три пальца",
+    "kind": "Hinge",
+    "pivot": [30, 4, 0],
+    "axis": [0, 0, 1],
+    "mateIds": ["4276b"],
+    "mount": {"kind": "Insert", "key": "rotary:fingers-1x2", "normal": [1, 0, 0]}
+  },
+  "4276b": {
+    "name": "Петля 1×2, два пальца",
+    "kind": "Hinge",
+    "pivot": [30, 4, 0],
+    "axis": [0, 0, 1],
+    "mateIds": ["4275b"],
+    "mount": {"kind": "Receptacle", "key": "rotary:fingers-1x2", "normal": [1, 0, 0], "guide": [0, 0, -1]}
+  },
+  "44301a": {
+    "name": "Петля с фиксацией 1×2, выступ",
+    "kind": "ClickHinge",
+    "pivot": [30, 2, 0],
+    "axis": [0, 0, 1],
+    "mateIds": ["44302a"],
+    "mount": {"kind": "Insert", "key": "rotary:click-1x2", "normal": [1, 0, 0]}
+  },
+  "44302a": {
+    "name": "Петля с фиксацией 1×2, вилка",
+    "kind": "ClickHinge",
+    "pivot": [30, 2, 0],
+    "axis": [0, 0, 1],
+    "mateIds": ["44301a"],
+    "mount": {"kind": "Receptacle", "key": "rotary:click-1x2", "normal": [1, 0, 0], "guide": [0, 0, -1]}
+  },
+  "61485c01": {
+    "name": "Поворотная площадка 4×4",
+    "kind": "Turntable",
+    "pivot": [0, 8, 0],
+    "axis": [0, -1, 0],
+    "mateIds": [],
+    "baseId": "61485",
+    "topId": "60474"
+  },
+  "4213": {
+    "name": "Панель 4×4 на петле",
+    "kind": "HingedPanel",
+    "pivot": [0, 4, 36],
+    "axis": [1, 0, 0],
+    "mateIds": ["4315", "4214"],
+    "mount": {"kind": "Insert", "key": "rotary:roof-4", "normal": [0, 0, 1]}
+  },
+  "2582": {
+    "name": "Изогнутая панель 4×2 на петле",
+    "kind": "HingedPanel",
+    "pivot": [0, 68, -26],
+    "axis": [1, 0, 0],
+    "mateIds": ["4315", "4214"],
+    "mount": {"kind": "Insert", "key": "rotary:roof-4", "normal": [0, 1, 0]}
+  },
+  "4315": {
+    "name": "Площадка 1×4 для панели",
+    "kind": "PanelMount",
+    "pivot": [0, 4, -14],
+    "axis": [1, 0, 0],
+    "mateIds": ["4213", "2582"],
+    "mount": {"kind": "Receptacle", "key": "rotary:roof-4", "normal": [0, 0, -1]}
+  },
+  "4214": {
+    "name": "Высокая опора 1×4 для панели",
+    "kind": "PanelMount",
+    "pivot": [0, -4, 6],
+    "axis": [1, 0, 0],
+    "mateIds": ["4213", "2582"],
+    "mount": {"kind": "Receptacle", "key": "rotary:roof-4", "normal": [0, 0, 1], "guide": [-1, 0, 0]}
+  },
+  "2429": {
+    "name": "Плоский шарнир 1×4, основание",
+    "kind": "Swivel",
+    "pivot": [0, 4, 0],
+    "axis": [0, -1, 0],
+    "mateIds": ["2430"],
+    "mount": {"kind": "Receptacle", "key": "rotary:swivel-1x4", "normal": [1, 0, 0]}
+  },
+  "2430": {
+    "name": "Плоский шарнир 1×4, верх",
+    "kind": "Swivel",
+    "pivot": [0, 4, 0],
+    "axis": [0, -1, 0],
+    "mateIds": ["2429"],
+    "mount": {"kind": "Insert", "key": "rotary:swivel-1x4", "normal": [-1, 0, 0]}
+  },
+  "2440": {
+    "name": "Поворотный спойлер 6×3",
+    "kind": "HingedPanel",
+    "pivot": [0, 10, 0],
+    "axis": [0, 0, 1],
+    "mateIds": ["3938"],
+    "mount": {"kind": "Insert", "key": "rotary:brick-clips", "normal": [0, 1, 0]}
+  },
+  "3937": {
+    "name": "Шарнирный кирпич 1×2, основание",
+    "kind": "Hinge",
+    "pivot": [0, 10, 0],
+    "axis": [1, 0, 0],
+    "mateIds": ["3938"],
+    "mount": {"kind": "Insert", "key": "rotary:brick-clips", "normal": [0, -1, 0]}
+  },
+  "3938": {
+    "name": "Шарнирный кирпич 1×2, держатель",
+    "kind": "PanelMount",
+    "pivot": [0, 10, 0],
+    "axis": [1, 0, 0],
+    "mateIds": ["2440", "3937"],
+    "mount": {"kind": "Receptacle", "key": "rotary:brick-clips", "normal": [0, 1, 0]}
+  }
+}

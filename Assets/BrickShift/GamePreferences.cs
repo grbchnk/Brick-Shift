@@ -28,7 +28,8 @@ namespace BrickShift
         public int DrivingPhysicsStepIndex = DefaultDrivingPhysicsStepIndex;
         public int DebrisSleep = (int)DebrisSleepMode.Standard;
         public bool ConnectedTrackStructures;
-        public StudReleaseMode StudRelease;
+        internal const StudReleaseMode DefaultStudRelease = StudReleaseMode.Progressive;
+        public StudReleaseMode StudRelease = DefaultStudRelease;
         [SerializeField] bool ProgressiveStudRelease;
         [SerializeField] bool ConnectedTrackWall;
         [SerializeField] int drivingPhysicsTuningVersion = 1;
@@ -171,7 +172,7 @@ namespace BrickShift
         internal float SpeedInMeters(float speed) => speed * TimeFactor / PartSpec.UnitsPerMeter;
         internal float Kilograms(float grams) => grams * .001f * MassFactor;
 
-        internal SimulationScale(float size, StudReleaseMode studRelease = StudReleaseMode.Recovery)
+        internal SimulationScale(float size, StudReleaseMode studRelease = GamePreferences.DefaultStudRelease)
         {
             // Keep the car and track in a normalized collision space. At the same physical
             // gravity, a geometrically similar run takes sqrt(size) times as many seconds.

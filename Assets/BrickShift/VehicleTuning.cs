@@ -35,14 +35,15 @@ namespace BrickShift
         internal static TireProfile HardPlastic { get; } =
             new(TreadKind.Slick, .43f, .34f, .23f, .30f, .009f, .06f, .13f, .74f, WheelMaterial.HardPlastic);
 
-        internal static TireProfile ForCatalog(string name, bool rubber, float diameterMm, float widthMm)
+        internal static TireProfile ForCatalog(string name, bool rubber, float diameterMm, float widthMm,
+            TreadKind? treadOverride = null)
         {
             if (!rubber) return HardPlastic;
             string description = name.ToLowerInvariant();
-            TreadKind tread = description.Contains("off road") || description.Contains("off-road") ||
+            TreadKind tread = treadOverride ?? (description.Contains("off road") || description.Contains("off-road") ||
                 description.Contains("tractor") || description.Contains("balloon") ? TreadKind.Offroad :
                 description.Contains("slick") || description.Contains("racing") || description.Contains("smooth") ? TreadKind.Slick :
-                description.Contains("offset") || description.Contains("stagger") ? TreadKind.Gravel : TreadKind.Street;
+                description.Contains("offset") || description.Contains("stagger") ? TreadKind.Gravel : TreadKind.Street);
             float size = Mathf.Clamp01((diameterMm - 11) / 35);
             float width = Mathf.Clamp01((widthMm / Mathf.Max(diameterMm, 1) - .25f) * 2);
             // Effective dry grip on smooth molded ABS. These are calibration

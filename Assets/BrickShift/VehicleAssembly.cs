@@ -30,7 +30,7 @@ namespace BrickShift
     }
 
     public enum MountKind { Stud, Socket, AxlePin, WheelHub, Insert, Receptacle, Seat, Passenger }
-    public enum PartCategory { Bricks, Plates, Tiles, Arches, Rounded, Slopes, Side, Wheels, WheelMounts, Doors, Windows, Glazing, Fenders, Figures, ExtremeAxles }
+    public enum PartCategory { Bricks, Plates, Tiles, Arches, Rounded, Slopes, Side, Wheels, WheelMounts, Doors, Windows, Glazing, Fenders, Figures, ExtremeAxles, Hinges, Body, Clips, Accessories, Modules }
     public enum PartShape { Box, Round, Bracket, Seat, Axle, Tire, Tile, Corner, Arch, Slope, Curved, Imported }
 
     public readonly struct Mount
@@ -62,9 +62,14 @@ namespace BrickShift
             (!string.IsNullOrEmpty(Key) && Key == other.Key &&
                 (Kind, other.Kind) is (MountKind.Insert, MountKind.Receptacle) or (MountKind.Receptacle, MountKind.Insert));
 
+        internal bool IsClip => Key?.StartsWith("clip:", StringComparison.Ordinal) == true;
+        internal bool IsRotary => Key?.StartsWith("rotary:", StringComparison.Ordinal) == true;
+        internal bool HasPivot => IsClip || IsRotary;
+
         public bool Faces(Mount other, Quaternion rotation) =>
             Vector3.Dot(rotation * Normal, other.Normal) < -.99f &&
-            (Guide == Vector3.zero || Vector3.Dot(rotation * Guide, other.Guide) > .99f);
+            (Guide == Vector3.zero || Vector3.Dot(rotation * Guide, other.Guide) > .99f ||
+             IsClip && Vector3.Dot(rotation * Guide, other.Guide) < -.99f);
     }
 
     public sealed class PartSpec
@@ -325,6 +330,20 @@ namespace BrickShift
 
         internal readonly ArticulatedSpec Articulation;
         internal bool SwingDoor => LDrawId is "3821" or "3822";
+        internal readonly Bounds[] DoorLeaf;
+        internal readonly Bounds[] DoorBarrel;
+        internal Vector2 WorkshopLimits(int index)
+        {
+            if (Articulation != null) return Articulation.segments[index].limits;
+            if (Turntable) return new Vector2(-180, 180);
+            if (SwingDoor) return LDrawId == "3821" ? new Vector2(0, 95) : new Vector2(-95, 0);
+            return new Vector2(-110, 110);
+        }
+
+        internal bool Turntable => RotaryJoint?.kind == "Turntable";
+        internal bool PivotDoor => Category == PartCategory.Doors && Articulation == null &&
+            Mounts.Count is 1 or 2 && Mounts.All(m => m.Kind is MountKind.Socket or MountKind.Stud &&
+                Mathf.Abs(m.Normal.y) > .99f && Vector3.Cross(m.Position - Mounts[0].Position, Vector3.up).sqrMagnitude < .00001f);
         internal bool HasArticulation => Articulation != null || SwingDoor;
 
         internal PartSpec(ArticulatedSpec rig)
@@ -345,6 +364,7 @@ namespace BrickShift
         }
 
         internal readonly ImportedPartCatalog.Item Imported;
+        internal ImportedPartCatalog.RotaryJoint RotaryJoint => Imported?.rotaryJoint;
 
         internal PartSpec(ImportedPartCatalog.Item item, Mount[] mounts)
         {
@@ -362,10 +382,31 @@ namespace BrickShift
             Bounds = item.bounds.Bounds;
             Mounts = mounts;
             Volumes = Array.ConvertAll(item.volumes, volume => volume.Bounds);
+            if (SwingDoor)
+            {
+                // 3821/3822 share a mirrored LDraw profile. The bearing is round
+                // and occupies the same space at every angle. Only the thin panel
+                // and handle sweep through the surrounding bricks.
+                float side = LDrawId == "3821" ? -1 : 1;
+                Vector3 axis = new(mounts[0].Position.x, Bounds.center.y, mounts[0].Position.z);
+                float unit = Stud / 20;
+                DoorLeaf = new[]
+                {
+                    new Bounds(axis + new Vector3(side * 8, 0, -25) * unit, new Vector3(4, 24, 50) * unit),
+                    new Bounds(axis + new Vector3(side * 12.5f, 0, -40) * unit, new Vector3(5, 4, 12) * unit)
+                };
+                DoorBarrel = new[]
+                {
+                    new Bounds(axis, new Vector3(20, 24, 8) * unit),
+                    new Bounds(axis, new Vector3(14, 24, 14) * unit),
+                    new Bounds(axis, new Vector3(8, 24, 20) * unit)
+                };
+            }
             if (item.wheel)
             {
                 TireTuning = TireProfile.ForCatalog(item.officialName ?? item.name, item.rubber,
-                    Radius * 2 / Millimeter, TireWidth / Millimeter);
+                    Radius * 2 / Millimeter, TireWidth / Millimeter,
+                    Enum.TryParse(item.tyreTread, out TreadKind tread) ? tread : null);
                 MassCenter = Bounds.center;
                 UnitInertia = MassTensor.Cylinder(TireWidth, Radius);
                 return;
@@ -440,6 +481,7 @@ namespace BrickShift
             {
                 PartShape.Axle => axle.Class == DriveClass.Extreme ? PartCategory.ExtremeAxles : PartCategory.WheelMounts,
                 PartShape.Arch => PartCategory.Arches,
+                PartShape.Seat => PartCategory.Accessories,
                 PartShape.Round or PartShape.Curved => PartCategory.Rounded,
                 PartShape.Slope => PartCategory.Slopes,
                 PartShape.Tile => PartCategory.Tiles,
@@ -630,7 +672,26 @@ namespace BrickShift
         [SerializeField] Color32 sourceColor;
         [SerializeField] bool mirrored;
 
+        // Shared by immutable part copies. A pose edit always produces a fresh array.
+        float[] jointAngles;
+        internal float[] JointAngles => jointAngles;
+        internal float Angle(int index) => jointAngles != null && index < jointAngles.Length ? jointAngles[index] : 0;
+        internal VehiclePart WithAngles(float[] angles)
+        {
+            var copy = (VehiclePart)MemberwiseClone();
+            copy.jointAngles = angles;
+            return copy;
+        }
+
         public int Id => id;
+        [SerializeField] string editorGroup;
+        internal string GroupId => string.IsNullOrEmpty(editorGroup) ? null : editorGroup;
+        internal VehiclePart WithGroup(string group)
+        {
+            var copy = (VehiclePart)MemberwiseClone();
+            copy.editorGroup = group;
+            return copy;
+        }
         public PartKind Kind
         {
             get
@@ -689,14 +750,69 @@ namespace BrickShift
 
         internal VehiclePart Reflected(int newId, float planeX) =>
             new(newId, Kind, ReflectX(position) + Vector3.right * (2 * planeX),
-                ReflectRotation(rotation), role, paint, SourceColor, !mirrored);
+                ReflectRotation(rotation), role, paint, SourceColor, !mirrored) { jointAngles = jointAngles, editorGroup = editorGroup };
 
-        public Bounds WorldVolume(Bounds volume)
+        // Compose child-to-parent hinge turns in the part's bind frame.
+        internal Pose SegmentPose(int index)
         {
-            Vector3 x = rotation * Vector3.right * volume.size.x;
-            Vector3 y = rotation * Vector3.up * volume.size.y;
-            Vector3 z = rotation * Vector3.forward * volume.size.z;
-            return new Bounds(WorldPoint(volume.center),
+            var rig = Spec.Articulation;
+            var segment = rig.segments[index];
+            var pose = new Pose(segment.position, segment.Orientation);
+            for (int k = index; k > 0; k = rig.segments[k].parent)
+            {
+                if (Angle(k) == 0) continue;
+                var joint = rig.segments[k];
+                Quaternion turn = Quaternion.AngleAxis(Angle(k), joint.axis);
+                pose.position = joint.pivot + turn * (pose.position - joint.pivot);
+                pose.rotation = turn * pose.rotation;
+            }
+            return pose;
+        }
+
+        internal int WorkshopVolumeCount => Spec.SwingDoor
+            ? Spec.DoorLeaf.Length + Spec.DoorBarrel.Length : Spec.Volumes.Count;
+
+        internal Bounds WorkshopBounds
+        {
+            get
+            {
+                if (jointAngles == null || Spec.Turntable) return Bounds;
+                Bounds bounds = WorkshopVolume(0);
+                for (int i = 1; i < WorkshopVolumeCount; i++) bounds.Encapsulate(WorkshopVolume(i));
+                return bounds;
+            }
+        }
+
+        internal Bounds WorkshopVolume(int index)
+        {
+            if (Spec.SwingDoor && index >= Spec.DoorLeaf.Length)
+                return WorldVolume(Spec.DoorBarrel[index - Spec.DoorLeaf.Length]);
+            Bounds volume = Spec.SwingDoor ? Spec.DoorLeaf[index] : Spec.Volumes[index];
+            if (jointAngles == null || Spec.Turntable) return WorldVolume(volume);
+            Pose pose;
+            if (Spec.Articulation != null)
+            {
+                volume = Spec.Articulation.segments[index].mesh.bounds.Bounds;
+                pose = SegmentPose(index);
+            }
+            else
+            {
+                Vector3 pivot = Spec.Mounts[0].Position;
+                Quaternion turn = Quaternion.AngleAxis(Angle(0), Vector3.up);
+                pose = new Pose(pivot - turn * pivot, turn);
+            }
+            return OrientedBounds(WorldPoint(pose.position + pose.rotation * volume.center), volume.size,
+                rotation * (mirrored ? ReflectRotation(pose.rotation) : pose.rotation));
+        }
+
+        public Bounds WorldVolume(Bounds volume) => OrientedBounds(WorldPoint(volume.center), volume.size, rotation);
+
+        static Bounds OrientedBounds(Vector3 center, Vector3 size, Quaternion rotation)
+        {
+            Vector3 x = rotation * Vector3.right * size.x;
+            Vector3 y = rotation * Vector3.up * size.y;
+            Vector3 z = rotation * Vector3.forward * size.z;
+            return new Bounds(center,
                 new Vector3(Mathf.Abs(x.x) + Mathf.Abs(y.x) + Mathf.Abs(z.x),
                     Mathf.Abs(x.y) + Mathf.Abs(y.y) + Mathf.Abs(z.y),
                     Mathf.Abs(x.z) + Mathf.Abs(y.z) + Mathf.Abs(z.z)));
@@ -705,6 +821,13 @@ namespace BrickShift
         internal Mount LocalMount(int index)
         {
             Mount mount = Spec.Mounts[index];
+            if (Spec.Turntable && mount.Kind == MountKind.Stud && Angle(0) != 0)
+            {
+                var joint = Spec.RotaryJoint;
+                Quaternion turn = Quaternion.AngleAxis(Angle(0), joint.axis);
+                mount = new Mount(joint.pivot + turn * (mount.Position - joint.pivot), turn * mount.Normal,
+                    mount.Kind, mount.Key, turn * mount.Guide, mount.Legacy);
+            }
             return new Mount(LocalVector(mount.Position), LocalVector(mount.Normal), mount.Kind, mount.Key,
                 LocalVector(mount.Guide), mount.Legacy);
         }
@@ -717,13 +840,30 @@ namespace BrickShift
         }
 
         internal VehiclePart WithId(int value) =>
-            new(value, Kind, position, rotation, role, paint, SourceColor, mirrored, controlRoot);
+            new(value, Kind, position, rotation, role, paint, SourceColor, mirrored, controlRoot) { jointAngles = jointAngles, editorGroup = editorGroup };
         public VehiclePart At(Vector3 point, Quaternion orientation) =>
-            new(id, Kind, point, orientation, role, paint, SourceColor, mirrored, controlRoot);
+            new(id, Kind, point, orientation, role, paint, SourceColor, mirrored, controlRoot) { jointAngles = jointAngles, editorGroup = editorGroup };
         public VehiclePart WithRole(WheelRole value) =>
-            new(id, Kind, position, rotation, value, paint, SourceColor, mirrored, controlRoot);
-        public VehiclePart WithPaint(PartPaint value) =>
-            new(id, Kind, position, rotation, role, value, mirrored: mirrored, controlRoot: controlRoot);
+            new(id, Kind, position, rotation, value, paint, SourceColor, mirrored, controlRoot) { jointAngles = jointAngles, editorGroup = editorGroup };
+        public VehiclePart WithPaint(PartPaint value, Color32? custom = null) =>
+            new(id, Kind, position, rotation, role, value, custom, mirrored, controlRoot) { jointAngles = jointAngles, editorGroup = editorGroup };
+
+        internal VehiclePart Repaint(PartPaint? preset, Color32? custom, bool? transparent)
+        {
+            if (preset == PartPaint.Catalog) return WithPaint(PartPaint.Catalog);
+            Color32 current = WorkshopPalette.Plastic(this);
+            VehiclePart target = preset.HasValue ? WithPaint(preset.Value) : this;
+            Color32 color = custom ?? (Color32)WorkshopPalette.Plastic(target);
+            byte opacity = transparent switch
+            {
+                false => 255,
+                true when current.a == 255 => 128,
+                _ => current.a
+            };
+            if (!custom.HasValue && opacity == color.a) return target;
+            color.a = opacity;
+            return WithPaint(preset ?? PartPaint.Catalog, color);
+        }
     }
 
     [Serializable]
@@ -762,7 +902,7 @@ namespace BrickShift
         {
             var index = parts.ToDictionary(part => part.Id);
             foreach (PartConnection link in connections)
-                if (!Mates(index[link.PartA].WorldMount(link.MountA), index[link.PartB].WorldMount(link.MountB)))
+                if (!SavedJointFits(index[link.PartA].WorldMount(link.MountA), index[link.PartB].WorldMount(link.MountB)))
                     throw new System.IO.InvalidDataException("Сохранённые точки соединения больше не совпадают.");
             if (!Connected(parts, connections))
                 throw new System.IO.InvalidDataException("Детали должны образовывать одну сборку с совместимыми креплениями.");
@@ -811,7 +951,7 @@ namespace BrickShift
             }
         }
 
-        static List<PartConnection> FindPlacedConnections(List<VehiclePart> parts)
+        internal static List<PartConnection> FindPlacedConnections(List<VehiclePart> parts)
         {
             // Sweep along X while preserving file order and instance IDs.
             float margin = PartSpec.PinReach * 2 + Tolerance * 4;
@@ -829,7 +969,7 @@ namespace BrickShift
                     continue;
                 Bounds broad = a.Bounds;
                 broad.Expand(margin);
-                if (broad.Intersects(b.Bounds)) AppendConnections(a.Part, a.Mounts, b.Part, b.Mounts, links);
+                if (broad.Intersects(b.Bounds)) AppendConnections(a.Part, a.Mounts, b.Part, b.Mounts, links, placed: true);
             }
             return links;
         }
@@ -897,7 +1037,7 @@ namespace BrickShift
         public static VehicleAssembly Starter() => VehicleLibrary.Starter().Open();
 
         public IEnumerable<VehiclePart> SnapsAt(VehiclePart held, int turn, int targetId, int mountIndex, Mount destination,
-            bool flipped = false)
+            bool flipped = false, VehicleAssembly sourceGroup = null)
         {
             if (destination.Legacy || IsOccupied(targetId, mountIndex))
                 yield break;
@@ -916,6 +1056,29 @@ namespace BrickShift
             if (flipped) preferred *= Quaternion.AngleAxis(180, Vector3.right);
             preferred = Quaternion.AngleAxis(turn * 90, destination.Normal) * preferred;
 
+            if (destination.HasPivot)
+            {
+                // Align both frames directly, including mounts on an already tilted panel.
+                Quaternion frame = Quaternion.LookRotation(-destination.Normal, destination.Guide);
+                for (int i = 0; i < held.Spec.Mounts.Count; i++)
+                {
+                    if (sourceGroup != null && sourceGroup.IsOccupied(held.Id, i)) continue;
+                    Mount source = held.LocalMount(i);
+                    if (source.Legacy || !source.Accepts(destination)) continue;
+                    Quaternion aligned = frame * Quaternion.Inverse(Quaternion.LookRotation(source.Normal, source.Guide));
+                    if (destination.IsClip)
+                    {
+                        Quaternion reverse = Quaternion.AngleAxis(180, destination.Normal) * aligned;
+                        if (Quaternion.Angle(reverse, preferred) < Quaternion.Angle(aligned, preferred))
+                            (aligned, reverse) = (reverse, aligned);
+                        yield return held.At(destination.Position - aligned * source.Position, aligned);
+                        aligned = reverse;
+                    }
+                    yield return held.At(destination.Position - aligned * source.Position, aligned);
+                }
+                yield break;
+            }
+
             foreach (Quaternion rotation in Orientations.OrderBy(q => Quaternion.Angle(q, preferred)))
             {
                 if (held.IsWheel && Mathf.Abs((rotation * Vector3.right).y) > .01f)
@@ -926,6 +1089,7 @@ namespace BrickShift
                 PartSpec spec = held.Spec;
                 for (int i = 0; i < spec.Mounts.Count; i++)
                 {
+                    if (sourceGroup != null && sourceGroup.IsOccupied(held.Id, i)) continue;
                     Mount source = held.LocalMount(i);
                     if (source.Legacy || !source.Accepts(destination) || !source.Faces(destination, rotation) ||
                         (spec.OpenSpokes && source.Kind == MountKind.WheelHub &&
@@ -961,7 +1125,7 @@ namespace BrickShift
                 }
                 Boxes = new Bounds[parts.Count];
                 Mounts = new Mount[parts.Count][];
-                for (int i = 0; i < parts.Count; i++) Boxes[i] = parts[i].Bounds;
+                for (int i = 0; i < parts.Count; i++) Boxes[i] = parts[i].WorkshopBounds;
             }
         }
 
@@ -1038,10 +1202,11 @@ namespace BrickShift
             if (mirrorX.HasValue)
             {
                 int id = Mathf.Max(nextId, group?.nextId ?? pivot.Id + 1);
+                var groups = new Dictionary<string, string>();
                 foreach (VehiclePart part in moved)
                 {
                     if (OnMirrorPlane(part, mirrorX.Value)) continue;
-                    VehiclePart reflected = part.Reflected(id++, mirrorX.Value);
+                    VehiclePart reflected = part.Reflected(id++, mirrorX.Value).WithGroup(FreshGroup(part, groups));
                     if (!Fits(reflected, nextParts)) return false;
                     AppendConnections(nextParts, reflected, nextLinks);
                     nextParts.Add(reflected);
@@ -1097,15 +1262,30 @@ namespace BrickShift
 
         public bool Remove(int id) => Detach(id) != null;
 
+        static string FreshGroup(VehiclePart part, Dictionary<string, string> groups)
+        {
+            if (part.GroupId == null) return null;
+            if (!groups.TryGetValue(part.GroupId, out string key))
+                groups.Add(part.GroupId, key = Guid.NewGuid().ToString("N"));
+            return key;
+        }
+
+        internal void AssignGroup(HashSet<int> ids, string key)
+        {
+            for (int i = 0; i < parts.Count; i++)
+                if (ids == null || ids.Contains(parts[i].Id)) parts[i] = parts[i].WithGroup(key);
+        }
+
         internal VehicleAssembly CopyConnectedSelection(VehicleAssembly group)
         {
             if (!Connected(group.parts, group.connections)) return null;
             var copy = new VehicleAssembly { nextId = nextId };
             var ids = new Dictionary<int, int>();
+            var groups = new Dictionary<string, string>();
             foreach (VehiclePart part in group.parts)
             {
                 ids.Add(part.Id, copy.nextId);
-                copy.parts.Add(part.WithId(copy.nextId++));
+                copy.parts.Add(part.WithId(copy.nextId++).WithGroup(FreshGroup(part, groups)));
             }
             foreach (PartConnection link in group.connections)
                 copy.connections.Add(new PartConnection(ids[link.PartA], link.MountA, ids[link.PartB], link.MountB));
@@ -1185,11 +1365,18 @@ namespace BrickShift
                 parts[index] = parts[index].WithRole(role);
         }
 
-        public void SetPaint(int id, PartPaint paint)
+        internal void ApplyPose(Dictionary<int, VehiclePart> changed)
+        {
+            for (int i = 0; i < parts.Count; i++)
+                if (changed.TryGetValue(parts[i].Id, out var updated)) parts[i] = updated;
+            placement = null;
+        }
+
+        public void SetPaint(int id, PartPaint paint, Color32? custom = null)
         {
             int index = parts.FindIndex(part => part.Id == id);
             if (index >= 0)
-                parts[index] = parts[index].WithPaint(paint);
+                parts[index] = parts[index].WithPaint(paint, custom);
         }
 
         bool TryRotateGroup(VehicleAssembly remaining, VehicleAssembly group, VehiclePart pivot)
@@ -1201,14 +1388,14 @@ namespace BrickShift
             return true;
         }
 
-        bool IsOccupied(int id, int mount) => Placement.Occupied.Contains((id, mount));
+        internal bool IsOccupied(int id, int mount) => Placement.Occupied.Contains((id, mount));
 
-        static bool Fits(VehiclePart candidate, List<VehiclePart> parts, Bounds[] boxes = null)
+        internal static bool Fits(VehiclePart candidate, List<VehiclePart> parts, Bounds[] boxes = null)
         {
             if ((candidate.IsWheel || candidate.Spec.Shape == PartShape.Axle) &&
                 Mathf.Abs((candidate.Rotation * Vector3.right).y) > .01f)
                 return false;
-            Bounds broad = candidate.Bounds;
+            Bounds broad = candidate.WorkshopBounds;
             Bounds studs = broad;
             studs.Expand(PartSpec.StudHeight * 2 + Tolerance);
             broad.Expand(-Tolerance * 2);
@@ -1217,16 +1404,16 @@ namespace BrickShift
                 VehiclePart part = parts[i];
                 if (part.Id == candidate.Id)
                     continue;
-                Bounds other = boxes == null ? part.Bounds : boxes[i];
+                Bounds other = boxes == null ? part.WorkshopBounds : boxes[i];
                 if (!studs.Intersects(other)) continue;
                 if (broad.Intersects(other) && !InsertsIntoFrame(candidate, part))
                 {
-                    foreach (Bounds volume in candidate.Spec.Volumes)
+                    for (int j = 0; j < candidate.WorkshopVolumeCount; j++)
                     {
-                        Bounds bounds = candidate.WorldVolume(volume);
+                        Bounds bounds = candidate.WorkshopVolume(j);
                         bounds.Expand(-Tolerance * 2);
-                        foreach (Bounds volumeB in part.Spec.Volumes)
-                            if (bounds.Intersects(part.WorldVolume(volumeB))) return false;
+                        for (int k = 0; k < part.WorkshopVolumeCount; k++)
+                            if (bounds.Intersects(part.WorkshopVolume(k))) return false;
                     }
                 }
                 if (SideStudsIntersect(candidate, part) || SideStudsIntersect(part, candidate))
@@ -1244,7 +1431,7 @@ namespace BrickShift
             for (int i = 0; i < a.Spec.Mounts.Count; i++)
             {
                 Mount mount = a.WorldMount(i);
-                if (mount.Guide == Vector3.zero)
+                if (mount.Guide == Vector3.zero && mount.Key?.StartsWith("fingers:", StringComparison.Ordinal) != true)
                     continue;
                 for (int j = 0; j < b.Spec.Mounts.Count; j++)
                     if (Mates(mount, b.WorldMount(j)))
@@ -1287,6 +1474,12 @@ namespace BrickShift
             return false;
         }
 
+        // The mating normals describe the initial snap. An articulated pair keeps
+        // its pivot and hinge axis aligned after leaving that starting orientation.
+        static bool SavedJointFits(Mount a, Mount b) => Mates(a, b) ||
+            (a.HasPivot && a.Accepts(b) && (a.Position - b.Position).sqrMagnitude < Tolerance * Tolerance &&
+             Mathf.Abs(Vector3.Dot(a.Guide, b.Guide)) > .999f);
+
         static bool Mates(Mount first, Mount second) =>
             first.Accepts(second) && first.Faces(second, Quaternion.identity) &&
             (first.Position - second.Position).sqrMagnitude < Tolerance * Tolerance;
@@ -1299,16 +1492,23 @@ namespace BrickShift
         }
 
         static void AppendConnections(VehiclePart a, Mount[] first, VehiclePart b, Mount[] second,
-            List<PartConnection> links)
+            List<PartConnection> links, bool placed = false)
         {
             if (a.IsWheel && b.IsWheel) return;
             for (int i = 0; i < first.Length; i++)
             {
                 if (first[i].Legacy) continue;
                 for (int j = 0; j < second.Length; j++)
-                    if (!second[j].Legacy && Mates(first[i], second[j]))
+                    if (!second[j].Legacy && (placed ? SavedJointFits(first[i], second[j]) : Mates(first[i], second[j])))
                         links.Add(new PartConnection(a.Id, i, b.Id, j));
             }
+        }
+
+        internal void PreviewConnections(VehiclePart pivot, VehicleAssembly group, List<PartConnection> result)
+        {
+            result.Clear();
+            if (group == null) AppendConnections(parts, pivot, result);
+            else foreach (var member in group.PartsAt(pivot)) AppendConnections(parts, member, result);
         }
 
         static void AppendConnections(List<VehiclePart> existing, VehiclePart candidate, List<PartConnection> links)

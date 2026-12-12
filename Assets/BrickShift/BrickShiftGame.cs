@@ -13,8 +13,9 @@ namespace BrickShift
 
         readonly Dictionary<Collider, int> pickIds = new();
         readonly Dictionary<int, Transform> partViews = new();
-        readonly Stack<VehicleAssembly> undo = new();
-        readonly Stack<VehicleAssembly> redo = new();
+        readonly List<PartConnection> clipPreview = new();
+        readonly Stack<(VehicleAssembly Model, bool Replaced)> undo = new();
+        readonly Stack<(VehicleAssembly Model, bool Replaced)> redo = new();
 
         VehicleAssembly assembly;
         VehicleAssembly beforePickup;
@@ -66,6 +67,7 @@ namespace BrickShift
         void Awake()
         {
             LoadPreferences();
+            BrickAudio.Initialize(transform);
             art = new WorkshopArt(litShader, unlitShader);
             view = new GameObject("Workshop camera", typeof(Camera), typeof(AudioListener)).GetComponent<Camera>();
             view.transform.SetParent(transform, false);
@@ -92,6 +94,7 @@ namespace BrickShift
 
         void OnDestroy()
         {
+            BrickAudio.Shutdown();
             impactPlayback?.Dispose();
             EndStrength();
             RestoreWorkshopPhysics();
@@ -113,7 +116,8 @@ namespace BrickShift
         {
             strikePart = 0;
             CancelHeld();
-            Remember(assembly.Copy());
+            Remember(assembly.Copy(), replaced: true);
+            ResetVisibility();
             assembly = value;
             if (SymmetricBuild) mirrorX = AssemblyMirrorPlane();
             selectionIds.Clear();
@@ -125,8 +129,10 @@ namespace BrickShift
         {
             CancelHeld();
             if (undo.Count == 0) return;
-            redo.Push(assembly.Copy());
-            assembly = undo.Pop();
+            var entry = undo.Pop();
+            redo.Push((assembly.Copy(), entry.Replaced));
+            if (entry.Replaced) ResetVisibility();
+            assembly = entry.Model;
             Rebuild();
         }
 
@@ -134,14 +140,16 @@ namespace BrickShift
         {
             CancelHeld();
             if (redo.Count == 0) return;
-            undo.Push(assembly.Copy());
-            assembly = redo.Pop();
+            var entry = redo.Pop();
+            undo.Push((assembly.Copy(), entry.Replaced));
+            if (entry.Replaced) ResetVisibility();
+            assembly = entry.Model;
             Rebuild();
         }
 
-        void Remember(VehicleAssembly previous)
+        void Remember(VehicleAssembly previous, bool replaced = false)
         {
-            undo.Push(previous);
+            undo.Push((previous, replaced));
             redo.Clear();
         }
 
@@ -190,13 +198,14 @@ namespace BrickShift
                 assembly = remainingSelection;
                 if (part.IsWheel) part = heldGroup.Parts.FirstOrDefault(item => !item.IsWheel) ?? part;
             }
-            BrickAudio.Play("Detach");
+            BrickAudio.Joint(false, beforePickup, heldGroup);
             StartHolding(part);
             Rebuild();
         }
 
         void BeginHold(VehiclePart part, int sourceId = 0)
         {
+            BrickAudio.Editor(BrickAudio.Cue.Select);
             StartHolding(part, sourceId);
             InvalidateSnap();
             UpdateSelection();
@@ -271,14 +280,20 @@ namespace BrickShift
             Rebuild();
         }
 
-        internal void PaintPart(PartPaint paint)
+        internal void PaintPart(PartPaint? paint, Color32? custom = null, bool? transparent = null)
         {
             if (held != null || SelectionCount == 0) return;
-            VehiclePart[] targets = SelectedParts.Where(part => part.Paint != paint || part.SourceColor.HasValue).ToArray();
-            if (targets.Length == 0) return;
-            Remember(assembly.Copy());
-            foreach (VehiclePart part in targets) assembly.SetPaint(part.Id, paint);
-            Rebuild();
+            bool changed = false;
+            foreach (VehiclePart part in SelectedParts.ToArray())
+            {
+                var style = part.IsWheel ? part.WithRole(assembly.ResolveWheelRole(part)) : part;
+                var updated = style.Repaint(paint, custom, transparent);
+                if (part.Paint == updated.Paint && Nullable.Equals(part.SourceColor, updated.SourceColor)) continue;
+                if (!changed) Remember(assembly.Copy());
+                changed = true;
+                assembly.SetPaint(part.Id, updated.Paint, updated.SourceColor);
+            }
+            if (changed) Rebuild();
         }
 
         public void RotatePart()
@@ -289,7 +304,7 @@ namespace BrickShift
                 return;
             }
             if (!CanRotateSelection) return;
-            BrickAudio.Play("Rotate");
+            BrickAudio.Editor(BrickAudio.Cue.Rotate);
             Remember(assembly);
             assembly = rotatedSelection;
             Rebuild();
@@ -308,7 +323,7 @@ namespace BrickShift
                 Remember(assembly);
                 assembly = remainingSelection;
             }
-            BrickAudio.Play("Delete");
+            BrickAudio.Editor(BrickAudio.Cue.Delete);
             selectionIds.Clear();
             Rebuild();
         }
@@ -477,6 +492,13 @@ namespace BrickShift
 
         void Rebuild()
         {
+            if (jointDrag != null)
+            {
+                Discard(jointDrag.Arc.transform);
+                jointDrag = null;
+            }
+            inspectionMaterials.Clear();
+            fadedParts.Clear();
             Discard(buildParts);
             buildParts = Group("Build parts", bench);
             pickIds.Clear();
@@ -490,6 +512,15 @@ namespace BrickShift
                     pickIds.Add(collider, part.Id);
             }
             selectionIds.RemoveAll(id => assembly.Find(id) == null);
+            ExpandRestoredGroups();
+            RefreshBuildPose();
+        }
+
+        void RefreshBuildPose()
+        {
+            survey = null;
+            UpdateSliceRange();
+            ApplyVisibility();
             float floorY = assembly.Parts.Count == 0 ? -.38f : assembly.Parts.Min(part => part.Bounds.min.y);
             benchFloor.localPosition = Vector3.up * (floorY - .166f);
             Physics.SyncTransforms();
@@ -500,6 +531,8 @@ namespace BrickShift
 
         void UpdateSelection()
         {
+            ClearInspectionMaterials();
+            if (fadedParts.Count > 0) selectionIds.RemoveAll(fadedParts.ContainsKey);
             Discard(selection);
             foreach (Transform item in tintedParts)
                 if (item != null) WorkshopArt.Highlight(item, false);
@@ -507,13 +540,17 @@ namespace BrickShift
             RefreshSelectionActions();
             if (SelectionCount == 0 || held != null) return;
             selection = Group("Selection brackets", bench);
+            selectedBounds = Selected.WorkshopBounds;
+            bool sharedFrame = SelectionCount > 12 || (Selected.GroupId != null && !CanGroup);
             foreach (VehiclePart part in SelectedParts)
             {
+                selectedBounds.Encapsulate(part.WorkshopBounds);
                 Transform item = partViews[part.Id];
                 WorkshopArt.Highlight(item, true);
                 tintedParts.Add(item);
-                DrawSelectionBrackets(part.Bounds);
+                if (!sharedFrame) DrawSelectionBrackets(part.WorkshopBounds);
             }
+            if (sharedFrame) DrawSelectionBrackets(selectedBounds);
         }
 
         void DrawSelectionBrackets(Bounds bounds)
@@ -543,6 +580,8 @@ namespace BrickShift
             VehiclePart pose = value ?? freePose;
             bool valid = value != null;
             bool validityChanged = valid != (snapped != null);
+            if (!valid || snapped == null || value.Position != snapped.Position || value.Rotation != snapped.Rotation)
+                RefreshContacts(value);
             snapped = value;
             if (pose == null)
             {
@@ -552,9 +591,10 @@ namespace BrickShift
                 mirrorGhost = null;
                 return;
             }
-            if (previousPreviewPosition.HasValue &&
+            // A valid first placement on an empty bench has no LEGO contact.
+            if (valid && assembly.Parts.Count > 0 && previousPreviewPosition.HasValue &&
                 (pose.Position - previousPreviewPosition.Value).sqrMagnitude > .000004f)
-                BrickAudio.Play("Move");
+                BrickAudio.Editor(BrickAudio.Cue.Move);
             previousPreviewPosition = pose.Position;
             bool created = ghost == null;
             if (created)
@@ -589,7 +629,7 @@ namespace BrickShift
         {
             if (held.IsWheel) return;
             heldTurn = (heldTurn + step) & 3;
-            BrickAudio.Play("Rotate");
+            BrickAudio.Editor(BrickAudio.Cue.Rotate);
             snapDirty = true;
             padSnapDirty = true;
         }
@@ -599,6 +639,31 @@ namespace BrickShift
             if (hud == null) return;
             hud.UpdateFrameRate(Time.unscaledDeltaTime);
             Keyboard keys = Keyboard.current;
+            if (hud.EditingModuleName)
+            {
+                if (keys?.escapeKey.wasPressedThisFrame == true) hud.CancelModuleEdit();
+                return;
+            }
+            if (hud.EditingPaintCode && keys != null)
+            {
+                if (keys.escapeKey.wasPressedThisFrame) hud.ClosePaintPalette();
+                return;
+            }
+            if (axisDragging)
+            {
+                UpdateAxisDrag(Mouse.current, keys);
+                return;
+            }
+            if (jointDrag != null)
+            {
+                Mouse pointer = Mouse.current;
+                UpdateJointDrag(pointer?.position.ReadValue() ?? jointDrag.LastPoint,
+                    pointer == null || !pointer.leftButton.isPressed,
+                    pointer == null || keys?.escapeKey.wasPressedThisFrame == true || pointer.rightButton.wasPressedThisFrame);
+                return;
+            }
+            if (runner == null && (drawingBox || pendingWorkshopClick && pressedPartId == 0) &&
+                HandleSelectionBox(Mouse.current, keys)) return;
             if (UpdateGarage(keys) || UpdateOptions(keys)) return;
             hud.RefreshThumbnails();
             if (runner != null)
@@ -633,13 +698,23 @@ namespace BrickShift
 
             if (keys != null)
             {
+                if (keys.eKey.wasPressedThisFrame) ToggleEngineering();
+                if (keys.hKey.wasPressedThisFrame)
+                {
+                    if (keys.altKey.isPressed) ShowAllParts();
+                    else HideSelection();
+                }
+                if (keys.slashKey.wasPressedThisFrame || keys.numpadDivideKey.wasPressedThisFrame) ToggleIsolation();
+                if (keys.ctrlKey.isPressed && keys.gKey.wasPressedThisFrame) GroupSelection(keys.shiftKey.isPressed);
+                if (keys.ctrlKey.isPressed && keys.aKey.wasPressedThisFrame) SelectVisible();
                 if (keys.rKey.wasPressedThisFrame) RotatePart();
                 if (keys.tKey.wasPressedThisFrame) FlipPart();
                 if (held == null && (keys.deleteKey.wasPressedThisFrame || keys.backspaceKey.wasPressedThisFrame))
                     RemovePart();
                 if (keys.escapeKey.wasPressedThisFrame && !hud.ClosePaintPalette()) CancelHeld();
                 if (keys.fKey.wasPressedThisFrame) FitCamera();
-                if (keys.bKey.wasPressedThisFrame) pitch = pitch < 0 ? 23 : -36;
+                if (keys.bKey.wasPressedThisFrame) OrientView(yaw, pitch < 0 ? 23 : -36);
+                if (keys.numpad5Key.wasPressedThisFrame) SwitchProjection();
                 if (keys.ctrlKey.isPressed && keys.zKey.wasPressedThisFrame)
                 {
                     if (keys.shiftKey.isPressed) Redo(); else Undo();
@@ -678,6 +753,11 @@ namespace BrickShift
             }
 
             StartPointerDrag(point, leftHeld, leftReleased);
+            if (jointDrag != null)
+            {
+                UpdateJointDrag(point, leftReleased, false);
+                return;
+            }
             if (hud.Covers(point))
             {
                 hud.HoverWorkshopPart(null, point);
@@ -688,6 +768,7 @@ namespace BrickShift
                 return;
             }
 
+            if (leftDown && held == null && CanMoveSelection && StartAxisDrag(point)) return;
             if (rightDown && CanCopySelection &&
                 Physics.Raycast(view.ScreenPointToRay(point), out RaycastHit copyHit, view.farClipPlane) &&
                 pickIds.TryGetValue(copyHit.collider, out int copyId) && selectionIds.Contains(copyId))
@@ -701,8 +782,9 @@ namespace BrickShift
             if (mouse.middleButton.isPressed || (held == null && rightHeld && !rightPressConsumed))
             {
                 Vector2 delta = GamePreferences.CameraMotion(mouse.delta.ReadValue());
+                changingView = false;
                 yaw += delta.x * .24f;
-                pitch = Mathf.Clamp(pitch - delta.y * .24f, -80, 80);
+                pitch = Mathf.Clamp(pitch - delta.y * .24f, -90, 90);
             }
 
             float scroll = mouse.scroll.ReadValue().y;
@@ -730,7 +812,7 @@ namespace BrickShift
                 }
             }
             else
-                orbitDistance = Mathf.Clamp(orbitDistance * Mathf.Pow(.78f, Mathf.Clamp(steps, -6, 6)), 2.2f, 66);
+                ZoomAt(point, steps);
 
             UpdateCamera(false);
             Ray ray = view.ScreenPointToRay(point);
@@ -746,6 +828,12 @@ namespace BrickShift
                 ShowSnap(candidate, candidate == null ? HoldingPose(ray) : null);
             }
 
+            if (leftDown)
+            {
+                pressedJointHit = contact;
+                initialBoxMode = boxMode = keys?.ctrlKey.isPressed == true ? BoxMode.Subtract :
+                    keys?.shiftKey.isPressed == true ? BoxMode.Add : BoxMode.Replace;
+            }
             HandleWorkshopClick(hitId, point, leftDown, leftReleased, keys?.shiftKey.isPressed == true);
         }
 
@@ -800,41 +888,60 @@ namespace BrickShift
             Vector3 eye = view.transform.position;
             VehiclePart best = null;
             float bestScore = float.PositiveInfinity;
+            bool steady = snapped != null && (pointer - lastSnapPointer).sqrMagnitude < 36 * scale * scale;
             foreach (VehiclePart target in assembly.Parts)
-            for (int i = 0; i < target.Spec.Mounts.Count; i++)
             {
-                Mount mount = target.WorldMount(i);
-                if (Vector3.Dot(mount.Normal, (eye - mount.Position).normalized) < -.08f)
-                    continue;
-
-                float protrusion = mount.Kind == MountKind.Stud ? PartSpec.StudHeight : .015f;
-                Vector3 tip = mount.Position + mount.Normal * (protrusion + .01f);
-                Vector3 screen = view.WorldToScreenPoint(tip);
-                if (screen.z <= 0) continue;
-                float portDistance = Vector2.Distance(pointer, screen);
-                float projectedRadius = Vector2.Distance(screen,
-                    view.WorldToScreenPoint(tip + view.transform.right * held.Spec.Bounds.extents.magnitude));
-                float reach = Mathf.Max(reachLimit, Mathf.Min(270 * scale, projectedRadius + tolerance));
-                if (portDistance > reach) continue;
-                if (Physics.Linecast(eye, tip, out RaycastHit blocker) &&
-                    (!pickIds.TryGetValue(blocker.collider, out int blockingId) || blockingId != target.Id))
-                    continue;
-
-                foreach (var (candidate, center) in SnapHeldAt(target.Id, i, mount))
+                if (fadedParts.ContainsKey(target.Id)) continue;
+                for (int i = 0; i < target.Spec.Mounts.Count; i++)
                 {
-                    Vector3 footing = center - Vector3.Dot(center - mount.Position, mount.Normal) * mount.Normal;
-                    float centerDistance = Vector2.Distance(pointer, view.WorldToScreenPoint(footing));
-                    bool current = snapped != null && snapped.Position == candidate.Position &&
-                        Quaternion.Angle(snapped.Rotation, candidate.Rotation) < .01f;
-                    float release = current ? 12 * scale : 0;
-                    if (Mathf.Min(portDistance, centerDistance) > tolerance + release) continue;
-                    float score = centerDistance + portDistance * .27f -
-                        (hitId == target.Id ? 12 * scale : 0) - release;
-                    if (score >= bestScore || !assembly.CanPlace(candidate, heldGroup, mirrorX)) continue;
-                    best = candidate;
-                    bestScore = score;
+                    if (assembly.IsOccupied(target.Id, i)) continue;
+                    Mount mount = target.WorldMount(i);
+                    if (parallelView) eye = mount.Position - view.transform.forward * 70;
+                    if (!mount.HasPivot && Vector3.Dot(mount.Normal, (eye - mount.Position).normalized) < -.08f)
+                        continue;
+
+                    float protrusion = mount.Kind == MountKind.Stud ? PartSpec.StudHeight : .015f;
+                    Vector3 tip = mount.Position + mount.Normal * (protrusion + .01f);
+                    Vector3 screen = view.WorldToScreenPoint(tip);
+                    if (screen.z <= 0) continue;
+                    float portDistance = Vector2.Distance(pointer, screen);
+                    float projectedRadius = Vector2.Distance(screen,
+                        view.WorldToScreenPoint(tip + view.transform.right * held.Spec.Bounds.extents.magnitude));
+                    float reach = Mathf.Max(reachLimit, Mathf.Min(270 * scale, projectedRadius + tolerance));
+                    if (portDistance > reach) continue;
+                    if (Physics.Linecast(eye, tip, out RaycastHit blocker) &&
+                        (!pickIds.TryGetValue(blocker.collider, out int blockingId) || blockingId != target.Id))
+                        continue;
+
+                    foreach (var (candidate, center) in SnapHeldAt(target.Id, i, mount))
+                    {
+                        Vector3 footing = center - Vector3.Dot(center - mount.Position, mount.Normal) * mount.Normal;
+                        float centerDistance = Vector2.Distance(pointer, view.WorldToScreenPoint(footing));
+                        bool current = snapped != null && snapped.Position == candidate.Position &&
+                            Quaternion.Angle(snapped.Rotation, candidate.Rotation) < .01f;
+                        float release = current ? (steady ? 24 : 15) * scale : 0;
+                        if (Mathf.Min(portDistance, centerDistance) > tolerance + release) continue;
+                        float score = (mount.HasPivot ? portDistance - 8 * scale : centerDistance + portDistance * .27f) -
+                            (hitId == target.Id ? 12 * scale : 0) - release;
+                        if (mount.IsClip && heldGroup == null)
+                        {
+                            // Prefer the center seat for a single claw, or both seats
+                            // when two claws line up with the same handle.
+                            assembly.PreviewConnections(candidate, null, clipPreview);
+                            int clips = 0;
+                            foreach (var link in clipPreview)
+                                if (candidate.Spec.Mounts[link.MountB].IsClip) clips++;
+                            score += (Mathf.Abs(Vector3.Dot(center - mount.Position, mount.Guide)) / PartSpec.Stud * 4
+                                - Mathf.Max(0, clips - 1) * 12) * scale;
+                        }
+                        if (score >= bestScore || (!current && !assembly.CanPlace(candidate, heldGroup, mirrorX))) continue;
+                        best = candidate;
+                        bestScore = score;
+                    }
                 }
             }
+            if (best == null || snapped == null || best.Position != snapped.Position || best.Rotation != snapped.Rotation)
+                lastSnapPointer = pointer;
             return best;
         }
 
@@ -842,9 +949,18 @@ namespace BrickShift
         {
             VehiclePart placed = snapped;
             VehicleAssembly previous = beforePickup ?? assembly.Copy();
+            int firstLink = assembly.Connections.Count + (heldGroup?.Connections.Count ?? 0);
+            int firstPart = assembly.Parts.Count;
             if (placed == null || !assembly.Place(placed, heldGroup, mirrorX)) return false;
             repeat &= heldGroup == null || heldGroup.Parts.Count == 1;
-            BrickAudio.Play("Attach");
+            // After undo a new part can reuse the ID of a hidden part.
+            for (int i = firstPart; i < assembly.Parts.Count; i++)
+            {
+                int id = assembly.Parts[i].Id;
+                hiddenParts.Remove(id);
+                isolatedParts?.Add(id);
+            }
+            BrickAudio.Joint(true, assembly, heldGroup, firstLink, firstPart);
             Remember(previous);
             beforePickup = null;
             held = null;
@@ -863,10 +979,13 @@ namespace BrickShift
             return true;
         }
 
-        void FitCamera()
+        internal void FitCamera()
         {
-            Bounds bounds = AssemblyBounds();
-            orbitDistance = Mathf.Clamp(bounds.size.magnitude * 1.51f, 5.1f, 65);
+            bool focus = SelectionCount > 0;
+            Bounds bounds = focus ? SelectionBounds() : AssemblyBounds();
+            float aspect = Screen.width * (1 - hud.SidebarFraction - hud.EngineeringFraction) / Mathf.Max(1, Screen.height);
+            zoomTarget = Vector3.zero;
+            zoomGoal = Mathf.Clamp(bounds.size.magnitude * 1.6f / Mathf.Min(1, aspect), focus ? 1.7f : 5.1f, 66);
         }
 
         void LateUpdate()
@@ -874,11 +993,17 @@ namespace BrickShift
             if (runner != null && !StrengthMode && !ImpactPlaybackActive && runner.Body.position.y < -10)
                 ResetRun();
             TickImpactSequence();
+            BrickAudio.Flush();
             UpdateCamera(false);
             ApplyImpactCamera();
             if (ImpactPlaybackActive) impactPlayback.Draw();
             if (StrengthMode) UpdateStrengthOverlay();
             else if (runner != null && !RampMode) UpdateDriveAnalysis();
+            if (runner == null)
+            {
+                UpdateEngineering();
+                DrawPositionTools();
+            }
             if (runner == null && Selected != null && held == null)
             {
                 Bounds bounds = SelectionBounds();
@@ -903,16 +1028,25 @@ namespace BrickShift
             if (runner == null)
             {
                 UpdateWorkshopFocus(immediate);
+                AnimateView(immediate);
+                view.orthographic = parallelView;
+                view.orthographicSize = orbitDistance * Mathf.Tan(20 * Mathf.Deg2Rad);
                 view.fieldOfView = 40;
                 view.farClipPlane = 145;
                 float sidebar = hud.SidebarFraction;
                 view.rect = new Rect(sidebar, 0, 1 - sidebar, 1);
                 view.backgroundColor = WorkshopPalette.Sky;
                 Quaternion rotation = Quaternion.Euler(pitch, yaw, 0);
-                view.transform.SetPositionAndRotation(orbitCenter - rotation * Vector3.forward * orbitDistance, rotation);
+                float distance = parallelView ? 70 : orbitDistance;
+                // Keep rendering behind the floating panel, with the orbit pivot in the free area.
+                float inset = hud.EngineeringFraction * Screen.width / Mathf.Max(1, Screen.height) * view.orthographicSize;
+                view.transform.SetPositionAndRotation(orbitCenter + zoomShift +
+                    rotation * new Vector3(inset, 0, -distance), rotation);
+                hud.UpdateOrientation(rotation, parallelView);
                 benchFloor.gameObject.SetActive(pitch >= 0);
                 return;
             }
+            view.orthographic = false;
             view.rect = new Rect(0, 0, 1, 1);
             if (RampMode || StrengthMode)
             {

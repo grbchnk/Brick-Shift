@@ -60,6 +60,11 @@ namespace BrickShift
         {
             public int Part;
             public int AxlePart;
+            public Vector3 MountPoint;
+            public Quaternion Upright;
+            public Quaternion MountRotation = Quaternion.identity;
+            public Vector3 MountOffset;
+            public bool HubMoved;
             public Fragment Fragment;
             public Rigidbody Tire;
             public Transform View;
@@ -67,6 +72,8 @@ namespace BrickShift
             public Rigidbody Knuckle;
             public Vector3 AxleInKnuckle;
             public HingeJoint Axle;
+            public ConfigurableJoint PassiveAxle;
+            public Joint Bearing => Axle != null ? Axle : PassiveAxle;
             public ConfigurableJoint Steering;
             public TireContact Contact;
             public WheelRole Role;
@@ -125,6 +132,7 @@ namespace BrickShift
                 wheel.Part = partIndex[part.Id];
                 wheel.AxlePart = axle == null ? -1 : partIndex[axle.Id];
                 wheel.Fragment = main;
+                if (wheel.AxlePart >= 0) axleParts.Add(wheel.AxlePart);
                 wheelsByPart[wheel.Part] = wheel;
                 RegisterPart(part.Id, wheel.View);
                 Listen(wheel.Tire);
@@ -216,6 +224,8 @@ namespace BrickShift
             wheel.Axle.autoConfigureConnectedAnchor = false;
             wheel.Axle.anchor = Quaternion.Inverse(part.Rotation) * (pin - part.Position);
             wheel.Axle.connectedAnchor = wheel.Knuckle != null ? Vector3.zero : pin;
+            wheel.MountPoint = wheel.Steering != null ? wheel.Steering.connectedAnchor : pin;
+            wheel.Upright = wheel.Knuckle != null ? wheel.Knuckle.transform.localRotation : part.Rotation;
             return wheel;
         }
 
@@ -313,7 +323,6 @@ namespace BrickShift
 
         void LateUpdate()
         {
-            UpdateOpeningVisuals();
             foreach (RunningWheel wheel in wheels)
             {
                 if (wheel.WheelVisual == null || wheel.Knuckle == null) continue;
@@ -523,7 +532,7 @@ namespace BrickShift
             float progress = 1;
             foreach (RunningWheel wheel in wheels)
             {
-                if (wheel.Fragment != main || wheel.Steering == null) continue;
+                if (wheel.Fragment != main || wheel.Axle == null || wheel.Steering == null) continue;
                 float currentAngle = SteeringAngle(wheel, steeringTurn);
                 float targetAngle = SteeringAngle(wheel, target);
                 if (Mathf.Abs(targetAngle - currentAngle) <= maxAngleStep) continue;
@@ -544,7 +553,7 @@ namespace BrickShift
             float limit = float.PositiveInfinity;
             foreach (RunningWheel wheel in wheels)
             {
-                if (wheel.Fragment != main || wheel.Steering == null) continue;
+                if (wheel.Fragment != main || wheel.Axle == null || wheel.Steering == null) continue;
                 if (parallelSteering)
                 {
                     limit = Mathf.Min(limit, wheel.Tuning.SteeringDegrees);

@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 
 namespace BrickShift
 {
-    internal enum ToolIcon { Rotate, Copy, Move, Remove, Steering, Drive, Reverse, Undo, Redo, Flip, Folder, Mass, Check }
+    internal enum ToolIcon { Rotate, Copy, Move, Remove, Steering, Drive, Reverse, Undo, Redo, Flip, Folder, Mass, Check, Hide, Isolate, Layers }
 
     internal sealed class WorkshopHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
@@ -25,6 +25,17 @@ namespace BrickShift
             var pixels = new Color32[Resolution * Resolution];
             switch (shape)
             {
+                case ToolIcon.Hide:
+                case ToolIcon.Isolate:
+                    Path(pixels, new(.08f,.50f), new(.26f,.70f), new(.50f,.78f), new(.74f,.70f),
+                        new(.92f,.50f), new(.74f,.30f), new(.50f,.22f), new(.26f,.30f), new(.08f,.50f));
+                    Arc(pixels, new(.5f,.5f), .13f, 0, 360);
+                    if (shape == ToolIcon.Hide) Line(pixels, new(.15f,.87f), new(.85f,.13f));
+                    break;
+                case ToolIcon.Layers:
+                    Path(pixels, new(.08f,.63f), new(.5f,.86f), new(.92f,.63f), new(.5f,.40f), new(.08f,.63f));
+                    Path(pixels, new(.08f,.39f), new(.5f,.16f), new(.92f,.39f));
+                    break;
                 case ToolIcon.Check:
                     Path(pixels, new(.20f,.49f), new(.42f,.27f), new(.81f,.72f));
                     break;
