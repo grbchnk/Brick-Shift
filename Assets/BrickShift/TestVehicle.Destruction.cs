@@ -91,7 +91,8 @@ namespace BrickShift
         readonly List<VehicleStrength.Fastener> failures = new();
         readonly List<List<int>> groups = new();
         readonly List<BrokenMount> brokenMounts = new();
-        readonly HashSet<int> fixedAxles = new();
+        readonly HashSet<(int, int)> fixedAxles = new();
+        readonly Dictionary<(int, int), RunningWheel> unpairedHubs = new();
         readonly HashSet<int> masonryImpactParts = new();
         readonly List<(Collider Shape, Bounds Bounds, Fragment Owner)> splitShapes = new();
         readonly List<(Collider A, Collider B)> overlappingSplitContacts = new();
@@ -897,10 +898,12 @@ namespace BrickShift
             float treadSpeedLimit = StandardTreadSpeedLimit;
             bool normalSteering = false, invertedSteering = false;
             fixedAxles.Clear();
+            unpairedHubs.Clear();
             axleDrives.Clear();
             foreach (RunningWheel wheel in wheels)
             {
                 wheel.Drive = null;
+                wheel.Partner = null;
                 if (wheel.PassiveAxle != null)
                 {
                     if (wheel.Fragment.Body.collisionDetectionMode != CollisionDetectionMode.ContinuousSpeculative)
@@ -913,14 +916,14 @@ namespace BrickShift
                     MakePassive(wheel);
                     continue;
                 }
-                Vector3 axle = strength.Parts[wheel.AxlePart].Position;
+                var station = (wheel.AxlePart, Mathf.RoundToInt(wheel.Station / PartSpec.Millimeter * 10));
                 minX = Mathf.Min(minX, wheel.Position.x);
                 maxX = Mathf.Max(maxX, wheel.Position.x);
                 minZ = Mathf.Min(minZ, wheel.Position.z);
                 maxZ = Mathf.Max(maxZ, wheel.Position.z);
                 if (wheel.Steering == null)
                 {
-                    if (fixedAxles.Add(wheel.AxlePart)) fixedZ += axle.z;
+                    if (fixedAxles.Add(station)) fixedZ += wheel.Station;
                 }
                 else if (SteeringDirection(wheel) > 0) normalSteering = true;
                 else invertedSteering = true;
@@ -932,7 +935,18 @@ namespace BrickShift
                         axleDrives.Add(wheel.AxlePart, drive);
                     }
                     drive.DrivenWheels++;
+                    drive.SumInverseInertia += wheel.InverseSpinInertia;
                     wheel.Drive = drive;
+                    if (drive.Tuning.DifferentialLockTorque > 0)
+                    {
+                        if (unpairedHubs.TryGetValue(station, out RunningWheel partner))
+                        {
+                            partner.Partner = wheel;
+                            wheel.Partner = partner;
+                            unpairedHubs.Remove(station);
+                        }
+                        else unpairedHubs.Add(station, wheel);
+                    }
                     treadSpeedLimit = Mathf.Max(treadSpeedLimit, wheel.Radius * drive.Tuning.FreeSpin * 1.15f);
                 }
             }

@@ -17,7 +17,7 @@ namespace BrickShift
         SingleHolder12, SingleHolder22, TwinHolder22, TwinHolder14, CompactMotorAxle, SprintAxle,
         SingleBrickHolder22, GentleAxle14, GentleAxle12,
         FigureStanding, FigureSeated, FigureGlassesStanding, FigureGlassesSeated, HingedSunroof,
-        HaulerAxle, BulldozerAxle, TitanAxle, TurboAxle, ArrowAxle, HyperAxle, OverdriveAxle, SingularityAxle
+        HaulerAxle, BulldozerAxle, TitanAxle, TurboAxle, ArrowAxle, HyperAxle, OverdriveAxle, SingularityAxle, BalloonWheel
     }
 
     [Flags]
@@ -166,7 +166,7 @@ namespace BrickShift
         static PartSpec[] catalog;
         public static PartSpec[] Catalog => catalog ??= LoadCatalog();
 
-        internal static void AppendExtremeAxles(List<PartSpec> specs)
+        internal static void AppendExtraParts(List<PartSpec> specs)
         {
             if (specs.Count != (int)PartKind.HaulerAxle)
                 throw new InvalidOperationException("Unexpected order of the stock axle catalog.");
@@ -180,7 +180,11 @@ namespace BrickShift
                 new("Стрела", "2 × 4", 8, 4, 2, 2, PartShape.Axle, axle: new(56, 15, 330, 680, 32, 3, extreme: true)),
                 new("Гипер", "1 × 6", 11, 6, 1, 2, PartShape.Axle, axle: new(95, 20, 510, 1020, 28, 5, extreme: true)),
                 new("Форсаж", "1 × 8", 20, 8, 1, 2, PartShape.Axle, axle: new(240, 38, 235, 520, 30, 16, extreme: true)),
-                new("Сингулярность", "3 × 8", 42, 8, 3, 3, PartShape.Axle, axle: new(1200, 80, 610, 1250, 26, 42, extreme: true))
+                new("Сингулярность", "3 × 8", 42, 8, 3, 3, PartShape.Axle, axle: new(1200, 80, 610, 1250, 26, 42, extreme: true)),
+                // Fictional low-pressure option. Reuses the normal wheel geometry and attachment.
+                Tire("Баллонная шина", "36 × 18 мм", 36, 18, 5.8f,
+                    new(TreadKind.Offroad, .79f, .84f, .82f, .58f, .039f, .046f, .069f, .84f),
+                    rimDiameter: 16, balloon: true)
             });
         }
 
@@ -204,6 +208,17 @@ namespace BrickShift
                     axleVariants.Add((baseKind, profile.Class), (PartKind)specs.Count);
                     specs.Add(variant);
                 }
+            }
+            // Keep the legacy variants together. Saved variants resolve by base ID and drive class.
+            for (int i = 0; i < baseCatalog.Length; i++)
+            {
+                PartSpec part = baseCatalog[i];
+                if (!part.IsPassiveHolder || part.Mounts.Count(m => m.Kind == MountKind.AxlePin) < 2) continue;
+                var variant = (PartSpec)part.MemberwiseClone();
+                variant.AxleBaseKind = (PartKind)i;
+                variant.AxleTuning = AxleProfile.Drift;
+                axleVariants.Add(((PartKind)i, DriveClass.Drift), (PartKind)specs.Count);
+                specs.Add(variant);
             }
             return specs.ToArray();
         }
@@ -406,7 +421,8 @@ namespace BrickShift
             {
                 TireTuning = TireProfile.ForCatalog(item.officialName ?? item.name, item.rubber,
                     Radius * 2 / Millimeter, TireWidth / Millimeter,
-                    Enum.TryParse(item.tyreTread, out TreadKind tread) ? tread : null);
+                    Enum.TryParse(item.tyreTread, out TreadKind tread) ? tread : null)
+                    .Sized(Radius * 2 / Millimeter, TireWidth / Millimeter, 0, item.officialName);
                 MassCenter = Bounds.center;
                 UnitInertia = MassTensor.Cylinder(TireWidth, Radius);
                 return;
@@ -438,8 +454,8 @@ namespace BrickShift
             AxleTuning.SteeringDegrees <= 0;
 
         static PartSpec Tire(string name, string format, float diameter, float width, float mass, TireProfile tuning,
-            float rimDiameter = 0, bool openSpokes = false) =>
-            new(name, format, diameter * Millimeter, width * Millimeter, mass, tuning, rimDiameter * Millimeter, openSpokes);
+            float rimDiameter = 0, bool openSpokes = false, bool balloon = false) =>
+            new(name, format, diameter * Millimeter, width * Millimeter, mass, tuning, rimDiameter * Millimeter, openSpokes, balloon);
 
         static PartSpec Holder(string name, string format, float mass, int width, int length, int pinSides,
             bool steppedBase = false, AxleProfile? axle = null) =>
@@ -447,14 +463,14 @@ namespace BrickShift
                 axle: axle ?? default, pins: pinSides, catalogPin: true, steppedBase: steppedBase);
 
         PartSpec(string name, string format, float diameter, float width, float mass, TireProfile tuning,
-            float rimDiameter, bool openSpokes)
+            float rimDiameter, bool openSpokes, bool balloon)
         {
             Name = name;
             Format = format;
             Mass = mass;
             Shape = PartShape.Tire;
-            TireTuning = tuning;
             RimDiameter = rimDiameter > 0 ? rimDiameter : diameter * .615f;
+            TireTuning = tuning.Sized(diameter / Millimeter, width / Millimeter, RimDiameter / Millimeter, balloon: balloon);
             OpenSpokes = openSpokes;
             Category = PartCategory.Wheels;
             Bounds = new Bounds(Vector3.zero, new Vector3(width, diameter, diameter));
@@ -996,9 +1012,14 @@ namespace BrickShift
             pin = default;
             return null;
         }
+        // Project each pin onto its axle line through the holder's sagittal plane.
+        // Two pairs of pins on one molded base can occupy different longitudinal stations.
+        internal static float AxleStation(VehiclePart holder, Mount pin) =>
+            pin.Position.z - pin.Normal.z * Vector3.Dot(pin.Position - holder.Position, pin.Normal);
+
         internal WheelRole ResolveWheelRole(VehiclePart wheel)
         {
-            VehiclePart axle = AxleFor(wheel.Id);
+            VehiclePart axle = AxleFor(wheel.Id, out Mount pin);
             if (axle == null) return WheelRole.Free;
             AxleProfile profile = axle.Spec.AxleTuning;
             WheelRole driven = profile.Torque > 0 ? WheelRole.Driven : WheelRole.Free;
@@ -1006,19 +1027,21 @@ namespace BrickShift
             WheelRole available = steering == WheelRole.Free ? driven : steering | WheelRole.InvertedSteering | driven;
             if (wheel.Role != WheelRole.Automatic) return wheel.Role & available;
 
-            float front = axle.Position.z, rear = front;
+            float station = AxleStation(axle, pin);
+            float front = station, rear = front;
             foreach (VehiclePart other in parts)
             {
                 if (!other.IsWheel || other.Id == wheel.Id) continue;
-                VehiclePart otherAxle = AxleFor(other.Id);
+                VehiclePart otherAxle = AxleFor(other.Id, out Mount otherPin);
                 if (otherAxle == null) continue;
-                // A new tire on an already configured axle inherits its partner's role.
-                if (otherAxle.Id == axle.Id && other.Role != WheelRole.Automatic) return other.Role & available;
-                front = Mathf.Max(front, otherAxle.Position.z);
-                rear = Mathf.Min(rear, otherAxle.Position.z);
+                float otherStation = AxleStation(otherAxle, otherPin);
+                if (otherAxle.Id == axle.Id && Mathf.Abs(otherStation - station) <= Tolerance &&
+                    other.Role != WheelRole.Automatic) return other.Role & available;
+                front = Mathf.Max(front, otherStation);
+                rear = Mathf.Min(rear, otherStation);
             }
             if (front - rear <= Tolerance) return steering | driven;
-            bool atFront = front - axle.Position.z <= Tolerance;
+            bool atFront = front - station <= Tolerance;
             if (axle.Spec.AxleBaseKind.HasValue)
                 return driven | (atFront ? steering : WheelRole.Free);
             return atFront ? steering : driven;

@@ -148,8 +148,6 @@ namespace BrickShift
                 (p, value) => p.TireSlipTransition = value, x => $"{x:0.##}×");
             AddOption(5, "Момент рулевого привода", .5f, 6, .1f, p => p.MaxSteeringTorque,
                 (p, value) => p.MaxSteeringTorque = value, x => $"{x:0.0} мН·м");
-            AddCheckbox(5, "Помощь при выходе из заноса", p => p.SpinRecoveryAssist,
-                (p, value) => p.SpinRecoveryAssist = value);
 
             Label(optionsPanel, "L1 / R1 — вкладки   ·   ↑ / ↓ — строка   ·   ← / → — значение   ·   ○ — закрыть",
                 BottomLeft, 28, 99, 684, 27, 14, WorkshopPalette.Muted);

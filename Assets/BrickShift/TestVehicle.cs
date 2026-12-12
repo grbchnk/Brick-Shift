@@ -9,7 +9,6 @@ namespace BrickShift
     {
         const float MassTuningScale = .001f / .06f;
         const float TorqueUnitsPerMilliNewtonMeter = PartSpec.UnitsPerMeter * PartSpec.UnitsPerMeter / 1000;
-        const float DifferentialLockSpeed = 30;
         const float StandardTreadSpeedLimit = 320;
         const float SteeringDriveScale = 4 * MassTuningScale;
         const float StartClearance = PartSpec.Millimeter;
@@ -29,8 +28,6 @@ namespace BrickShift
         float keyboardSteering;
         float steeringEffort;
         int steeringEffortDirection;
-        bool recoveringDrive;
-        float driveTorqueScale = 1;
         readonly Dictionary<int, AxleDrive> axleDrives = new();
 
         public Rigidbody Body => main?.Body;
@@ -53,7 +50,7 @@ namespace BrickShift
             public AxleProfile Tuning;
             public int DrivenWheels;
             public float ShaftSpeed;
-            public float TorquePerWheel;
+            public float TorquePerWheel, SumInverseInertia;
         }
 
         sealed class RunningWheel
@@ -78,7 +75,8 @@ namespace BrickShift
             public TireContact Contact;
             public WheelRole Role;
             public float Radius;
-            public float DriveSign;
+            public float DriveSign, InverseSpinInertia, Station;
+            public RunningWheel Partner;
             public float ShaftSpeed;
             public Vector3 Position;
             public AxleDrive Drive;
@@ -132,6 +130,7 @@ namespace BrickShift
                     axle == null ? part.Position : pin.Position);
                 wheel.Part = partIndex[part.Id];
                 wheel.AxlePart = axle == null ? -1 : partIndex[axle.Id];
+                if (axle != null) wheel.Station = VehicleAssembly.AxleStation(axle, pin);
                 wheel.Fragment = main;
                 if (wheel.AxlePart >= 0) axleParts.Add(wheel.AxlePart);
                 wheelsByPart[wheel.Part] = wheel;
@@ -213,6 +212,7 @@ namespace BrickShift
             }
             wheel.Tire.centerOfMass = part.LocalVector(part.Spec.MassCenter);
             AssignWheelInertia(wheel.Tire, part, Quaternion.identity);
+            wheel.InverseSpinInertia = TireContact.InverseSpinInertia(wheel.Tire);
             wheel.Tire.angularDamping = 0;
             wheel.Tire.maxAngularVelocity = Mathf.Max(200, StandardTreadSpeedLimit / wheel.Radius);
             wheel.Collider = wheel.View.GetComponent<Collider>();
@@ -371,7 +371,7 @@ namespace BrickShift
             float effort = UpdateSteeringEffort(SteeringInput);
             // The rack starts moving gently, then reaches its configured travel
             // rate as the actuator builds effort. Centering can travel at full rate.
-            float travelRate = SteeringInput == 0 ? 1 : Mathf.Lerp(InitialSteeringTravelRate, 1, steeringEffort);
+            float travelRate = SteeringInput == 0 || SteeringInput * steeringTurn < 0 ? 1 : Mathf.Lerp(InitialSteeringTravelRate, 1, steeringEffort);
             float forwardSpeed = Vector3.Dot(velocity, Body.rotation * Vector3.forward);
             // A small rack movement requests lateral acceleration v² / R.
             // Ease fine corrections at speed, keeping full lock and the original actuator.
@@ -398,14 +398,7 @@ namespace BrickShift
             // Coast until landing. An explicit brake command still works in flight.
             if (opposingBrake > 0 && GroundedWheels == 0) opposingBrake = 0;
             if (driveInput != 0 && requestedDirection != 0) driveDirection = requestedDirection;
-            if (settings.SpinRecoveryAssist)
-                UpdateDriveRecovery(driveInput, steering, gravity);
-            else
-            {
-                recoveringDrive = false;
-                driveTorqueScale = 1;
-            }
-            UpdateAxleDrive(driveInput);
+            UpdateAxleDrive(driveInput, torqueUnits);
             float shaftSpeed = 0;
             float brakingSound = 0;
             foreach (RunningWheel wheel in wheels)
@@ -453,19 +446,15 @@ namespace BrickShift
                 else if (wheel.Drive != null)
                 {
                     AxleDrive drive = wheel.Drive;
-                    // A viscous limited-slip differential transfers torque from the
-                    // faster hub to the slower hub. The two reactions sum to zero.
-                    float speedDifference = drive.ShaftSpeed - wheel.ShaftSpeed;
-                    float coupling = drive.Tuning.DifferentialLockTorque *
-                        Mathf.Clamp(speedDifference / DifferentialLockSpeed, -1, 1);
+                    float coupling = CouplingTorque(wheel, torqueUnits);
                     Vector3 torque = SpinAxis(wheel) *
-                        ((drive.TorquePerWheel + coupling) * torqueUnits * driveTorqueScale);
+                        ((drive.TorquePerWheel + coupling) * torqueUnits);
                     wheel.Tire.AddTorque(torque);
                     carrier.AddTorque(-torque);
                 }
             }
             if (playerControlled)
-                UpdateDriveAudio(shaftSpeed, axleDrives.Count > 0 ? Mathf.Abs(driveInput) * driveTorqueScale : 0,
+                UpdateDriveAudio(shaftSpeed, axleDrives.Count > 0 ? Mathf.Abs(driveInput) : 0,
                     brakingSound * Mathf.InverseLerp(2, 45, roadSpeed));
         }
 
@@ -483,7 +472,8 @@ namespace BrickShift
             if (direction != steeringEffortDirection)
             {
                 steeringEffortDirection = direction;
-                steeringEffort = 0;
+                // Reversing a loaded rack retains effort while crossing neutral.
+                steeringEffort = steering * steeringTurn < 0 ? Mathf.Min(Mathf.Abs(steering), .8f) : 0;
             }
             if (direction == 0) return CenteringSteeringEffort;
             steeringEffort = Mathf.MoveTowards(steeringEffort, Mathf.Abs(steering),
@@ -491,35 +481,21 @@ namespace BrickShift
             return Mathf.SmoothStep(InitialSteeringEffort, 1, steeringEffort);
         }
 
-        void UpdateDriveRecovery(float throttle, float steering, Vector3 gravity)
+        static float CouplingTorque(RunningWheel wheel, float torqueUnits)
         {
-            const float spinEntryYawRate = 1.8f;
-            const float spinExitYawRate = .8f;
-            float yawRate = Mathf.Abs(Vector3.Dot(Body.angularVelocity, gravity.normalized));
-            // During a commanded turn yaw alone is expected. Require chassis
-            // sideslip as well as driven wheelspin before unloading the motor.
-            bool straight = Mathf.Abs(steering) < .05f;
-            Vector3 local = Quaternion.Inverse(Body.rotation) * Body.linearVelocity;
-            float sideRatio = Mathf.Abs(local.x) / Mathf.Max(.35f * PartSpec.UnitsPerMeter, Mathf.Abs(local.z));
-            bool sliding = straight || sideRatio > (recoveringDrive ? .045f : .09f);
-            recoveringDrive = throttle != 0 && sliding &&
-                (recoveringDrive ? yawRate > spinExitYawRate : yawRate > spinEntryYawRate && HasDrivenWheelspin(throttle))
-                && GroundedWheels > 0;
-            driveTorqueScale = recoveringDrive ? 0 :
-                Mathf.MoveTowards(driveTorqueScale, 1, 3 * Time.fixedDeltaTime);
+            RunningWheel partner = wheel.Partner;
+            if (partner == null) return 0;
+            AxleProfile tuning = wheel.Drive.Tuning;
+            float delta = partner.ShaftSpeed - wheel.ShaftSpeed;
+            // Each pair gets equal and opposite torque. Bound the viscous impulse
+            // by the angular momentum needed to synchronize these two wheels.
+            float inverseInertia = wheel.InverseSpinInertia + partner.InverseSpinInertia;
+            float sync = 1 / (inverseInertia * Time.fixedDeltaTime * torqueUnits);
+            float viscous = tuning.DifferentialLockTorque / Mathf.Max(tuning.LockSpeed, Mathf.Abs(delta));
+            return delta * Mathf.Min(viscous, sync);
         }
 
-        bool HasDrivenWheelspin(float throttle)
-        {
-            const float minSlipSpeed = .12f * PartSpec.UnitsPerMeter;
-            float direction = Mathf.Sign(throttle);
-            foreach (RunningWheel wheel in wheels)
-                if (wheel.Drive != null && wheel.Contact.LongitudinalSlip * wheel.DriveSign * direction > minSlipSpeed)
-                    return true;
-            return false;
-        }
-
-        void UpdateAxleDrive(float throttle)
+        void UpdateAxleDrive(float throttle, float torqueUnits)
         {
             foreach (AxleDrive drive in axleDrives.Values) drive.ShaftSpeed = 0;
             foreach (RunningWheel wheel in wheels)
@@ -533,7 +509,12 @@ namespace BrickShift
             {
                 // The input shaft runs at the mean hub speed in wheel-side units.
                 drive.ShaftSpeed /= drive.DrivenWheels;
-                drive.TorquePerWheel = drive.Tuning.MotorTorque(throttle, drive.ShaftSpeed) / drive.DrivenWheels;
+                float motor = drive.Tuning.MotorTorque(throttle, drive.ShaftSpeed);
+                // A finite time step must not let the motor accelerate a light wheel
+                // through its no-load speed. External contacts can still overrun it.
+                float remaining = Mathf.Abs(throttle * drive.Tuning.FreeSpin - drive.ShaftSpeed);
+                float perHub = remaining * drive.DrivenWheels / (drive.SumInverseInertia * Time.fixedDeltaTime * torqueUnits);
+                drive.TorquePerWheel = Mathf.Clamp(motor / drive.DrivenWheels, -perHub, perHub);
             }
         }
 

@@ -5,7 +5,7 @@ namespace BrickShift
     public enum TrackSurface { Asphalt, Dirt, Sand, Glass, Plastic, Grass }
 
     public enum TreadKind { Slick, Street, Gravel, Offroad }
-    public enum DriveClass { Passive, Light, Street, Race, Crawler, Extreme }
+    public enum DriveClass { Passive, Light, Street, Race, Crawler, Extreme, Drift }
     public enum WheelMaterial { Rubber, HardPlastic }
 
     public readonly struct TireProfile
@@ -16,9 +16,14 @@ namespace BrickShift
         public readonly float SlidingGrip;
         readonly float dirtRollingLoss, sandRollingLoss;
 
+        // Estimates in the original toy scale, independent of the normalized solver mass.
+        internal readonly float StiffnessNPerMm, MaxSquashMm, RelaxationMs;
+        internal readonly string Casing;
+
         public TireProfile(TreadKind tread, float asphalt, float dirt, float sand, float plastic,
             float rollingLoss, float dirtRollingLoss, float sandRollingLoss, float slidingGrip,
-            WheelMaterial material = WheelMaterial.Rubber)
+            WheelMaterial material = WheelMaterial.Rubber, float stiffness = 0, float squash = 0,
+            float relaxation = 0, string casing = null)
         {
             Tread = tread;
             Material = material;
@@ -30,6 +35,34 @@ namespace BrickShift
             this.dirtRollingLoss = dirtRollingLoss;
             this.sandRollingLoss = sandRollingLoss;
             SlidingGrip = slidingGrip;
+            StiffnessNPerMm = stiffness;
+            MaxSquashMm = squash;
+            RelaxationMs = relaxation;
+            Casing = casing;
+        }
+
+        internal TireProfile Sized(float diameter, float width, float rim, string description = "", bool balloon = false)
+        {
+            if (Material == WheelMaterial.HardPlastic) return this;
+            // Imported rim names use width x diameter. Only parsed during catalog construction.
+            if (rim <= 0)
+            {
+                var match = System.Text.RegularExpressions.Regex.Match(description ?? "",
+                    @"(?i)rim\s+[\d.]+\s*x\s*([\d.]+)");
+                float.TryParse(match.Groups[1].Value, System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture, out rim);
+            }
+            if (rim <= 0 || rim >= diameter) rim = diameter * .615f;
+            float sidewall = (diameter - rim) * .5f;
+            balloon |= description?.IndexOf("balloon", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+                description?.IndexOf("pneumatic", System.StringComparison.OrdinalIgnoreCase) >= 0;
+            var (name, modulus, travel, ms) = balloon ? ("Баллонная", .40f, .20f, 35f) :
+                Tread == TreadKind.Offroad ? ("Мягкая", .54f, .16f, 28f) :
+                Tread == TreadKind.Gravel || sidewall > .6f * width ? ("Толстая", .74f, .12f, 24f) :
+                Tread == TreadKind.Slick || sidewall < .3f * width ? ("Плотная", 1.35f, .07f, 14f) :
+                ("Дорожная", 1f, .10f, 20f);
+            return new TireProfile(Tread, Asphalt, Dirt, Sand, Plastic, RollingLoss, dirtRollingLoss,
+                sandRollingLoss, SlidingGrip, Material, modulus * width / sidewall, sidewall * travel, ms, name);
         }
 
         internal static TireProfile HardPlastic { get; } =
@@ -103,11 +136,11 @@ namespace BrickShift
             _ => RollingLoss
         };
 
-        internal ContactTraction TractionOn(TrackSurface surface) =>
-            new(surface, Material == WheelMaterial.Rubber ? .15f : .07f);
+        internal ContactTraction TractionOn(TrackSurface surface, float squashMm) =>
+            new(surface, MaxSquashMm > 0 ? .12f * MaxSquashMm + .5f * squashMm : 0);
 
         internal float PneumaticTrail(float radius) => radius * (Material == WheelMaterial.HardPlastic
-            ? .08f
+            ? 0
             : Tread switch
             {
                 TreadKind.Slick => .30f,
@@ -158,9 +191,11 @@ namespace BrickShift
         {
             new(.95f, .9f, 42, 110, 36),
             new(3.2f, 1.8f, 46, 124, 33),
-            new(11f, 3f, 67, 162, 26),
+            new(11f, 3f, 67, 162, 26, differentialLockTorque: 1.1f),
             new(16f, 4.1f, 22, 57, 22, differentialLockTorque: 2.4f)
         };
+
+        internal static readonly AxleProfile Drift = new(13, 3.8f, 75, 180, 39, 5, drift: true);
 
         internal static string ClassName(DriveClass kind) => kind switch
         {
@@ -168,22 +203,26 @@ namespace BrickShift
             DriveClass.Street => "Дорожный привод",
             DriveClass.Race => "Гоночный привод",
             DriveClass.Crawler => "Тяговый привод",
+            DriveClass.Drift => "Дрифт-привод",
             DriveClass.Extreme => "Экстремальный привод",
             _ => "Свободное качение"
         };
 
         // Torque in mN·m at the wheel side of the reduction, speed in rad/s.
         readonly float motorTorque, motorCurrentLimit;
-        readonly bool extreme;
+        readonly bool extreme, drift;
         public readonly float BrakeTorque, BaseSpeed, FreeSpin, SteeringDegrees;
         internal float FreeSpinRpm => FreeSpin * (60 / (2 * Mathf.PI));
         public float Torque => motorTorque * Mathf.Clamp01(motorCurrentLimit);
         public DriveClass Class => Torque <= 0 ? DriveClass.Passive :
-            extreme ? DriveClass.Extreme :
+            drift ? DriveClass.Drift : extreme ? DriveClass.Extreme :
             FreeSpin < 75 ? DriveClass.Crawler :
             Torque < 1.4f ? DriveClass.Light :
             BaseSpeed >= 60 && Torque >= 10 ? DriveClass.Race : DriveClass.Street;
         internal readonly float DifferentialLockTorque;
+        // Full coupling at this difference between the two wheel speeds (rad/s).
+        internal float LockSpeed => drift ? 6 : Class == DriveClass.Crawler ? 24 :
+            extreme ? Mathf.Clamp(FreeSpin * .25f, 24, 120) : 60;
         internal float PeakPower
         {
             get
@@ -196,11 +235,12 @@ namespace BrickShift
         }
 
         public AxleProfile(float torque, float brakeTorque, float baseSpeed, float freeSpin, float steeringDegrees,
-            float differentialLockTorque = 0, float motorCurrentLimit = 1, bool extreme = false)
+            float differentialLockTorque = 0, float motorCurrentLimit = 1, bool extreme = false, bool drift = false)
         {
             motorTorque = torque;
             this.motorCurrentLimit = motorCurrentLimit;
             this.extreme = extreme;
+            this.drift = drift;
             BrakeTorque = brakeTorque;
             BaseSpeed = baseSpeed;
             FreeSpin = freeSpin;

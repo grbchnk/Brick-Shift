@@ -6,10 +6,6 @@ const float dt = .005f;
 const float scale = 50;
 var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
 var runtime = typeof(BrickShift.TestVehicle).Assembly;
-var preferences = runtime.GetType("BrickShift.GamePreferences");
-var settings = preferences.GetProperty("Current", flags | System.Reflection.BindingFlags.Static).GetValue(null);
-var assist = preferences.GetField("SpinRecoveryAssist", flags);
-bool savedAssist = (bool)assist.GetValue(settings);
 var artType = runtime.GetType("BrickShift.WorkshopArt");
 var art = System.Activator.CreateInstance(artType, new object[] {
     UnityEngine.Shader.Find("Universal Render Pipeline/Lit"), UnityEngine.Shader.Find("Universal Render Pipeline/Unlit")
@@ -33,12 +29,64 @@ try
     foreach (bool improved in raceChecks ? new[] {true} : new[] {false, true})
     {
         UnityEngine.Physics.improvedPatchFriction = improved;
-        if (raceChecks) assist.SetValue(settings, true);
         var starter = BrickShift.VehicleAssembly.Starter();
         Test("Starter", starter, BrickShift.TrackSurface.Asphalt, 0, 0, "power");
         if (raceChecks)
         {
             var road = BrickShift.TrackSurface.Asphalt;
+            foreach (var ground in new[] {road, BrickShift.TrackSurface.Grass, BrickShift.TrackSurface.Glass})
+                Test("Starter", starter, ground, 0, 1, "launch");
+            Test("Sprint", Build(2.5f, BrickShift.PartKind.SprintAxle, BrickShift.PartKind.Wheel, "launch"),
+                road, 0, 1, "launch");
+            foreach (float speed in new[] {.35f, 1.3f, 2.4f})
+                Test("Starter", starter, road, speed, 1, "power turn");
+            Test("Starter", starter, road, 2.4f, 1, "flick");
+            var prefs = runtime.GetType("BrickShift.GamePreferences");
+            var settings = prefs.GetProperty("Current", flags | System.Reflection.BindingFlags.Static).GetValue(null);
+            var torque = prefs.GetField("MaxSteeringTorque", flags);
+            var original = torque.GetValue(settings);
+            try
+            {
+                foreach (float effort in new[] {.5f, 6f})
+                {
+                    torque.SetValue(settings, effort);
+                    Test(effort < 1 ? "Light steering" : "Strong steering", starter, road, 2.4f, 1, "power turn");
+                }
+            }
+            finally { torque.SetValue(settings, original); }
+            foreach (var axle in new[] {BrickShift.PartKind.Axle, BrickShift.PartKind.PowerAxle, BrickShift.PartKind.SprintAxle})
+                Test(axle.ToString(), Build(2.5f, axle, BrickShift.PartKind.Wheel, "split"), road, 0, 0, "split");
+            int drift = System.Array.FindIndex(BrickShift.PartSpec.Catalog, p => p.AxleTuning.Class == BrickShift.DriveClass.Drift &&
+                p.Bounds.size.x > 3 * BrickShift.PartSpec.Stud && p.Bounds.size.z < 1.1f * BrickShift.PartSpec.Stud);
+            if (drift >= 0)
+            {
+                var driftCar = Build(2.5f, (BrickShift.PartKind)drift, BrickShift.PartKind.Wheel, "drift");
+                Test("Drift", driftCar, road, 0, 0, "split");
+                Test("Drift", driftCar, road, 1.7f, 1, "flick");
+            }
+            int fourPins = System.Array.FindIndex(BrickShift.PartSpec.Catalog, p =>
+                p.AxleTuning.Class == BrickShift.DriveClass.Drift &&
+                System.Linq.Enumerable.Count(p.Mounts, m => m.Kind == BrickShift.MountKind.AxlePin) == 4);
+            if (fourPins >= 0)
+            {
+                var car = new BrickShift.VehicleAssembly();
+                var holder = car.NewPart((BrickShift.PartKind)fourPins);
+                if (!car.Place(holder)) throw new System.Exception("Four-pin base rejected");
+                for (int i = 0; i < holder.Spec.Mounts.Count; i++)
+                {
+                    var pin = holder.WorldMount(i);
+                    if (pin.Kind != BrickShift.MountKind.AxlePin) continue;
+                    bool placed = false;
+                    foreach (var wheel in car.SnapsAt(car.NewPart(BrickShift.PartKind.MicroSlick), 0, holder.Id, i, pin))
+                        if (car.Place(wheel)) { placed = true; break; }
+                    if (!placed) throw new System.Exception("Four-pin wheel rejected");
+                }
+                Test("Four-pin", car, road, 0, .35f, "power turn");
+            }
+            Test("Balloon", Build(3.5f, BrickShift.PartKind.Axle, BrickShift.PartKind.BalloonWheel, "low"),
+                road, 1.3f, 0, "bumps");
+            foreach (var tire in new[] {BrickShift.PartKind.LargeWagonWheel, BrickShift.PartKind.SlickWheel, BrickShift.PartKind.GravelWheel})
+                Test(tire.ToString(), Build(2.5f, BrickShift.PartKind.Axle, tire, "test"), road, 1.3f, 1, "coast");
             foreach (float v in new[] {.35f, 1.7f})
             foreach (float steer in new[] {.25f, -.25f, 1f})
                 Test("Starter", starter, road, v, steer, "coast");
@@ -51,10 +99,6 @@ try
             Test("Starter", starter, road, 1.3f, 0, "bumps");
             foreach (var ground in new[] {road, BrickShift.TrackSurface.Grass, BrickShift.TrackSurface.Glass})
                 Test("Starter", starter, ground, 1.3f, .35f, "power turn");
-            assist.SetValue(settings, false);
-            foreach (var ground in new[] {BrickShift.TrackSurface.Grass, BrickShift.TrackSurface.Glass})
-                Test("Starter unassisted", starter, ground, 1.3f, .35f, "power turn");
-            assist.SetValue(settings, true);
             foreach (var layout in new[] {"six", "low", "high", "narrow", "long", "three", "small", "offroad"})
             {
                 var car = Build(layout is "long" or "offroad" or "six" ? 3.5f : 2.5f,
@@ -120,7 +164,6 @@ try
 }
 finally
 {
-    assist.SetValue(settings, savedAssist);
     UnityEngine.Physics.improvedPatchFriction = savedPatch;
     UnityEngine.Physics.gravity = savedGravity;
     UnityEngine.Time.fixedDeltaTime = savedDt;
@@ -140,11 +183,13 @@ BrickShift.VehicleAssembly Build(float halfBase, BrickShift.PartKind axle, Brick
         Put(axle, 0, -1, z);
         var axleSpec = BrickShift.PartSpec.Catalog[(int)axle];
         var tireSpec = BrickShift.PartSpec.Catalog[(int)tire];
-        float wheelX = (axleSpec.Bounds.extents.x + BrickShift.PartSpec.PinReach + tireSpec.TireWidth / 2 - .05f) / BrickShift.PartSpec.Stud;
+        var pin = System.Linq.Enumerable.First(axleSpec.Mounts, m => m.Kind == BrickShift.MountKind.AxlePin && m.Normal.x > 0);
+        float wheelX = (pin.Position.x + tireSpec.TireWidth / 2 - .05f) / BrickShift.PartSpec.Stud;
+        float wheelY = -1 + pin.Position.y / BrickShift.PartSpec.Plate;
         var role = side > 0 ? BrickShift.WheelRole.Steering :
             side == 0 ? BrickShift.WheelRole.Free : BrickShift.WheelRole.Driven;
-        Put(tire, -wheelX, -1, z, role);
-        if (weights != "three" || side < 0) Put(tire, wheelX, -1, z, role);
+        Put(tire, -wheelX, wheelY, z, role);
+        if (weights != "three" || side < 0) Put(tire, wheelX, wheelY, z, role);
     }
     for (int layer = 0; layer < layers; layer++)
     foreach (int side in new[] {-1, 1})
@@ -176,6 +221,16 @@ void Test(string name, BrickShift.VehicleAssembly car, BrickShift.TrackSurface s
         lane.transform.position = origin + UnityEngine.Vector3.down;
         var collider = lane.AddComponent<UnityEngine.BoxCollider>();
         collider.size = new UnityEngine.Vector3(1000, 2, 1000);
+        if (mode == "split")
+        {
+            collider.center = UnityEngine.Vector3.left * 500;
+            var right = new UnityEngine.GameObject("Glass");
+            right.transform.SetParent(lane.transform, false);
+            right.transform.localPosition = UnityEngine.Vector3.right * 500;
+            var ice = right.AddComponent<UnityEngine.BoxCollider>();
+            ice.size = collider.size;
+            artType.GetMethod("Ground", flags).Invoke(art, new object[] {ice, BrickShift.TrackSurface.Glass});
+        }
         artType.GetMethod("Ground", flags).Invoke(art, new object[] {collider, surface});
         if (mode == "bumps")
             for (int k = 1; k <= 3; k++)
@@ -195,12 +250,17 @@ void Test(string name, BrickShift.VehicleAssembly car, BrickShift.TrackSurface s
         });
         var resolve = (System.Action)System.Delegate.CreateDelegate(typeof(System.Action), vehicle, type.GetMethod("ResolvePendingImpacts", flags));
         var all = root.GetComponentsInChildren<UnityEngine.Rigidbody>();
+        var pivots = root.GetComponentsInChildren<UnityEngine.ConfigurableJoint>();
+        var elapsed = new System.Diagnostics.Stopwatch();
+        int steps = 0;
         var wheels = root.GetComponentsInChildren<BrickShift.TireContact>();
+        var squash = typeof(BrickShift.TireContact).GetProperty("CompressionMm", flags);
         var wheelBodies = System.Array.ConvertAll(wheels, w => w.GetComponent<UnityEngine.Rigidbody>());
         var wheelParts = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Where(car.Parts, p => p.IsWheel));
         UnityEngine.Physics.SyncTransforms();
         for (int i = 0; i < 50; i++) Step(0, 0, false, false);
         var body = vehicle.Body;
+        var neutral = System.Array.ConvertAll(pivots, p => UnityEngine.Quaternion.Inverse(body.rotation) * p.transform.rotation);
         var initialForward = Flat(body.rotation * UnityEngine.Vector3.forward).normalized;
         float centerHeight = 0;
         foreach (var rb in all) centerHeight += (rb.worldCenterOfMass.y - origin.y) * rb.mass * 1000 / scale;
@@ -234,6 +294,8 @@ void Test(string name, BrickShift.VehicleAssembly car, BrickShift.TrackSurface s
                 rb.angularVelocity = axis * (initialSpeed * scale / wheelParts[w].Spec.Radius);
             }
         }
+        if (mode == "launch")
+            for (int i = 0; i < 140; i++) Step(0, steering, false, false);
         var startPosition = body.position;
         if (mode == "jump")
             foreach (var rb in all) rb.linearVelocity += UnityEngine.Vector3.up * scale;
@@ -251,8 +313,9 @@ void Test(string name, BrickShift.VehicleAssembly car, BrickShift.TrackSurface s
         {
             float t = i * dt;
             float priorSpeed = Flat(body.linearVelocity).magnitude / scale;
-            Step(mode is "power" or "power turn" ? 1 : mode == "jump" && t > .04f ? -1 : 0,
-                steering, mode is "brake" or "reverse brake", mode == "hand");
+            Step(mode is "power" or "power turn" or "split" or "launch" ? 1 : mode == "jump" && t > .04f ? -1 : 0,
+                mode == "flick" && t > .4f ? -steering : steering,
+                mode is "brake" or "reverse brake", mode == "hand" || (mode == "flick" && t < .15f));
             var velocity = Flat(body.linearVelocity);
             float current = velocity.magnitude / scale;
             var forward = Flat(body.rotation * UnityEngine.Vector3.forward).normalized;
@@ -283,22 +346,31 @@ void Test(string name, BrickShift.VehicleAssembly car, BrickShift.TrackSurface s
                     float spin = UnityEngine.Vector3.Dot(rb.angularVelocity, rb.rotation * UnityEngine.Vector3.right);
                     treadSpeeds[wheel] = R(spin * wheelParts[wheel].Spec.Radius / scale);
                 }
-                snapshots.Add(new { t = R(t), v = R(current), yaw = R(yaw), heading = R(heading), meters = R(path),
+                var angles = new float[pivots.Length];
+                for (int j = 0; j < pivots.Length; j++)
+                    angles[j] = R(UnityEngine.Mathf.DeltaAngle(0, (UnityEngine.Quaternion.Inverse(body.rotation) *
+                        pivots[j].GetComponent<UnityEngine.Rigidbody>().rotation * UnityEngine.Quaternion.Inverse(neutral[j])).eulerAngles.y));
+                var compression = System.Array.ConvertAll(wheels, w => R((float)squash.GetValue(w)));
+                snapshots.Add(new { compression, angles, t = R(t), v = R(current), yaw = R(yaw), heading = R(heading), meters = R(path),
                     radius = System.Math.Abs(heading) > 2 ? (float?)R(path / System.Math.Abs(heading * UnityEngine.Mathf.Deg2Rad)) : null,
                     treadSpeeds });
             }
         }
         result.Add(new { improvedPatch = UnityEngine.Physics.improvedPatchFriction, name, surface = surface.ToString(), speed, actualSpeed = R(actualSpeed), steering, mode, lead, driveUp, grams = R(car.Mass), mmBase = R(mmBase),
             mmTrack = R(mmTrack), centerHeight = R(centerHeight), comZ = R(car.CenterOfMass.z * 1000 / scale),
+            stepUs = R((float)(elapsed.Elapsed.TotalMilliseconds * 1000 / steps)),
             wheels = wheels.Length, startContacts, minGrounded, endContacts = vehicle.GroundedWheels,
             peakSpeed = R(peakSpeed), peakLoss = R(peakLoss), path = R(path),
             maxTilt = R(maxTilt), maxYawSlip = R(maxYawSlip), stop, turn90, turn180, snapshots });
 
         void Step(float drive, float steer, bool brake, bool hand)
         {
+            elapsed.Start();
             resolve();
             vehicle.ApplyInput(drive, steer, brake, hand);
             scenePhysics.Simulate(dt);
+            elapsed.Stop();
+            steps++;
         }
     }
     finally

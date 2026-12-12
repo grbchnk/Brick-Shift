@@ -35,8 +35,12 @@ namespace BrickShift
         internal float RollingSpeed { get; private set; }
         internal float SurfaceRoughness { get; private set; }
 
-        readonly struct TireData
+        TireData published;
+        internal float CompressionMm => published?.CompressionMm ?? 0;
+
+        sealed class TireData
         {
+            public volatile float CompressionMm;
             public readonly TireProfile Profile;
             public readonly float Radius;
             public readonly Vector2 Tread;
@@ -85,7 +89,7 @@ namespace BrickShift
         {
             if (tire == null) return;
             tireId = tire.GetEntityId();
-            Tires[tireId.Value] = new TireData(profile, radius, tread, tire.attachedRigidbody.centerOfMass, contactShear);
+            Tires[tireId.Value] = published = new TireData(profile, radius, tread, tire.attachedRigidbody.centerOfMass, contactShear);
             tire.hasModifiableContacts = true;
         }
 
@@ -93,6 +97,7 @@ namespace BrickShift
         {
             if (tireId is EntityId id) Tires.TryRemove(id, out _);
             tireId = null;
+            published = null;
             if (tire != null) tire.hasModifiableContacts = false;
             contacts.Clear();
             contactShear.Clear();
@@ -128,10 +133,11 @@ namespace BrickShift
                 }
                 TireProfile tuning = tire.Profile;
                 TrackSurface surface = road.Surface;
-                ContactTraction traction = tuning.TractionOn(surface);
+                float squash = tire.CompressionMm;
+                ContactTraction traction = tuning.TractionOn(surface, squash);
                 tire.ContactShear.TryGetValue(ground, out float shear);
                 GripCoefficients(tuning, surface, traction, shear, gripScale, out float peak, out float sliding, out float lateralScale);
-                float transition = slipTransition;
+                float transition = slipTransition * SlipWidth(tuning, squash);
                 Vector3 translation = first ? pair.bodyVelocity - pair.otherBodyVelocity :
                     pair.otherBodyVelocity - pair.bodyVelocity;
                 Vector3 tireAngular = first ? pair.bodyAngularVelocity : pair.otherBodyAngularVelocity;
@@ -159,7 +165,11 @@ namespace BrickShift
                         Mathf.Abs(Vector3.Dot(normal, flat.Up)) > .98f &&
                         flat.TryGetRollingPoint(point, hub, axis, radial, tire.Radius, tire.Tread, out Vector3 rollingPoint))
                     {
-                        point = rollingPoint;
+                        // Retreat the running surface on supported plane interiors only.
+                        // Leave edges, sidewalls and continuous collision sweeps intact.
+                        float retreat = squash * PartSpec.Millimeter;
+                        point = rollingPoint + radial * retreat;
+                        if (retreat > 0) pair.SetSeparation(i, pair.GetSeparation(i) + retreat);
                         pair.SetPoint(i, point);
                     }
                     Vector3 rotation = Vector3.Cross(tireAngular, point - tireCenter) -
@@ -172,6 +182,10 @@ namespace BrickShift
                 }
             }
         }
+
+        // More tread in contact spreads the transition from adhesion to sliding.
+        static float SlipWidth(TireProfile tire, float squash) => tire.MaxSquashMm > 0
+            ? .9f + .4f * squash / tire.MaxSquashMm : 1;
 
         static void GripCoefficients(TireProfile tuning, TrackSurface surface, ContactTraction traction,
             float shear, float gripScale, out float peak, out float sliding, out float lateralScale)
@@ -279,7 +293,7 @@ namespace BrickShift
             var surface = hit.collider.GetComponent<TrackSurfaceTag>();
             TrackSurface track = surface == null ? TrackSurface.Asphalt : surface.Surface;
             EntityId groundId = hit.collider.GetEntityId();
-            ContactTraction traction = profile.TractionOn(track);
+            ContactTraction traction = profile.TractionOn(track, CompressionMm);
             float peak = 0, sliding = 0, lateralScale = 1;
             if (pneumaticTrail > 0)
             {
@@ -312,7 +326,7 @@ namespace BrickShift
                 float axial = Vector3.Dot(normal, axis);
                 float radial = Mathf.Sqrt(Mathf.Max(0, 1 - axial * axial));
                 float load = Mathf.Abs(Vector3.Dot(contact.impulse, normal)) * radial;
-                rollingImpulse += load * loss * radius;
+                rollingImpulse += load * loss * (radius - CompressionMm * PartSpec.Millimeter);
                 if (load <= 0 || radial < .1f) continue;
 
                 Vector3 relativeVelocity = wheel.GetPointVelocity(contact.point);
@@ -329,7 +343,7 @@ namespace BrickShift
                 drivingAudioImpulse += new Vector3(Mathf.Abs(sideSlip), Mathf.Abs(alongSpeed), roughness) * load;
                 if (pneumaticTrail > 0)
                 {
-                    float grip = ContactGrip(axis, normal, travelVelocity, treadVelocity, peak, sliding, slipTransition, lateralScale);
+                    float grip = ContactGrip(axis, normal, travelVelocity, treadVelocity, peak, sliding, slipTransition * SlipWidth(profile, CompressionMm), lateralScale);
                     AccumulateAligningImpulse(load * grip, forward, across, alongSpeed, forwardSlip, sideSlip);
                 }
                 if (surface == null) continue;
@@ -360,7 +374,8 @@ namespace BrickShift
             float rollSpeed = Mathf.Abs(alongSpeed);
             float rolling = rollSpeed / (rollSpeed + .55f * PartSpec.UnitsPerMeter);
             float slipAngle = Mathf.Atan2(Mathf.Abs(sideSlip), rollSpeed);
-            float trail = pneumaticTrail * rolling *
+            float patch = profile.MaxSquashMm > 0 ? .7f + .6f * Mathf.Sqrt(CompressionMm / profile.MaxSquashMm) : 0;
+            float trail = pneumaticTrail * patch * rolling *
                 (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.12f, .52f, slipAngle)));
             float slipAtPeak = .06f * Mathf.Max(rollSpeed, .12f * PartSpec.UnitsPerMeter);
             float lateralShare = sideSlip / Mathf.Sqrt(sideSlip * sideSlip + forwardSlip * forwardSlip + slipAtPeak * slipAtPeak);
@@ -386,6 +401,13 @@ namespace BrickShift
             }
         }
 
+        internal static float InverseSpinInertia(Rigidbody wheel)
+        {
+            Vector3 axis = Quaternion.Inverse(wheel.inertiaTensorRotation) * Vector3.right;
+            Vector3 moments = wheel.inertiaTensor;
+            return axis.x * axis.x / moments.x + axis.y * axis.y / moments.y + axis.z * axis.z / moments.z;
+        }
+
         internal void ApplyRollingResistance(Rigidbody wheel, float dt)
         {
             float impulse = rollingImpulse;
@@ -396,6 +418,15 @@ namespace BrickShift
             LateralSlip = audioMotion.x;
             RollingSpeed = audioMotion.y;
             SurfaceRoughness = audioMotion.z;
+            if (profile.StiffnessNPerMm > 0 && published != null)
+            {
+                // Impulse -> normalized newtons. A bounded first-order response prevents
+                // an impact from instantly changing the contact radius by a whole sidewall.
+                float load = Touching ? supportedImpulse / (dt * PartSpec.UnitsPerMeter * SimulationScale.Active.MassFactor) : 0;
+                float target = Mathf.Min(profile.MaxSquashMm, load / profile.StiffnessNPerMm);
+                float blend = dt / (dt + .001f * profile.RelaxationMs);
+                published.CompressionMm += blend * (target - published.CompressionMm);
+            }
             supportedImpulse = 0;
             longitudinalSlipImpulse = 0;
             drivingAudioImpulse = Vector3.zero;
@@ -404,18 +435,14 @@ namespace BrickShift
                 // Relax the tread response over a few steps so the tire and
                 // the joint do not correct the same contact in a single spike.
                 aligningTorque = Touching
-                    ? Vector3.Lerp(aligningTorque, aligningImpulse / dt, 1 - Mathf.Exp(-dt / .02f))
+                    ? Vector3.Lerp(aligningTorque, aligningImpulse / dt, dt / (dt + .001f * profile.RelaxationMs))
                     : Vector3.zero;
                 if (aligningTorque.sqrMagnitude > 1e-8f) wheel.AddTorque(aligningTorque);
             }
             aligningImpulse = Vector3.zero;
             if (impulse <= 0 || !Touching) return;
             Vector3 axis = wheel.rotation * Vector3.right;
-            Quaternion inertiaFrame = wheel.rotation * wheel.inertiaTensorRotation;
-            Vector3 principal = Quaternion.Inverse(inertiaFrame) * axis;
-            Vector3 inertia = wheel.inertiaTensor;
-            float inverseInertia = principal.x * principal.x / inertia.x +
-                principal.y * principal.y / inertia.y + principal.z * principal.z / inertia.z;
+            float inverseInertia = InverseSpinInertia(wheel);
             float spin = Vector3.Dot(wheel.angularVelocity, axis);
             // Rolling resistance dissipates energy and cannot reverse the wheel.
             float stoppingImpulse = Mathf.Abs(spin) / inverseInertia;

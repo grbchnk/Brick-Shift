@@ -58,7 +58,7 @@ namespace BrickShift
         sealed class PartStats
         {
             internal const float Width = 326;
-            internal const float Height = 234;
+            internal const float Height = 302;
             const float CompactWidth = 310;
             const float Padding = 10;
             const float IconSize = 16;
@@ -70,6 +70,9 @@ namespace BrickShift
             static readonly float maxPower = axleParts.Max(p => p.AxleTuning.PeakPower);
             static readonly float maxBrake = axleParts.Max(p => p.AxleTuning.BrakeTorque);
             static readonly float maxSteering = axleParts.Max(p => p.AxleTuning.SteeringDegrees);
+            static readonly float maxLock = axleParts.Max(p => p.AxleTuning.DifferentialLockTorque);
+            static readonly float maxStiffness = PartSpec.Catalog.Max(p => p.TireTuning.StiffnessNPerMm);
+            static readonly float maxSquash = PartSpec.Catalog.Max(p => p.TireTuning.MaxSquashMm);
             static readonly float maxRpm = axleParts.Max(p => p.AxleTuning.FreeSpinRpm);
             static readonly Color GripColor = new(.17f, .52f, .41f);
             static readonly Color DriveColor = new(.73f, .35f, .11f);
@@ -87,12 +90,15 @@ namespace BrickShift
             {
                 this.compact = compact;
                 barWidth = compact ? 68 : 94;
-                rows = new (RectTransform, Text, Text, RectTransform)[compact ? 6 : 7];
+                rows = new (RectTransform, Text, Text, RectTransform)[compact ? 10 : 11];
                 root = MakeRect(parent, "Part comparison", TopLeft, 0, 0, Width, Height);
                 title = hud.Label(root, "", TopLeft, 13, -8, 300, 23, 17, WorkshopPalette.Ink, TextAnchor.MiddleLeft, true);
                 sizeText = hud.Label(root, "", TopLeft, 13, -31, 300, 17, 13, WorkshopPalette.Muted, TextAnchor.MiddleLeft);
                 idText = hud.Label(root, "", TopLeft, 13, -48, 300, 17, 13, WorkshopPalette.Muted, TextAnchor.MiddleLeft);
                 detailText = hud.Label(root, "", TopLeft, 13, -65, 300, 17, 13, WorkshopPalette.Muted, TextAnchor.MiddleLeft);
+                idText.resizeTextForBestFit = true;
+                idText.resizeTextMinSize = 10;
+                idText.resizeTextMaxSize = 13;
                 if (compact)
                 {
                     massIcon = MakeRect(root, "Mass icon", TopLeft, 0, 0, IconSize, IconSize);
@@ -129,16 +135,23 @@ namespace BrickShift
                 title.text = PartDisplayName(part);
                 int pinCount = part.Mounts.Count(mount => mount.Kind == MountKind.AxlePin);
                 bool axlePart = part.Shape == PartShape.Axle;
-                string type = axlePart ? AxleProfile.ClassName(part.AxleTuning.Class) :
+                TireProfile tire = part.TireTuning;
+                AxleProfile axle = part.AxleTuning;
+                bool coupled = pinCount >= 2 && axle.DifferentialLockTorque > 0;
+                string type = axlePart ? axle.Torque <= 0 ? "Свободное качение" :
+                    pinCount < 2 ? "Прямой привод · один выход" :
+                    coupled ? (pinCount > 2 ? "Самоблокировка по парам · общий мотор" : "Самоблокирующийся дифференциал") : "Открытый дифференциал" :
                     part.Shape != PartShape.Tire ? "" :
-                    part.TireTuning.Material == WheelMaterial.HardPlastic ? "Пластик · сцепление μ" : "Резина · сцепление μ";
+                    tire.Material == WheelMaterial.HardPlastic ? "Пластик · без деформации" :
+                    $"{tire.Casing} резина · оценка при 1×";
                 SimulationScale scale = new(GamePreferences.Current.ModelSize);
                 string size = scale.Size > 1 && part.Shape == PartShape.Tire
                     ? $"Ø{part.Radius * 2 / scale.WorldUnitsPerMeter:0.##} × {part.TireWidth / scale.WorldUnitsPerMeter:0.##} м"
                     : PartDisplaySize(part);
                 sizeText.text = $"Размер {size}";
                 idText.text = PartDisplayId(part, kind);
-                detailText.text = detail.Length > 0 ? detail : type;
+                detailText.text = type;
+                if (!compact && detail.Length > 0) idText.text += " · " + detail;
                 if (compact)
                 {
                     Vector3 sizeMm = part.Bounds.size / PartSpec.Millimeter;
@@ -147,9 +160,9 @@ namespace BrickShift
                 }
                 for (int i = 0; i < rows.Length; i++)
                     rows[i].Root.gameObject.SetActive(false);
-                if (axlePart && pinCount > 0)
+                int next = 0;
+                if (axlePart && pinCount > 0 && !part.IsPassiveHolder)
                 {
-                    AxleProfile axle = part.AxleTuning;
                     Meter(0, "Мощность", axle.PeakPower, maxPower,
                         FormatOutput(axle.PeakPower * scale.TorqueFactor / scale.TimeFactor, "мВт", "Вт", "кВт"), DriveColor);
                     Meter(1, "Момент на оси", axle.Torque, maxTorque,
@@ -158,8 +171,19 @@ namespace BrickShift
                         FormatOutput(axle.BrakeTorque * .5f * scale.TorqueFactor, "мН·м", "Н·м", "кН·м"), DriveColor);
                     Meter(3, "Угол руля", axle.SteeringDegrees, maxSteering, $"{axle.SteeringDegrees:0}°", StructureColor);
                     if (axle.FreeSpinRpm > 0)
-                        Meter(4, "Обороты без нагрузки", axle.FreeSpinRpm, maxRpm,
+                        Meter(4, "Холостой ход", axle.FreeSpinRpm, maxRpm,
                             $"{axle.FreeSpinRpm / scale.TimeFactor:0} об/мин", DriveColor);
+                    next = axle.FreeSpinRpm > 0 ? 5 : 4;
+                    if (coupled)
+                    {
+                        Meter(next++, "Блокировка", axle.DifferentialLockTorque, maxLock,
+                            FormatOutput(axle.DifferentialLockTorque * scale.TorqueFactor, "мН·м", "Н·м", "кН·м"), DriveColor);
+                        Meter(next++, "Порог блокировки", axle.LockSpeed, 120,
+                            $"{axle.LockSpeed * 30 / Mathf.PI / scale.TimeFactor:0} об/мин", DriveColor);
+                    }
+                    if (axle.SteeringDegrees > 0)
+                        Meter(next++, "Момент руля", GamePreferences.Current.MaxSteeringTorque, 6,
+                            FormatOutput(GamePreferences.Current.MaxSteeringTorque * scale.TorqueFactor, "мН·м", "Н·м", "кН·м"), StructureColor);
                 }
                 else if (part.Shape == PartShape.Tire)
                 {
@@ -169,19 +193,42 @@ namespace BrickShift
                     Grip(3, "Стекло", TrackSurface.Glass);
                     Grip(4, "Пластик", TrackSurface.Plastic);
                     Grip(5, "Трава", TrackSurface.Grass);
+                    next = 6;
+                    Meter(next++, "Скольж. асфальт", tire.SlidingGrip, 1, $"{tire.SlidingGrip * 100:0}%", GripColor);
+                    if (tire.StiffnessNPerMm > 0)
+                    {
+                        Meter(next++, "Жёсткость", tire.StiffnessNPerMm, maxStiffness,
+                            $"{tire.StiffnessNPerMm:0.##} Н/мм", StructureColor);
+                        Meter(next++, "Предел сжатия", tire.MaxSquashMm, maxSquash, $"{tire.MaxSquashMm:0.##} мм", StructureColor);
+                        Meter(next++, "Время отклика", tire.RelaxationMs, 35, $"{tire.RelaxationMs:0} мс", StructureColor);
+                    }
                 }
                 bool estimated = part.MassSource == "estimate";
                 string massValue = FormatMass(scale.Kilograms(part.Mass));
                 if (compact)
                     LayoutCompact(estimated ? $"≈ {massValue}" : massValue);
                 else
-                    Meter(part.Shape == PartShape.Tire ? 6 : part.AxleTuning.FreeSpinRpm > 0 ? 5 : 4, estimated ? "Масса (оценка)" : "Масса",
+                {
+                    float extra = Mathf.Max(0, Mathf.Ceil(title.preferredHeight) - 23);
+                    title.rectTransform.sizeDelta = new Vector2(300, 23 + extra);
+                    sizeText.rectTransform.anchoredPosition = new Vector2(13, -31 - extra);
+                    idText.rectTransform.anchoredPosition = new Vector2(13, -48 - extra);
+                    detailText.rectTransform.anchoredPosition = new Vector2(13, -65 - extra);
+                    for (int i = 0; i <= next; i++)
+                        rows[i].Root.anchoredPosition = new Vector2(13, -85 - extra - i * 19);
+                    float height = 98 + extra + 19 * (next + 1);
+                    root.sizeDelta = new Vector2(Width, height);
+                    var panel = (RectTransform)root.parent;
+                    panel.sizeDelta = root.sizeDelta;
+                    panel.anchoredPosition = new Vector2(panel.anchoredPosition.x, height + 42);
+                    Meter(next, estimated ? "Масса (оценка)" : "Масса",
                         part.Mass, maxMass, massValue, StructureColor);
+                }
 
                 void Grip(int row, string label, TrackSurface surface)
                 {
                     float value = part.TireTuning.Grip(surface);
-                    Meter(row, label, value, maxGrip, $"{value:0.00}", GripColor);
+                    Meter(row, label + " · μ", value, maxGrip, $"{value:0.00}", GripColor);
                 }
             }
 

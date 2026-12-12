@@ -87,6 +87,7 @@ namespace BrickShift
             DriveClass.Street => Hex(0x3260a4),
             DriveClass.Race => Hex(0xb34736),
             DriveClass.Crawler => Hex(0xcc831e),
+            DriveClass.Drift => Hex(0xa73576),
             DriveClass.Extreme => Hex(0x8651b2),
             _ => Hex(0x7d838a)
         };

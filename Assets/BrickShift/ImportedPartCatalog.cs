@@ -67,7 +67,7 @@ namespace BrickShift
         {
             var specs = new List<PartSpec>(builtins);
             ArticulatedSpec.AppendTo(specs);
-            PartSpec.AppendExtremeAxles(specs);
+            PartSpec.AppendExtraParts(specs);
             TextAsset mapping = Resources.Load<TextAsset>(ResourceRoot + "Builtins");
             if (mapping != null)
             {

@@ -38,7 +38,6 @@ namespace BrickShift
         public bool ProgressiveKeyboard = true;
         public float SteeringRate = 145;
         public float MaxSteeringTorque = 2;
-        public bool SpinRecoveryAssist = true;
         public float RollingResistance = .5f;
         public float TireGrip = 1;
         public float TireLateralGrip = 1;
