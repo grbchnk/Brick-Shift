@@ -85,6 +85,7 @@ namespace BrickShift
             public AxleProfile Tuning;
             public Collider Collider;
             public float ServiceBrakeScale = 1;
+            public float ReverseBrakeScale = 1;
         }
 
         internal void Assemble(VehicleAssembly assembly, WorkshopArt art, bool controlled = true,
@@ -371,7 +372,17 @@ namespace BrickShift
             // The rack starts moving gently, then reaches its configured travel
             // rate as the actuator builds effort. Centering can travel at full rate.
             float travelRate = SteeringInput == 0 ? 1 : Mathf.Lerp(InitialSteeringTravelRate, 1, steeringEffort);
-            UpdateSteeringTurn(SteeringInput * SteeringLimit(Mathf.Sign(SteeringInput)),
+            float forwardSpeed = Vector3.Dot(velocity, Body.rotation * Vector3.forward);
+            // A small rack movement requests lateral acceleration v² / R.
+            // Ease fine corrections at speed, keeping full lock and the original actuator.
+            float limit = SteeringLimit(Mathf.Sign(SteeringInput));
+            if (!parallelSteering && !handbrake && gravity.sqrMagnitude > 0)
+            {
+                float demand = forwardSpeed * forwardSpeed * limit / gravity.magnitude;
+                float precision = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.6f, 2.5f, demand));
+                SteeringInput *= 1 - .32f * precision * (1 - Mathf.Abs(SteeringInput));
+            }
+            UpdateSteeringTurn(SteeringInput * limit,
                 settings.SteeringRate * travelRate * Time.fixedDeltaTime);
             float torqueUnits = TorqueUnitsPerMilliNewtonMeter * SimulationScale.Active.MassFactor;
             float steeringTorque = settings.MaxSteeringTorque * torqueUnits * effort;
@@ -379,9 +390,13 @@ namespace BrickShift
             // Only a pedal reversal can request a direction change. The chassis
             // can yaw past its velocity or roll over while the pedal stays down.
             float requestedDirection = Mathf.Abs(throttle) > .01f ? Mathf.Sign(throttle) : 0;
-            float opposingBrake = requestedDirection * driveDirection < 0 && roadSpeed > ShiftSpeed &&
-                GroundedWheels > 0 ? Mathf.Abs(throttle) : 0;
+            // A jump or a momentary loss of support must not shift into reverse.
+            float opposingBrake = requestedDirection * driveDirection < 0 && roadSpeed > ShiftSpeed
+                ? Mathf.Abs(throttle) : 0;
+            float reverseBias = Mathf.InverseLerp(0, ShiftSpeed, -forwardSpeed);
             float driveInput = brake || handbrake || opposingBrake > 0 ? 0 : throttle;
+            // Coast until landing. An explicit brake command still works in flight.
+            if (opposingBrake > 0 && GroundedWheels == 0) opposingBrake = 0;
             if (driveInput != 0 && requestedDirection != 0) driveDirection = requestedDirection;
             if (settings.SpinRecoveryAssist)
                 UpdateDriveRecovery(driveInput, steering, gravity);
@@ -427,10 +442,11 @@ namespace BrickShift
                 wheel.Axle.useMotor = stopping;
                 if (stopping)
                 {
+                    float bias = Mathf.Lerp(wheel.ServiceBrakeScale, wheel.ReverseBrakeScale, reverseBias);
                     wheel.Axle.motor = new JointMotor
                     {
                         force = wheel.Tuning.BrakeTorque * torqueUnits *
-                            (handbrakeActive ? 2 : (brake ? .5f : opposingBrake) * wheel.ServiceBrakeScale),
+                            (handbrakeActive ? 2 : (brake ? .5f : opposingBrake) * bias),
                         targetVelocity = 0
                     };
                 }
@@ -480,10 +496,15 @@ namespace BrickShift
             const float spinEntryYawRate = 1.8f;
             const float spinExitYawRate = .8f;
             float yawRate = Mathf.Abs(Vector3.Dot(Body.angularVelocity, gravity.normalized));
-            // Once recovery starts, keep drive torque off until yaw subsides.
-            // Even a small residual torque can sustain the slide on glass.
-            recoveringDrive = throttle != 0 && Mathf.Abs(steering) < .05f &&
-                (recoveringDrive ? yawRate > spinExitYawRate : yawRate > spinEntryYawRate && HasDrivenWheelspin(throttle));
+            // During a commanded turn yaw alone is expected. Require chassis
+            // sideslip as well as driven wheelspin before unloading the motor.
+            bool straight = Mathf.Abs(steering) < .05f;
+            Vector3 local = Quaternion.Inverse(Body.rotation) * Body.linearVelocity;
+            float sideRatio = Mathf.Abs(local.x) / Mathf.Max(.35f * PartSpec.UnitsPerMeter, Mathf.Abs(local.z));
+            bool sliding = straight || sideRatio > (recoveringDrive ? .045f : .09f);
+            recoveringDrive = throttle != 0 && sliding &&
+                (recoveringDrive ? yawRate > spinExitYawRate : yawRate > spinEntryYawRate && HasDrivenWheelspin(throttle))
+                && GroundedWheels > 0;
             driveTorqueScale = recoveringDrive ? 0 :
                 Mathf.MoveTowards(driveTorqueScale, 1, 3 * Time.fixedDeltaTime);
         }

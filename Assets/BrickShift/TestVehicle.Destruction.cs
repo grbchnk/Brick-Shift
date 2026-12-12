@@ -950,6 +950,9 @@ namespace BrickShift
                 wheel.ServiceBrakeScale = maxZ - minZ > .01f
                     ? Mathf.Lerp(.55f, 1, Mathf.InverseLerp(minZ, maxZ, wheel.Position.z))
                     : 1;
+                wheel.ReverseBrakeScale = maxZ - minZ > .01f
+                    ? Mathf.Lerp(1, .55f, Mathf.InverseLerp(minZ, maxZ, wheel.Position.z))
+                    : 1;
             }
             // Parallel steering describes a single axle or a build with every
             // wheel steered the same way. Counter-steering uses the axle spacing.
