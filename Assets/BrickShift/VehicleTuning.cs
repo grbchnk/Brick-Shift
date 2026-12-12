@@ -153,7 +153,7 @@ namespace BrickShift
     internal readonly struct ContactTraction
     {
         readonly float initialGrip, shearDistance;
-        public readonly float LateralGrip;
+        public readonly float LateralGrip, GroundDepth;
 
         internal ContactTraction(TrackSurface surface, float tireComplianceMm)
         {
@@ -169,6 +169,7 @@ namespace BrickShift
             };
             float complianceMm = tireComplianceMm + groundComplianceMm;
             LateralGrip = lateralGrip;
+            GroundDepth = groundComplianceMm * PartSpec.Millimeter;
             shearDistance = complianceMm * PartSpec.Millimeter;
             initialGrip = 2.5f / (2.5f + complianceMm);
         }
@@ -212,6 +213,8 @@ namespace BrickShift
         readonly float motorTorque, motorCurrentLimit;
         readonly bool extreme, drift;
         public readonly float BrakeTorque, BaseSpeed, FreeSpin, SteeringDegrees;
+        // Estimated mechanical loss at rated speed, in mN·m per rad/s.
+        internal float ShaftDrag => FreeSpin > 0 ? .025f * Torque / FreeSpin : 0;
         internal float FreeSpinRpm => FreeSpin * (60 / (2 * Mathf.PI));
         public float Torque => motorTorque * Mathf.Clamp01(motorCurrentLimit);
         public DriveClass Class => Torque <= 0 ? DriveClass.Passive :

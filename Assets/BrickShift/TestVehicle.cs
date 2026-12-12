@@ -432,18 +432,21 @@ namespace BrickShift
                     float brakeInput = handbrakeActive ? 1 : brake ? .55f : opposingBrake;
                     brakingSound = Mathf.Max(brakingSound, brakeInput);
                 }
-                wheel.Axle.useMotor = stopping;
-                if (stopping)
+                // Let the hinge solve dry bearing friction against its carrier. The
+                // motor's zero-speed constraint cannot drive a stationary wheel backwards.
+                float bearing = wheel.Contact.BearingImpulse / Time.fixedDeltaTime;
+                wheel.Axle.useMotor = stopping || bearing > 0;
+                if (stopping || bearing > 0)
                 {
                     float bias = Mathf.Lerp(wheel.ServiceBrakeScale, wheel.ReverseBrakeScale, reverseBias);
                     wheel.Axle.motor = new JointMotor
                     {
-                        force = wheel.Tuning.BrakeTorque * torqueUnits *
-                            (handbrakeActive ? 2 : (brake ? .5f : opposingBrake) * bias),
+                        force = bearing + (stopping ? wheel.Tuning.BrakeTorque * torqueUnits *
+                            (handbrakeActive ? 2 : (brake ? .5f : opposingBrake) * bias) : 0),
                         targetVelocity = 0
                     };
                 }
-                else if (wheel.Drive != null)
+                if (!stopping && wheel.Drive != null)
                 {
                     AxleDrive drive = wheel.Drive;
                     float coupling = CouplingTorque(wheel, torqueUnits);
@@ -515,6 +518,11 @@ namespace BrickShift
                 float remaining = Mathf.Abs(throttle * drive.Tuning.FreeSpin - drive.ShaftSpeed);
                 float perHub = remaining * drive.DrivenWheels / (drive.SumInverseInertia * Time.fixedDeltaTime * torqueUnits);
                 drive.TorquePerWheel = Mathf.Clamp(motor / drive.DrivenWheels, -perHub, perHub);
+                // Open-circuit motor + gears: viscous losses on the common input shaft.
+                // Integrate implicitly so a light or airborne wheel cannot reverse in one tick.
+                float drag = drive.Tuning.ShaftDrag / drive.DrivenWheels;
+                float response = torqueUnits * Time.fixedDeltaTime * drive.SumInverseInertia / drive.DrivenWheels;
+                drive.TorquePerWheel = (drive.TorquePerWheel - drag * drive.ShaftSpeed) / (1 + drag * response);
             }
         }
 

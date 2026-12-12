@@ -23,6 +23,8 @@ namespace BrickShift
         float radius;
         Vector2 tread;
         float rollingImpulse;
+        Vector3 terrainImpulse;
+        internal float BearingImpulse { get; private set; }
         float supportedImpulse;
         float longitudinalSlipImpulse;
         Vector3 drivingAudioImpulse;
@@ -101,7 +103,8 @@ namespace BrickShift
             if (tire != null) tire.hasModifiableContacts = false;
             contacts.Clear();
             contactShear.Clear();
-            rollingImpulse = 0;
+            rollingImpulse = BearingImpulse = 0;
+            terrainImpulse = Vector3.zero;
             supportedImpulse = 0;
             longitudinalSlipImpulse = 0;
             drivingAudioImpulse = Vector3.zero;
@@ -138,6 +141,7 @@ namespace BrickShift
                 tire.ContactShear.TryGetValue(ground, out float shear);
                 GripCoefficients(tuning, surface, traction, shear, gripScale, out float peak, out float sliding, out float lateralScale);
                 float transition = slipTransition * SlipWidth(tuning, squash);
+                float slipSpeedScale = SlipSpeedScale(tuning, surface, tire.Radius);
                 Vector3 translation = first ? pair.bodyVelocity - pair.otherBodyVelocity :
                     pair.otherBodyVelocity - pair.bodyVelocity;
                 Vector3 tireAngular = first ? pair.bodyAngularVelocity : pair.otherBodyAngularVelocity;
@@ -176,7 +180,7 @@ namespace BrickShift
                         Vector3.Cross(groundAngular, point - groundCenter);
                     Vector3 spin = Vector3.Cross(spinAngular, point - hub);
                     float grip = ContactGrip(axis, normal, translation + rotation - spin, spin, peak, sliding,
-                        transition, lateralScale);
+                        transition, lateralScale, slipSpeedScale);
                     pair.SetStaticFriction(i, grip);
                     pair.SetDynamicFriction(i, grip);
                 }
@@ -186,6 +190,12 @@ namespace BrickShift
         // More tread in contact spreads the transition from adhesion to sliding.
         static float SlipWidth(TireProfile tire, float squash) => tire.MaxSquashMm > 0
             ? .9f + .4f * squash / tire.MaxSquashMm : 1;
+
+        // On hard pavement very slow tread slip is still near breakaway friction.
+        // Estimate the characteristic speed from one radius per rubber response time.
+        // Soft terrain uses the separate shear-distance model below.
+        static float SlipSpeedScale(TireProfile tire, TrackSurface surface, float radius) =>
+            surface == TrackSurface.Asphalt && tire.RelaxationMs > 0 ? radius * 1000 / tire.RelaxationMs : 0;
 
         static void GripCoefficients(TireProfile tuning, TrackSurface surface, ContactTraction traction,
             float shear, float gripScale, out float peak, out float sliding, out float lateralScale)
@@ -200,7 +210,7 @@ namespace BrickShift
         }
 
         static float ContactGrip(Vector3 axis, Vector3 normal, Vector3 travelVelocity, Vector3 spinVelocity,
-            float peak, float sliding, float transition, float lateralScale)
+            float peak, float sliding, float transition, float lateralScale, float slipSpeedScale)
         {
             const float minSpeed = .12f * PartSpec.UnitsPerMeter;
             Vector3 slip = travelVelocity + spinVelocity;
@@ -226,6 +236,12 @@ namespace BrickShift
             float forwardBlend = Mathf.Max(0, forwardRatio - .08f) / (.27f * transition);
             float sideBlend = Mathf.Max(0, sideRatio - .10f) / (.40f * transition);
             float blend = Mathf.SmoothStep(0, 1, Mathf.Sqrt(forwardBlend * forwardBlend + sideBlend * sideBlend));
+            float slipSquared = forwardSlip * forwardSlip + sideSlip * sideSlip;
+            if (slipSpeedScale > 0 && blend > 0)
+            {
+                float slidingSpeed = Mathf.Sqrt(slipSquared);
+                blend *= slidingSpeed / (slidingSpeed + slipSpeedScale);
+            }
             float availableGrip = Mathf.Lerp(peak, sliding, blend);
             if (availableGrip <= 0) return 0;
             float forwardGrip = availableGrip;
@@ -234,7 +250,6 @@ namespace BrickShift
 
             // The solver takes one coefficient. Use the radius of the friction
             // ellipse in the instantaneous slip direction to keep a shared limit.
-            float slipSquared = forwardSlip * forwardSlip + sideSlip * sideSlip;
             if (slipSquared == 0) return Mathf.Min(forwardGrip, sideGrip);
             float alongWeight = forwardSlip == 0 ? 0 : forwardSlip / forwardGrip;
             float acrossWeight = sideSlip == 0 ? 0 : sideSlip / sideGrip;
@@ -295,11 +310,9 @@ namespace BrickShift
             EntityId groundId = hit.collider.GetEntityId();
             ContactTraction traction = profile.TractionOn(track, CompressionMm);
             float peak = 0, sliding = 0, lateralScale = 1;
+            contactShear.TryGetValue(groundId, out float shear);
             if (pneumaticTrail > 0)
-            {
-                contactShear.TryGetValue(groundId, out float shear);
                 GripCoefficients(profile, track, traction, shear, tireGrip, out peak, out sliding, out lateralScale);
-            }
             float roughness = track switch
             {
                 TrackSurface.Dirt or TrackSurface.Sand => 1,
@@ -307,11 +320,19 @@ namespace BrickShift
                 TrackSurface.Glass or TrackSurface.Plastic => 0,
                 _ => .3f
             };
-            float loss = profile.RollingResistance(track) * GamePreferences.Current.RollingResistance;
+            float resistance = GamePreferences.Current.RollingResistance;
+            float loss = profile.RollingResistance(track) * resistance;
             float support = 0;
             Vector3 up = Physics.gravity.sqrMagnitude > 0 ? -Physics.gravity.normalized : Vector3.up;
             Rigidbody wheel = tire.attachedRigidbody;
             Rigidbody ground = hit.rigidbody;
+            // Sinkage resists translation across a deformable bed, even with locked
+            // wheels. Keep tire hysteresis as a rolling moment, without counting it twice.
+            float soil = ground == null ? Mathf.Max(0, loss - profile.RollingLoss * resistance) : 0;
+            loss -= soil;
+            // Sidewall ploughing is distinct from tread friction. As the bed shears,
+            // estimate the immersed fraction from its deformation depth and wheel radius.
+            float ploughing = Mathf.Min(traction.GroundDepth / radius, 1) * shear;
             Vector3 axis = wheel.rotation * Vector3.right;
             Vector3 spin = axis * Vector3.Dot(wheel.angularVelocity, axis);
             float normalImpulse = 0, slipSpeed = 0, roadSpeed = 0;
@@ -340,10 +361,17 @@ namespace BrickShift
                 Vector3 across = (axis - axial * normal) / radial;
                 float alongSpeed = Vector3.Dot(travelVelocity, forward);
                 float sideSlip = Vector3.Dot(travelVelocity, across);
+                if (soil > 0)
+                {
+                    Vector3 motion = forward * alongSpeed + across * sideSlip;
+                    float speed = Mathf.Max(motion.magnitude, .05f * PartSpec.UnitsPerMeter);
+                    terrainImpulse -= (motion * soil + across * (sideSlip * ploughing)) * (load / speed);
+                }
                 drivingAudioImpulse += new Vector3(Mathf.Abs(sideSlip), Mathf.Abs(alongSpeed), roughness) * load;
                 if (pneumaticTrail > 0)
                 {
-                    float grip = ContactGrip(axis, normal, travelVelocity, treadVelocity, peak, sliding, slipTransition * SlipWidth(profile, CompressionMm), lateralScale);
+                    float grip = ContactGrip(axis, normal, travelVelocity, treadVelocity, peak, sliding,
+                        slipTransition * SlipWidth(profile, CompressionMm), lateralScale, SlipSpeedScale(profile, track, radius));
                     AccumulateAligningImpulse(load * grip, forward, across, alongSpeed, forwardSlip, sideSlip);
                 }
                 if (surface == null) continue;
@@ -357,7 +385,6 @@ namespace BrickShift
                     contactShear.TryRemove(groundId, out _);
                 else if (normalImpulse > 0)
                 {
-                    contactShear.TryGetValue(groundId, out float shear);
                     contactShear[groundId] = traction.Advance(shear, slipSpeed / normalImpulse,
                         roadSpeed / normalImpulse, radius, Time.fixedDeltaTime);
                 }
@@ -410,6 +437,18 @@ namespace BrickShift
 
         internal void ApplyRollingResistance(Rigidbody wheel, float dt)
         {
+            // Journal drag is proportional to the load at the pin, not the tire radius.
+            const float pinRadius = 1.6f * PartSpec.Millimeter;
+            const float journalFriction = .12f;
+            BearingImpulse = Touching ? supportedImpulse * journalFriction * pinRadius : 0;
+            if (Touching && terrainImpulse.sqrMagnitude > 0)
+            {
+                Vector3 v = wheel.linearVelocity;
+                float work = -Vector3.Dot(terrainImpulse, v);
+                if (work > 0)
+                    wheel.AddForce(terrainImpulse * Mathf.Min(1, wheel.mass * work / terrainImpulse.sqrMagnitude), ForceMode.Impulse);
+            }
+            terrainImpulse = Vector3.zero;
             float impulse = rollingImpulse;
             rollingImpulse = 0;
             float inverseSupport = Touching && supportedImpulse > 0 ? 1 / supportedImpulse : 0;
