@@ -83,6 +83,28 @@ System.Collections.IEnumerator Run()
         }
         Check("Unsupported body stays active", !inAir.IsSleeping());
         inAir.useGravity = true;
+        var trackFragment = policyType.GetMethod("TrackFragment", flags) ??
+            throw new System.InvalidOperationException("Missing graph fragment registration.");
+        {
+            var fragments = new UnityEngine.Rigidbody[160];
+            var members = new System.Collections.Generic.List<int> { 0 };
+            for (int i = 0; i < fragments.Length; i++)
+            {
+                var piece = Brick("Detached fragment", point + new UnityEngine.Vector3(i, 10, 0), track: false);
+                var shapes = new[] { piece.GetComponents<UnityEngine.Collider>() };
+                trackFragment.Invoke(policy, new object[] { piece, members, shapes, .35f });
+                fragments[i] = piece;
+            }
+            fragments[0].Sleep();
+            yield return step;
+            int live = 0;
+            foreach (var piece in fragments)
+                if (piece != null && piece.gameObject.activeInHierarchy && piece.detectCollisions &&
+                    !piece.isKinematic && piece.GetComponent<UnityEngine.BoxCollider>().enabled) live++;
+            Check("All 160 detached bodies retain their colliders", live == fragments.Length);
+            foreach (var piece in fragments)
+                if (piece != null) UnityEngine.Object.Destroy(piece.gameObject);
+        }
         UnityEngine.Object.Destroy(floor);
         yield return null;
 
@@ -95,6 +117,26 @@ System.Collections.IEnumerator Run()
             graphWall.GetComponent<BrickShift.TestVehicle>() != null &&
             graphWall.GetComponentsInChildren<UnityEngine.Rigidbody>().Length == 1 &&
             graphWall.GetComponentsInChildren<UnityEngine.Collider>().Length == 152);
+        started = UnityEngine.Time.fixedTimeAsDouble;
+        while (UnityEngine.Time.fixedTimeAsDouble - started < 1.5) yield return step;
+        var structure = graphWall.GetComponent<BrickShift.TestVehicle>();
+        Check("A placed wall stays intact and asleep on its slab", structure.Body.IsSleeping() &&
+            graphWall.GetComponentsInChildren<UnityEngine.Rigidbody>().Length == 1);
+        var hit = Brick("Graph impact", graphWall.position + new UnityEngine.Vector3(0, 3.8f, -4), track: false);
+        hit.useGravity = false;
+        hit.mass = 4;
+        hit.linearVelocity = graphWall.forward * 95;
+        started = UnityEngine.Time.fixedTimeAsDouble;
+        bool woke = false;
+        while (UnityEngine.Time.fixedTimeAsDouble - started < .5)
+        {
+            yield return step;
+            woke |= !structure.Body.IsSleeping();
+        }
+        Check("A real collision wakes and splits the graph without losing bricks", woke &&
+            graphWall.GetComponentsInChildren<UnityEngine.Rigidbody>().Length > 1 &&
+            graphWall.GetComponentsInChildren<UnityEngine.Collider>().Length == 152);
+        UnityEngine.Object.Destroy(hit.gameObject);
         var wall = props.Find("Staggered wall");
         var breakable = (UnityEngine.Component)wall.GetComponent("TrackBreakable");
         var breakableType = breakable.GetType();
@@ -103,7 +145,10 @@ System.Collections.IEnumerator Run()
             wall.GetComponentsInChildren<UnityEngine.Collider>().Length == expectedPieces);
         var art = type.GetField("art", flags).GetValue(game);
         var artType = art.GetType();
-        foreach (var kind in new[] { BrickShift.PartKind.Brick14, BrickShift.PartKind.Beam, BrickShift.PartKind.Brick })
+        foreach (var kind in new[] { BrickShift.PartKind.Brick14, BrickShift.PartKind.Beam, BrickShift.PartKind.Brick,
+            BrickShift.PartKind.Brick22, BrickShift.PartKind.Plate12, BrickShift.PartKind.Plate24,
+            BrickShift.PartKind.Round, BrickShift.PartKind.RoundPlate22, BrickShift.PartKind.Slope12,
+            BrickShift.PartKind.Tile22, BrickShift.PartKind.Brick24 })
         {
             var part = new BrickShift.VehiclePart(0, kind, point + UnityEngine.Vector3.up * 10,
                 UnityEngine.Quaternion.Euler(0, 27, 0), BrickShift.WheelRole.Free, BrickShift.PartPaint.Red);
@@ -183,26 +228,33 @@ System.Collections.IEnumerator Run()
             var selectWall = type.GetMethod("SelectRampWall", flags);
             var wallType = selectWall.GetParameters()[0].ParameterType;
             selectWall.Invoke(game, new[] { System.Enum.Parse(wallType, "Cubes") });
+            // Finish rebuilding the track and disposing the previous target before the launch.
+            for (int i = 0; i < 5; i++) yield return null;
             type.GetMethod("LaunchRamp", flags).Invoke(game, null);
             var rampHit = type.GetProperty("RampHit", flags);
             var playback = type.GetProperty("ImpactPlaybackActive", flags);
             var rampWall = (UnityEngine.Transform)type.GetField("rampWall", flags).GetValue(game);
             var target = rampWall.GetComponent("TrackBreakable");
             var pending = target.GetType().GetProperty("HasPendingDebris", flags);
-            bool sawPlayback = false, impact = false;
+            var visible = type.GetProperty("RampHitVisible", flags);
+            bool sawPlayback = false, impact = false, shown = false;
             double deadline = UnityEngine.Time.realtimeSinceStartupAsDouble + 18;
             while (UnityEngine.Time.realtimeSinceStartupAsDouble < deadline)
             {
                 yield return null;
-                sawPlayback |= (bool)playback.GetValue(game);
+                bool playing = (bool)playback.GetValue(game);
+                sawPlayback |= playing && !(bool)rampHit.GetValue(game);
                 impact |= (bool)rampHit.GetValue(game);
-                if (impact && sawPlayback && !(bool)pending.GetValue(target)) break;
+                shown |= playing && (bool)visible.GetValue(game);
+                if (impact && sawPlayback && !playing && !(bool)pending.GetValue(target)) break;
             }
             int wallBodies = rampWall.GetComponentsInChildren<UnityEngine.Rigidbody>().Length;
             int cubeCount = (int)target.GetType().GetProperty("PieceCount", flags).GetValue(target);
             Check($"Cube wall retains its full debris (hit={impact}, bodies={wallBodies})",
                 impact && !(bool)pending.GetValue(target) && wallBodies == cubeCount + 1);
             Check("Buffered replay starts on the ramp approach", sawPlayback);
+            Check("The buffered contact is shown and normal rendering resumes", shown &&
+                !(bool)playback.GetValue(game) && !rampWall.GetComponentInChildren<UnityEngine.MeshRenderer>().forceRenderingOff);
         }
         finally
         {

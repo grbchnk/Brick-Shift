@@ -90,7 +90,7 @@ try
         physics = UnityEngine.PhysicsSceneExtensions.GetPhysicsScene(scene);
         var track = new UnityEngine.GameObject("Production track");
         UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(track, scene);
-        artType.GetMethod("Track", flags).Invoke(art, new object[] {track.transform});
+        artType.GetMethod("Track", flags).Invoke(art, new object[] {track.transform, null});
         origin = (UnityEngine.Vector3)artType.GetField("TrackStart", flags).GetValue(null);
         foreach (string name in new[] {"Van", "Patrol"})
         {
@@ -116,10 +116,12 @@ return rows;
 
 BrickShift.VehicleAssembly BareChassis()
 {
-    var car = BrickShift.VehicleAssembly.Starter();
-    var parts = System.Linq.Enumerable.ToArray(car.Parts);
-    for (int i = parts.Length - 1; i >= 7; i--) car.Remove(parts[i].Id);
-    return car;
+    // The starter is an editable library model. Its first seven parts need not form a chassis.
+    var builder = type.Assembly.GetType("BrickShift.VehiclePresets+Builder");
+    var instance = System.Activator.CreateInstance(builder, true);
+    builder.GetMethod("Chassis").Invoke(instance, new object[] {
+        BrickShift.PartKind.Axle, BrickShift.PartKind.GravelWheel, 3.5f });
+    return (BrickShift.VehicleAssembly)builder.GetField("Assembly").GetValue(instance);
 }
 
 UnityEngine.BoxCollider Box(string name, UnityEngine.Vector3 position, UnityEngine.Vector3 size)
