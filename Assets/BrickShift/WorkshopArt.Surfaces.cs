@@ -21,6 +21,13 @@ namespace BrickShift
             }
             material = new Material(MaterialFor(color, false, false)) { name = $"{surface} track surface" };
             material.SetTexture("_BaseMap", texture);
+            switch (surface)
+            {
+                case TrackSurface.Ice: material.SetFloat("_Smoothness", .86f); break;
+                case TrackSurface.Glass when color.a >= 1: material.SetFloat("_Smoothness", .78f); break;
+                case TrackSurface.WetGrass: material.SetFloat("_Smoothness", .42f); break;
+                case TrackSurface.Mud: material.SetFloat("_Smoothness", .50f); break;
+            }
             surfaceMaterials.Add((surface, color), material);
             return material;
         }
@@ -83,6 +90,10 @@ namespace BrickShift
                     ((3 * x + 7 * y) / (float)size + .23f * Mathf.Sin(4 * Mathf.PI * x / size)));
                 int shade = surface switch
                 {
+                    TrackSurface.Ice => 225 + (int)(20 * ripple + 8 * grain),
+                    TrackSurface.Mud => 183 + (int)(46 * ripple + 24 * grain),
+                    TrackSurface.PackedSand => 219 + (int)(12 * ripple + 15 * grain),
+                    TrackSurface.WetGrass => 201 + (int)(22 * ripple + 29 * grain) - ((x + y / 4) % 5 < 2 ? 23 : 0),
                     TrackSurface.Sand => 201 + 5 * tone + (int)(29 * ripple + 9 * grain) - (grain < .045f ? 31 : 0),
                     TrackSurface.Grass => 213 + 12 * tone - (grain < .35f && (x + y / 3) % 5 < 2 ? 31 : 0),
                     TrackSurface.Dirt => 225 + 6 * tone - (grain < .10f ? 39 : 0) - (seam ? 15 : 0),

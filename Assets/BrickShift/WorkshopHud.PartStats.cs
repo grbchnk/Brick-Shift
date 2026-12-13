@@ -164,8 +164,9 @@ namespace BrickShift
             readonly bool compact;
             const float BarStart = 130, BarGap = 4;
             readonly float barWidth, columnWidth;
-            readonly RectTransform[] peakBars = new RectTransform[7];
-            readonly Text[] peakColumn = new Text[7];
+            static readonly int gripRows = WorkshopArt.Pads.Length + 1;
+            readonly RectTransform[] peakBars = new RectTransform[gripRows];
+            readonly Text[] peakColumn = new Text[gripRows];
             readonly (RectTransform Root, Text Label, Text Value, RectTransform Fill)[] rows;
 
             internal Vector2 Size => root.sizeDelta;
@@ -173,7 +174,7 @@ namespace BrickShift
             internal PartStats(WorkshopHud hud, RectTransform parent, bool compact = false)
             {
                 this.compact = compact;
-                rows = new (RectTransform, Text, Text, RectTransform)[compact ? 11 : 12];
+                rows = new (RectTransform, Text, Text, RectTransform)[gripRows + (compact ? 4 : 5)];
                 root = MakeRect(parent, "Part comparison", TopLeft, 0, 0, Width, Height);
                 title = hud.Label(root, "", TopLeft, 13, -8, 300, 23, 17, WorkshopPalette.Ink, TextAnchor.MiddleLeft, true);
                 sizeIcon = MakeRect(root, "Dimensions", TopLeft, 13, -31, IconSize, IconSize);
@@ -285,13 +286,9 @@ namespace BrickShift
                 else if (part.Shape == PartShape.Tire)
                 {
                     GripRow(0, "Покрытие", "Пик μ", "Скольж. μ");
-                    Grip(1, "Асфальт", TrackSurface.Asphalt);
-                    Grip(2, "Грунт", TrackSurface.Dirt);
-                    Grip(3, "Песок", TrackSurface.Sand);
-                    Grip(4, "Стекло", TrackSurface.Glass);
-                    Grip(5, "Пластик", TrackSurface.Plastic);
-                    Grip(6, "Трава", TrackSurface.Grass);
-                    next = 7;
+                    next = 1;
+                    foreach (var pad in WorkshopArt.Pads)
+                        Grip(next++, pad.Label, pad.Surface);
                     Meter(next++, "Качение · асфальт", tire.RollingLoss, .08f, $"{tire.RollingLoss:0.000}", GripColor);
                     if (tire.StiffnessNPerMm > 0)
                     {

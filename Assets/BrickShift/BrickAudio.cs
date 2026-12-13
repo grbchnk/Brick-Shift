@@ -362,11 +362,13 @@ namespace BrickShift
             {
                 TrackSurface.Plastic => Cue.Tick,
                 TrackSurface.Glass => Cue.Glass,
-                TrackSurface.Grass or TrackSurface.Dirt or TrackSurface.Sand => Cue.Soft,
+                TrackSurface.Grass or TrackSurface.Dirt or TrackSurface.Sand or
+                    TrackSurface.WetGrass or TrackSurface.PackedSand or TrackSurface.Mud => Cue.Soft,
+                TrackSurface.Ice => Cue.Tick,
                 _ => Cue.Tap
             };
             int tier = strength < .31f ? 0 : strength < .67f ? 1 : 2;
-            if (family == Cue.Soft) strength *= surface == TrackSurface.Sand ? .48f : .68f;
+            if (family == Cue.Soft) strength *= surface is TrackSurface.Sand or TrackSurface.Mud ? .48f : .68f;
             return new Hit((Cue)((int)family + tier), strength, 1.09f - .21f * weight);
         }
     }

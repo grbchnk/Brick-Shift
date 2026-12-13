@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace BrickShift
 {
-    public enum TrackSurface { Asphalt, Dirt, Sand, Glass, Plastic, Grass }
+    public enum TrackSurface { Asphalt, Dirt, Sand, Glass, Plastic, Grass, WetGrass, PackedSand, Mud, Ice }
 
     public enum TreadKind { Slick, Street, Gravel, Offroad }
     public enum DriveClass { Passive, Light, Street, Race, Crawler, Extreme, Drift }
@@ -99,6 +99,15 @@ namespace BrickShift
             TrackSurface.Dirt => Dirt,
             TrackSurface.Sand => Sand,
             TrackSurface.Grass => Mathf.Lerp(Sand, Dirt, .65f) * .9f,
+            // Estimated toy-scale grip. Packed grain supports a slick, while lugs
+            // can still transmit shear through wet turf and loose mud.
+            TrackSurface.PackedSand => Mathf.Lerp(Sand, Dirt, .72f),
+            TrackSurface.WetGrass => Grip(TrackSurface.Grass) * (Material == WheelMaterial.HardPlastic
+                ? .55f : Tread == TreadKind.Offroad ? .82f : Tread == TreadKind.Gravel ? .75f : .68f),
+            TrackSurface.Mud => Sand * (Material == WheelMaterial.HardPlastic
+                ? .52f : Tread == TreadKind.Offroad ? .82f : Tread == TreadKind.Gravel ? .69f : .60f),
+            TrackSurface.Ice => Material == WheelMaterial.HardPlastic ? .045f :
+                Plastic * (Tread == TreadKind.Slick ? .14f : .18f),
             // Dry, smooth glass: rubber adhesion persists even without asphalt texture.
             // Use smooth-plastic grip as a reference, not chassis-on-glass friction.
             TrackSurface.Glass => Material == WheelMaterial.HardPlastic ? .22f :
@@ -109,6 +118,10 @@ namespace BrickShift
 
         internal float SlidingGripOn(TrackSurface surface)
         {
+            // Water films and remoulded mud lose shear strength after breakaway.
+            if (surface == TrackSurface.WetGrass) return SlidingGrip * .92f;
+            if (surface == TrackSurface.Mud) return SlidingGrip * .90f;
+            if (surface == TrackSurface.Ice) return SlidingGrip * .85f;
             // Fraction of the tread's peak-to-slide drop retained by this surface.
             // A deformable bed continues to resist motion after rubber breaks away.
             float drop = surface switch
@@ -116,6 +129,7 @@ namespace BrickShift
                 TrackSurface.Glass => .55f,
                 TrackSurface.Plastic => .60f,
                 TrackSurface.Dirt => .45f,
+                TrackSurface.PackedSand => .50f,
                 TrackSurface.Grass => .70f,
                 TrackSurface.Sand => Tread == TreadKind.Slick ? .40f : .55f,
                 _ => 1
@@ -129,6 +143,10 @@ namespace BrickShift
             TrackSurface.Dirt => .85f,
             TrackSurface.Sand => .65f,
             TrackSurface.Grass => .72f,
+            TrackSurface.WetGrass => .34f,
+            TrackSurface.PackedSand => .78f,
+            TrackSurface.Mud => .32f,
+            TrackSurface.Ice => .06f,
             TrackSurface.Glass => .22f,
             TrackSurface.Plastic => .70f,
             _ => 1
@@ -137,6 +155,10 @@ namespace BrickShift
         internal float RollingResistance(TrackSurface surface) => surface switch
         {
             TrackSurface.Dirt => dirtRollingLoss,
+            TrackSurface.PackedSand => Mathf.Lerp(dirtRollingLoss, sandRollingLoss, .28f),
+            TrackSurface.WetGrass => Mathf.Lerp(dirtRollingLoss, sandRollingLoss, .60f),
+            TrackSurface.Mud => sandRollingLoss * 1.15f,
+            TrackSurface.Ice => RollingLoss * .65f,
             TrackSurface.Sand => sandRollingLoss,
             TrackSurface.Grass => Mathf.Lerp(dirtRollingLoss, sandRollingLoss, .45f),
             TrackSurface.Glass => RollingLoss * .75f,
@@ -173,11 +195,16 @@ namespace BrickShift
                 TrackSurface.Dirt => (.8f, .95f),
                 TrackSurface.Grass => (1.8f, .82f),
                 TrackSurface.Sand => (3.5f, .80f),
+                TrackSurface.WetGrass => (1.4f, .78f),
+                TrackSurface.PackedSand => (1.2f, .92f),
+                TrackSurface.Mud => (4.2f, .75f),
+                TrackSurface.Ice => (.02f, 1f),
                 _ => (.04f, 1f)
             };
             float complianceMm = tireComplianceMm + groundComplianceMm;
             LateralGrip = lateralGrip;
             GroundDepth = surface is TrackSurface.Dirt or TrackSurface.Grass or TrackSurface.Sand
+                or TrackSurface.WetGrass or TrackSurface.PackedSand or TrackSurface.Mud
                 ? groundComplianceMm * PartSpec.Millimeter : 0;
             shearDistance = complianceMm * PartSpec.Millimeter;
             initialGrip = 2.5f / (2.5f + complianceMm);

@@ -323,11 +323,28 @@ namespace BrickShift
             }
         }
 
+        string lastPad, padHint;
+        bool padGamepad;
+
         void UpdateTrackStatus()
         {
             string message = Gamepad.current != null ?
                     "L2 / R2 — тормоз и газ   ·   ✕ — ручник   ·   □ — восстановить машину на месте   ·   Правый стик — обзор   ·   Options — мастерская" :
                     "WASD — езда   ·   Пробел — ручник   ·   ПКМ — обзор   ·   R — на старт   ·   Esc — мастерская";
+            string pad = WorkshopArt.PadAt(runner.Body.worldCenterOfMass);
+            if (pad != null)
+            {
+                bool gamepad = Gamepad.current != null;
+                if (lastPad != pad || padGamepad != gamepad)
+                {
+                    lastPad = pad;
+                    padGamepad = gamepad;
+                    padHint = pad + (gamepad
+                        ? "   ·   L2 / R2 — тормоз и газ   ·   ✕ — ручник   ·   □ — восстановить   ·   Options — мастерская"
+                        : "   ·   WASD — езда   ·   Пробел — ручник   ·   R — на старт   ·   Esc — мастерская");
+                }
+                message = padHint;
+            }
             hud.SetStatus(message, false);
         }
     }

@@ -142,7 +142,7 @@ namespace BrickShift
                 tire.ContactShear.TryGetValue(ground, out float shear);
                 GripCoefficients(tuning, surface, traction, shear, gripScale, out float peak, out float sliding, out float lateralScale);
                 float transition = slipTransition * SlipWidth(tuning, squash);
-                float slipSpeedScale = SlipSpeedScale(tuning, tire.Radius);
+                float slipSpeedScale = SlipSpeedScale(tuning, tire.Radius, surface);
                 Vector3 translation = first ? pair.bodyVelocity - pair.otherBodyVelocity :
                     pair.otherBodyVelocity - pair.bodyVelocity;
                 Vector3 tireAngular = first ? pair.bodyAngularVelocity : pair.otherBodyAngularVelocity;
@@ -194,7 +194,9 @@ namespace BrickShift
 
         // The compound responds to absolute slip speed even on soft ground.
         // Ground shear has its own displacement law. Rigid rims have no rubber lag.
-        static float SlipSpeedScale(TireProfile tire, float radius) =>
+        // Wet interfaces can shear at the surface before the casing relaxes.
+        static float SlipSpeedScale(TireProfile tire, float radius, TrackSurface surface) =>
+            surface is TrackSurface.WetGrass or TrackSurface.Mud or TrackSurface.Ice ? 0 :
             tire.RelaxationMs > 0 ? radius * 1000 / tire.RelaxationMs : 0;
 
         static void GripCoefficients(TireProfile tuning, TrackSurface surface, ContactTraction traction,
@@ -317,7 +319,10 @@ namespace BrickShift
             {
                 TrackSurface.Dirt or TrackSurface.Sand => 1,
                 TrackSurface.Grass => .65f,
-                TrackSurface.Glass or TrackSurface.Plastic => 0,
+                TrackSurface.WetGrass => .48f,
+                TrackSurface.PackedSand => .74f,
+                TrackSurface.Mud => .58f,
+                TrackSurface.Glass or TrackSurface.Plastic or TrackSurface.Ice => 0,
                 _ => .3f
             };
             float resistance = GamePreferences.Current.RollingResistance;
@@ -350,7 +355,14 @@ namespace BrickShift
                 // Effective passive pressure tan²(45° + phi/2), with estimated
                 // phi of 35° for packed dirt and 30° for looser ground.
                 // Shear mobilizes the side force, which is bounded by the normal load.
-                float passivePressure = track == TrackSurface.Dirt ? 3.69f : 3f;
+                float passivePressure = track switch
+                {
+                    TrackSurface.Dirt => 3.69f,
+                    TrackSurface.PackedSand => 3.4f,
+                    // Flattened wet blades and saturated soil offer little side support.
+                    TrackSurface.WetGrass or TrackSurface.Mud => 1f,
+                    _ => 3f
+                };
                 ploughing = Mathf.Min(1, passivePressure * depth / width) * shear;
             }
             Vector3 axis = wheel.rotation * Vector3.right;
@@ -391,7 +403,7 @@ namespace BrickShift
                 if (pneumaticTrail > 0)
                 {
                     float grip = ContactGrip(axis, normal, travelVelocity, treadVelocity, peak, sliding,
-                        slipTransition * SlipWidth(profile, CompressionMm), lateralScale, SlipSpeedScale(profile, radius));
+                        slipTransition * SlipWidth(profile, CompressionMm), lateralScale, SlipSpeedScale(profile, radius, track));
                     AccumulateAligningImpulse(load * grip, forward, across, alongSpeed, forwardSlip, sideSlip);
                 }
                 if (surface == null) continue;

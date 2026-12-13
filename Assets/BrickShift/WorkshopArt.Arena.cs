@@ -87,21 +87,58 @@ namespace BrickShift
                 PavedFloor(parent, name, x0, x1, z0, z1, 0, WorkshopPalette.Asphalt, 26);
         }
 
+        const int PadColumns = 5;
+        const float PadSize = 512, PadHalfWidth = PadColumns * PadSize / 2;
+        // Order also drives the on-track readout and the comparison card.
+        internal static readonly (TrackSurface Surface, string Label, Color Tint)[] Pads =
+        {
+            (TrackSurface.Mud, "Грязь", new Color(.30f, .20f, .15f)),
+            (TrackSurface.Grass, "Сухая трава", new Color(.35f, .52f, .25f)),
+            (TrackSurface.WetGrass, "Мокрая трава", new Color(.15f, .40f, .28f)),
+            (TrackSurface.Sand, "Рыхлый песок", new Color(.73f, .59f, .42f)),
+            (TrackSurface.PackedSand, "Плотный песок", new Color(.83f, .73f, .52f)),
+            (TrackSurface.Dirt, "Грунт", new Color(.42f, .32f, .24f)),
+            (TrackSurface.Asphalt, "Асфальт", WorkshopPalette.Asphalt),
+            (TrackSurface.Plastic, "Пластик", new Color(.31f, .52f, .62f)),
+            (TrackSurface.Glass, "Стекло", new Color(.47f, .84f, .93f)),
+            (TrackSurface.Ice, "Лёд", new Color(.82f, .91f, 1f))
+        };
+
+        internal static string PadAt(Vector3 center)
+        {
+            int col = Mathf.FloorToInt((center.x + PadHalfWidth) / PadSize);
+            int row = Mathf.FloorToInt((center.z - ArenaNorth) / PadSize);
+            return col >= 0 && col < PadColumns && row >= 0 && row < Pads.Length / PadColumns
+                ? Pads[row * PadColumns + col].Label : null;
+        }
+
         void BuildSurfaceYards(Transform parent)
         {
-            const float sandHalfWidth = 112;
-            const float sideWidth = SurfaceYardWidth - sandHalfWidth;
-            const float sideCenter = (SurfaceYardWidth + sandHalfWidth) / 2;
-            float comparisonCenterZ = ArenaNorth + SurfaceYardLength / 2;
-            SurfaceBox(parent, "Grass driving pad", new Vector3(-sideCenter, -1, comparisonCenterZ),
-                new Vector3(sideWidth, 2, SurfaceYardLength), new Color(.35f, .52f, .25f), TrackSurface.Grass);
-            SurfaceBox(parent, "Flat sand driving pad", new Vector3(0, -1, comparisonCenterZ),
-                new Vector3(2 * sandHalfWidth, 2, SurfaceYardLength), new Color(.73f, .59f, .42f), TrackSurface.Sand);
-            SurfaceBox(parent, "Dirt driving pad", new Vector3(sideCenter, -1, comparisonCenterZ),
-                new Vector3(sideWidth, 2, SurfaceYardLength), new Color(.42f, .32f, .24f), TrackSurface.Dirt);
+            float length = PadSize * (Pads.Length / PadColumns);
+            float rearStartZ = ArenaNorth + length;
+            for (int i = 0; i < Pads.Length; i++)
+            {
+                var pad = Pads[i];
+                float x = (i % PadColumns + .5f) * PadSize - PadHalfWidth;
+                float z = ArenaNorth + (i / PadColumns + .5f) * PadSize;
+                SurfaceBox(parent, $"{pad.Surface} driving pad", new Vector3(x, -1, z),
+                    new Vector3(PadSize, 2, PadSize), pad.Tint, pad.Surface);
+            }
+
+            // Only the outside edges have curbs. Keep both central passages flush.
+            float wing = PadHalfWidth - SurfaceYardWidth;
+            foreach (int side in new[] { -1, 1 })
+            {
+                Box(parent, "Outer curb", new Vector3(side * (PadHalfWidth - 1), .65f, ArenaNorth + length / 2),
+                    new Vector3(2, 1.3f, length), WorkshopPalette.Ink, solid: true);
+                float x = side * (SurfaceYardWidth + wing / 2);
+                Box(parent, "Entry curb", new Vector3(x, .65f, ArenaNorth + 1),
+                    new Vector3(wing, 1.3f, 2), WorkshopPalette.Ink, solid: true);
+                Box(parent, "Exit curb", new Vector3(x, .65f, rearStartZ - 1),
+                    new Vector3(wing, 1.3f, 2), WorkshopPalette.Ink, solid: true);
+            }
 
             Color plastic = new(.31f, .52f, .62f);
-            float rearStartZ = ArenaNorth + SurfaceYardLength;
             float rearCenterZ = rearStartZ + SurfaceYardLength / 2;
             Transform deck = SurfaceBox(parent, "Molded ABS driving pad",
                 new Vector3(-SurfaceYardWidth / 2, -1, rearCenterZ),
@@ -115,8 +152,8 @@ namespace BrickShift
 
             BuildSandYard(parent, rearStartZ);
             foreach (int side in new[] { -1, 1 })
-                Box(parent, "Yard perimeter curb", new Vector3(side * (SurfaceYardWidth - 1), .65f, rearStartZ),
-                    new Vector3(2, 1.3f, 2 * SurfaceYardLength), WorkshopPalette.Ink, solid: true);
+                Box(parent, "Yard perimeter curb", new Vector3(side * (SurfaceYardWidth - 1), .65f, rearCenterZ),
+                    new Vector3(2, 1.3f, SurfaceYardLength), WorkshopPalette.Ink, solid: true);
             Box(parent, "Yard perimeter curb", new Vector3(0, .65f, rearStartZ + SurfaceYardLength - 1),
                 new Vector3(2 * SurfaceYardWidth, 1.3f, 2), WorkshopPalette.Ink, solid: true);
         }
