@@ -162,8 +162,7 @@ namespace BrickShift
                 string type = axlePart ? axle.Torque <= 0 ? "Свободное качение" :
                     pinCount < 2 ? "Прямой привод · один выход" :
                     coupled ? (pinCount > 2 ? "Самоблокировка по парам · общий мотор" : "Самоблокирующийся дифференциал") : "Открытый дифференциал" :
-                    part.Shape != PartShape.Tire ? "" :
-                    tire.Material == WheelMaterial.HardPlastic ? "Пластик · без деформации" :
+                    part.Shape != PartShape.Tire || tire.Material == WheelMaterial.HardPlastic ? "" :
                     $"{tire.Casing} резина · оценка при 1×";
                 SimulationScale scale = new(GamePreferences.Current.ModelSize);
                 string size = scale.Size > 1 && part.Shape == PartShape.Tire
@@ -236,9 +235,10 @@ namespace BrickShift
                     sizeText.rectTransform.anchoredPosition = new Vector2(13, -31 - extra);
                     idText.rectTransform.anchoredPosition = new Vector2(13, -48 - extra);
                     detailText.rectTransform.anchoredPosition = new Vector2(13, -65 - extra);
+                    float rowsTop = (type.Length == 0 ? 68 : 85) + extra;
                     for (int i = 0; i <= next; i++)
-                        rows[i].Root.anchoredPosition = new Vector2(13, -85 - extra - i * 19);
-                    float height = 98 + extra + 19 * (next + 1);
+                        rows[i].Root.anchoredPosition = new Vector2(13, -rowsTop - i * 19);
+                    float height = rowsTop + 13 + 19 * (next + 1);
                     root.sizeDelta = new Vector2(Width, height);
                     var panel = (RectTransform)root.parent;
                     panel.sizeDelta = root.sizeDelta;
