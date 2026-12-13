@@ -41,19 +41,8 @@ try
             foreach (float speed in new[] {.35f, 1.3f, 2.4f})
                 Test("Starter", starter, road, speed, 1, "power turn");
             Test("Starter", starter, road, 2.4f, 1, "flick");
-            var prefs = runtime.GetType("BrickShift.GamePreferences");
-            var settings = prefs.GetProperty("Current", flags | System.Reflection.BindingFlags.Static).GetValue(null);
-            var torque = prefs.GetField("MaxSteeringTorque", flags);
-            var original = torque.GetValue(settings);
-            try
-            {
-                foreach (float effort in new[] {.5f, 6f})
-                {
-                    torque.SetValue(settings, effort);
-                    Test(effort < 1 ? "Light steering" : "Strong steering", starter, road, 2.4f, 1, "power turn");
-                }
-            }
-            finally { torque.SetValue(settings, original); }
+            foreach (float command in new[] {.25f, -.25f})
+                Test("Fine steering", starter, road, 2.4f, command, "power turn");
             foreach (var axle in new[] {BrickShift.PartKind.Axle, BrickShift.PartKind.PowerAxle, BrickShift.PartKind.SprintAxle})
                 Test(axle.ToString(), Build(2.5f, axle, BrickShift.PartKind.Wheel, "split"), road, 0, 0, "split");
             int drift = System.Array.FindIndex(BrickShift.PartSpec.Catalog, p => p.AxleTuning.Class == BrickShift.DriveClass.Drift &&

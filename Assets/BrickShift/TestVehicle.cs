@@ -7,16 +7,14 @@ namespace BrickShift
 {
     public sealed partial class TestVehicle : MonoBehaviour
     {
-        const float MassTuningScale = .001f / .06f;
         const float TorqueUnitsPerMilliNewtonMeter = PartSpec.UnitsPerMeter * PartSpec.UnitsPerMeter / 1000;
         const float StandardTreadSpeedLimit = 320;
-        const float SteeringDriveScale = 4 * MassTuningScale;
         const float StartClearance = PartSpec.Millimeter;
         const float ShiftSpeed = .1f * PartSpec.UnitsPerMeter;
-        const float SteeringEffortRiseTime = .32f;
-        const float InitialSteeringEffort = .12f;
-        const float CenteringSteeringEffort = .55f;
-        const float InitialSteeringTravelRate = .4f;
+        internal const float SteeringStallTorque = 2; // mN·m per pivot
+        internal const float SteeringFreeSpeed = 145; // degrees/s
+        const float ServoGain = 50; // 1/s near target
+        const float ServoRange = SteeringFreeSpeed / ServoGain;
 
         readonly List<RunningWheel> wheels = new();
         WorkshopArt art;
@@ -26,8 +24,6 @@ namespace BrickShift
         bool parallelSteering;
         float driveDirection;
         float keyboardSteering;
-        float steeringEffort;
-        int steeringEffortDirection;
         readonly Dictionary<int, AxleDrive> axleDrives = new();
 
         public Rigidbody Body => main?.Body;
@@ -67,6 +63,7 @@ namespace BrickShift
             public Transform View;
             public Transform WheelVisual;
             public Rigidbody Knuckle;
+            public Quaternion SteeringNeutral;
             public Vector3 AxleInKnuckle;
             public HingeJoint Axle;
             public ConfigurableJoint PassiveAxle;
@@ -169,6 +166,7 @@ namespace BrickShift
             {
                 if (nominalForward.sqrMagnitude < .01f) nominalForward = Vector3.forward;
                 Quaternion upright = Quaternion.LookRotation(nominalForward, Vector3.up);
+                wheel.SteeringNeutral = upright;
                 wheel.Knuckle = JointBody($"Steering pivot #{part.Id}", pin, upright, mass * .32f);
                 wheel.Knuckle.centerOfMass = Quaternion.Inverse(upright) * (part.MassCenter - pin);
                 AssignWheelInertia(wheel.Knuckle, part, Quaternion.Inverse(upright) * part.Rotation);
@@ -186,13 +184,15 @@ namespace BrickShift
                 steering.angularXMotion = steering.angularZMotion = ConfigurableJointMotion.Locked;
                 steering.angularYMotion = ConfigurableJointMotion.Limited;
                 steering.angularYLimit = new SoftJointLimit { limit = tuning.SteeringDegrees };
-                float steeringStrength = SteeringDriveScale * SimulationScale.Active.MassFactor;
+                // Solver applies equal and opposite torque. Under full command
+                // torque falls linearly from stall to zero at the free speed.
+                float stall = SteeringStallTorque * TorqueUnitsPerMilliNewtonMeter * SimulationScale.Active.MassFactor;
+                float damping = stall / (SteeringFreeSpeed * Mathf.Deg2Rad);
                 steering.angularYZDrive = new JointDrive
                 {
-                    positionSpring = 1380 * steeringStrength,
-                    positionDamper = 27 * steeringStrength,
-                    maximumForce = GamePreferences.Current.MaxSteeringTorque *
-                        TorqueUnitsPerMilliNewtonMeter * SimulationScale.Active.MassFactor * CenteringSteeringEffort
+                    positionSpring = ServoGain * damping,
+                    positionDamper = damping,
+                    maximumForce = stall
                 };
                 wheel.Steering = steering;
                 hingedTo = wheel.Knuckle;
@@ -314,12 +314,19 @@ namespace BrickShift
             ReadDrivingInput(out float throttle, out float steering, out bool brake, out bool handbrake, out bool digital);
             if (GamePreferences.Current.ProgressiveKeyboard && digital)
             {
-                float rate = steering == 0 ? 11 : 5;
-                keyboardSteering = Mathf.MoveTowards(keyboardSteering, steering, rate * Time.fixedDeltaTime);
-                steering = keyboardSteering * Mathf.Abs(keyboardSteering);
+                steering = KeyboardCommand(ref keyboardSteering, steering, Time.fixedDeltaTime);
             }
             else keyboardSteering = 0;
             ApplyInput(throttle, steering, brake, handbrake);
+        }
+
+        internal static float KeyboardCommand(ref float state, float input, float dt)
+        {
+            // Release the previous command on reversal. The pivot still has to
+            // travel back through neutral under load.
+            if (state * input < 0) state = 0;
+            state = Mathf.MoveTowards(state, input, (input == 0 ? 11 : 5) * dt);
+            return state * Mathf.Abs(state);
         }
 
         void LateUpdate()
@@ -366,12 +373,7 @@ namespace BrickShift
             Vector3 velocity = Body.linearVelocity;
             Vector3 gravity = Physics.gravity;
             float roadSpeed = Vector3.ProjectOnPlane(velocity, gravity).magnitude;
-            GamePreferences settings = GamePreferences.Current;
             SteeringInput = Mathf.Clamp(steering, -1, 1);
-            float effort = UpdateSteeringEffort(SteeringInput);
-            // The rack starts moving gently, then reaches its configured travel
-            // rate as the actuator builds effort. Centering can travel at full rate.
-            float travelRate = SteeringInput == 0 || SteeringInput * steeringTurn < 0 ? 1 : Mathf.Lerp(InitialSteeringTravelRate, 1, steeringEffort);
             float forwardSpeed = Vector3.Dot(velocity, Body.rotation * Vector3.forward);
             // A small rack movement requests lateral acceleration v² / R.
             // Ease fine corrections at speed, keeping full lock and the original actuator.
@@ -382,10 +384,8 @@ namespace BrickShift
                 float precision = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.6f, 2.5f, demand));
                 SteeringInput *= 1 - .32f * precision * (1 - Mathf.Abs(SteeringInput));
             }
-            UpdateSteeringTurn(SteeringInput * limit,
-                settings.SteeringRate * travelRate * Time.fixedDeltaTime);
+            steeringTurn = SteeringInput * limit;
             float torqueUnits = TorqueUnitsPerMilliNewtonMeter * SimulationScale.Active.MassFactor;
-            float steeringTorque = settings.MaxSteeringTorque * torqueUnits * effort;
 
             // Only a pedal reversal can request a direction change. The chassis
             // can yaw past its velocity or roll over while the pedal stays down.
@@ -411,14 +411,13 @@ namespace BrickShift
                 }
                 if (wheel.Steering != null)
                 {
-                    ConfigurableJoint joint = wheel.Steering;
-                    JointDrive steeringDrive = joint.angularYZDrive;
-                    if (steeringDrive.maximumForce != steeringTorque)
-                    {
-                        steeringDrive.maximumForce = steeringTorque;
-                        joint.angularYZDrive = steeringDrive;
-                    }
-                    joint.targetRotation = Quaternion.AngleAxis(-SteeringAngle(wheel, steeringTurn), Vector3.up);
+                    // Saturate the position error, not the physical wheel velocity.
+                    // Measure from the original mount even for reversed wheels.
+                    Quaternion relative = Quaternion.Inverse(Body.rotation * wheel.SteeringNeutral) * wheel.Knuckle.rotation;
+                    float angle = 2 * Mathf.Atan2(relative.y, relative.w) * Mathf.Rad2Deg;
+                    float desired = SteeringAngle(wheel, steeringTurn);
+                    float target = angle + Mathf.Clamp(Mathf.DeltaAngle(angle, desired), -ServoRange, ServoRange);
+                    wheel.Steering.targetRotation = Quaternion.AngleAxis(-target, Vector3.up);
                 }
 
                 Rigidbody carrier = wheel.Axle.connectedBody;
@@ -468,21 +467,6 @@ namespace BrickShift
         }
 
         static Vector3 SpinAxis(RunningWheel wheel) => wheel.Tire.rotation * Vector3.right * wheel.DriveSign;
-
-        float UpdateSteeringEffort(float steering)
-        {
-            int direction = steering > 0 ? 1 : steering < 0 ? -1 : 0;
-            if (direction != steeringEffortDirection)
-            {
-                steeringEffortDirection = direction;
-                // Reversing a loaded rack retains effort while crossing neutral.
-                steeringEffort = steering * steeringTurn < 0 ? Mathf.Min(Mathf.Abs(steering), .8f) : 0;
-            }
-            if (direction == 0) return CenteringSteeringEffort;
-            steeringEffort = Mathf.MoveTowards(steeringEffort, Mathf.Abs(steering),
-                Time.fixedDeltaTime / SteeringEffortRiseTime);
-            return Mathf.SmoothStep(InitialSteeringEffort, 1, steeringEffort);
-        }
 
         static float CouplingTorque(RunningWheel wheel, float torqueUnits)
         {
@@ -535,28 +519,6 @@ namespace BrickShift
         float SteeringAngle(RunningWheel wheel, float turn) => parallelSteering
             ? turn * SteeringDirection(wheel)
             : Mathf.Atan2(turn * SteeringLever(wheel), 1 - turn * (wheel.Position.x - trackCenter)) * Mathf.Rad2Deg;
-
-        void UpdateSteeringTurn(float target, float maxAngleStep)
-        {
-            if (steeringTurn == target) return;
-            float progress = 1;
-            foreach (RunningWheel wheel in wheels)
-            {
-                if (wheel.Fragment != main || wheel.Axle == null || wheel.Steering == null) continue;
-                float currentAngle = SteeringAngle(wheel, steeringTurn);
-                float targetAngle = SteeringAngle(wheel, target);
-                if (Mathf.Abs(targetAngle - currentAngle) <= maxAngleStep) continue;
-
-                // Advance one shared steering command at the rate allowed by the
-                // fastest-moving wheel. Both sides cross neutral together.
-                float limitedAngle = Mathf.MoveTowards(currentAngle, targetAngle, maxAngleStep);
-                float tangent = Mathf.Tan(limitedAngle * Mathf.Deg2Rad);
-                float limited = parallelSteering ? limitedAngle * SteeringDirection(wheel) :
-                    tangent / (SteeringLever(wheel) + tangent * (wheel.Position.x - trackCenter));
-                progress = Mathf.Min(progress, (limited - steeringTurn) / (target - steeringTurn));
-            }
-            steeringTurn = Mathf.Lerp(steeringTurn, target, progress);
-        }
 
         float SteeringLimit(float direction)
         {

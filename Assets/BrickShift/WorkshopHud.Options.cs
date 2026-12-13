@@ -85,8 +85,6 @@ namespace BrickShift
                 (p, value) => p.ProgressiveStick = value);
             AddCheckbox(1, "Плавное руление клавишами", p => p.ProgressiveKeyboard,
                 (p, value) => p.ProgressiveKeyboard = value);
-            AddOption(1, "Скорость поворота колёс", 60, 240, 5, p => p.SteeringRate,
-                (p, value) => p.SteeringRate = value, x => $"{x:0}°/с");
             AddOption(1, "Чувствительность камеры", .4f, 2.5f, .05f, p => p.CameraSensitivity,
                 (p, value) => p.CameraSensitivity = value, x => $"{x:0.##}×");
             AddCheckbox(1, "Инверсия камеры по вертикали", p => p.InvertLook, (p, value) => p.InvertLook = value);
@@ -146,8 +144,6 @@ namespace BrickShift
                 (p, value) => p.AsphaltGrip = value, x => $"{x:0.##}×");
             AddOption(5, "Плавность перехода в скольжение", .5f, 2, .05f, p => p.TireSlipTransition,
                 (p, value) => p.TireSlipTransition = value, x => $"{x:0.##}×");
-            AddOption(5, "Момент рулевого привода", .5f, 6, .1f, p => p.MaxSteeringTorque,
-                (p, value) => p.MaxSteeringTorque = value, x => $"{x:0.0} мН·м");
 
             Label(optionsPanel, "L1 / R1 — вкладки   ·   ↑ / ↓ — строка   ·   ← / → — значение   ·   ○ — закрыть",
                 BottomLeft, 28, 99, 684, 27, 14, WorkshopPalette.Muted);

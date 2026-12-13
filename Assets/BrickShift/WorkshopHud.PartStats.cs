@@ -64,8 +64,6 @@ namespace BrickShift
             const float IconSize = 16;
             static readonly PartSpec[] axleParts = PartSpec.Catalog.Where(p => p.Shape == PartShape.Axle).ToArray();
             static readonly float maxMass = PartSpec.Catalog.Where(p => p.Shape is PartShape.Tire or PartShape.Axle).Max(p => p.Mass);
-            static readonly float maxGrip = PartSpec.Catalog.Max(p => Mathf.Max(p.TireTuning.Asphalt,
-                Mathf.Max(p.TireTuning.Dirt, p.TireTuning.Sand)));
             static readonly float maxTorque = axleParts.Max(p => p.AxleTuning.Torque);
             static readonly float maxPower = axleParts.Max(p => p.AxleTuning.PeakPower);
             static readonly float maxBrake = axleParts.Max(p => p.AxleTuning.BrakeTorque);
@@ -82,6 +80,7 @@ namespace BrickShift
             readonly RectTransform massIcon;
             readonly bool compact;
             readonly float barWidth;
+            readonly Text[] peakColumn = new Text[7];
             readonly (RectTransform Root, Text Label, Text Value, RectTransform Fill)[] rows;
 
             internal Vector2 Size => root.sizeDelta;
@@ -90,7 +89,7 @@ namespace BrickShift
             {
                 this.compact = compact;
                 barWidth = compact ? 68 : 94;
-                rows = new (RectTransform, Text, Text, RectTransform)[compact ? 10 : 11];
+                rows = new (RectTransform, Text, Text, RectTransform)[compact ? 11 : 12];
                 root = MakeRect(parent, "Part comparison", TopLeft, 0, 0, Width, Height);
                 title = hud.Label(root, "", TopLeft, 13, -8, 300, 23, 17, WorkshopPalette.Ink, TextAnchor.MiddleLeft, true);
                 sizeText = hud.Label(root, "", TopLeft, 13, -31, 300, 17, 13, WorkshopPalette.Muted, TextAnchor.MiddleLeft);
@@ -122,6 +121,12 @@ namespace BrickShift
                     track.GetComponent<Image>().raycastTarget = false;
                     RectTransform fill = hud.Block(track, "Value", TopLeft, 0, 0, barWidth, 8, StructureColor, square: true);
                     fill.GetComponent<Image>().raycastTarget = false;
+                    if (i < peakColumn.Length)
+                    {
+                        peakColumn[i] = hud.Label(row, "", TopLeft, rowWidth - 169, 0, 87, 18, 12,
+                            GripColor, TextAnchor.MiddleRight, i == 0);
+                        peakColumn[i].gameObject.SetActive(false);
+                    }
                     rows[i] = (row, label, value, fill);
                 }
             }
@@ -182,19 +187,20 @@ namespace BrickShift
                             $"{axle.LockSpeed * 30 / Mathf.PI / scale.TimeFactor:0} об/мин", DriveColor);
                     }
                     if (axle.SteeringDegrees > 0)
-                        Meter(next++, "Момент руля", GamePreferences.Current.MaxSteeringTorque, 6,
-                            FormatOutput(GamePreferences.Current.MaxSteeringTorque * scale.TorqueFactor, "мН·м", "Н·м", "кН·м"), StructureColor);
+                        Meter(next++, "Момент руля", TestVehicle.SteeringStallTorque, 6,
+                            FormatOutput(TestVehicle.SteeringStallTorque * scale.TorqueFactor, "мН·м", "Н·м", "кН·м"), StructureColor);
                 }
                 else if (part.Shape == PartShape.Tire)
                 {
-                    Grip(0, "Асфальт", TrackSurface.Asphalt);
-                    Grip(1, "Грунт", TrackSurface.Dirt);
-                    Grip(2, "Песок", TrackSurface.Sand);
-                    Grip(3, "Стекло", TrackSurface.Glass);
-                    Grip(4, "Пластик", TrackSurface.Plastic);
-                    Grip(5, "Трава", TrackSurface.Grass);
-                    next = 6;
-                    Meter(next++, "Скольж. асфальт", tire.SlidingGrip, 1, $"{tire.SlidingGrip * 100:0}%", GripColor);
+                    GripRow(0, "Покрытие", "Пик μ", "Скольж. μ");
+                    Grip(1, "Асфальт", TrackSurface.Asphalt);
+                    Grip(2, "Грунт", TrackSurface.Dirt);
+                    Grip(3, "Песок", TrackSurface.Sand);
+                    Grip(4, "Стекло", TrackSurface.Glass);
+                    Grip(5, "Пластик", TrackSurface.Plastic);
+                    Grip(6, "Трава", TrackSurface.Grass);
+                    next = 7;
+                    Meter(next++, "Качение · асфальт", tire.RollingLoss, .08f, $"{tire.RollingLoss:0.000}", GripColor);
                     if (tire.StiffnessNPerMm > 0)
                     {
                         Meter(next++, "Жёсткость", tire.StiffnessNPerMm, maxStiffness,
@@ -227,8 +233,20 @@ namespace BrickShift
 
                 void Grip(int row, string label, TrackSurface surface)
                 {
-                    float value = part.TireTuning.Grip(surface);
-                    Meter(row, label + " · μ", value, maxGrip, $"{value:0.00}", GripColor);
+                    // Nominal profile, before global multipliers and contact history.
+                    float peak = tire.Grip(surface);
+                    GripRow(row, label, $"{peak:0.00}", $"{peak * tire.SlidingGripOn(surface):0.00}");
+                }
+
+                void GripRow(int index, string label, string peak, string sliding)
+                {
+                    var row = rows[index];
+                    row.Root.gameObject.SetActive(true);
+                    row.Fill.parent.gameObject.SetActive(false);
+                    row.Label.text = label;
+                    peakColumn[index].gameObject.SetActive(true);
+                    peakColumn[index].text = peak;
+                    row.Value.text = sliding;
                 }
             }
 
@@ -290,6 +308,8 @@ namespace BrickShift
                 var row = rows[index];
                 if (compact && value <= 0) return;
                 row.Root.gameObject.SetActive(true);
+                row.Fill.parent.gameObject.SetActive(true);
+                if (index < peakColumn.Length) peakColumn[index].gameObject.SetActive(false);
                 row.Label.text = label;
                 row.Value.text = formatted;
                 row.Fill.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, barWidth * Mathf.Clamp01(value / maximum));

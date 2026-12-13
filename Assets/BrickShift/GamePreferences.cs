@@ -36,8 +36,6 @@ namespace BrickShift
         public float SteeringSensitivity = 1;
         public bool ProgressiveStick = true;
         public bool ProgressiveKeyboard = true;
-        public float SteeringRate = 145;
-        public float MaxSteeringTorque = 2;
         public float RollingResistance = .5f;
         public float TireGrip = 1;
         public float TireLateralGrip = 1;
@@ -120,8 +118,6 @@ namespace BrickShift
             DebrisSleep = Mathf.Clamp(DebrisSleep, (int)DebrisSleepMode.Native, (int)DebrisSleepMode.Earlier);
             StudRelease = (StudReleaseMode)Mathf.Clamp((int)StudRelease, 0, (int)StudReleaseMode.Individual);
             SteeringSensitivity = Finite(SteeringSensitivity, .5f, 2, 1);
-            SteeringRate = Finite(SteeringRate, 60, 240, 145);
-            MaxSteeringTorque = Finite(MaxSteeringTorque, .5f, 6, 2);
             RollingResistance = Finite(RollingResistance, 0, 2, .5f);
             TireGrip = Finite(TireGrip, 0, 3, 1);
             TireLateralGrip = Finite(TireLateralGrip, .1f, 2, 1);
@@ -148,7 +144,7 @@ namespace BrickShift
             float.IsFinite(value) ? Mathf.Clamp(value, min, max) : fallback;
 
         internal static float Steering(float input) =>
-            Mathf.Sign(input) * Mathf.Pow(Mathf.Abs(input),
+            Mathf.Sign(input) * Mathf.Pow(Mathf.Clamp01(Mathf.Abs(input)),
                 (Current.ProgressiveStick ? 2f : 1f) / Current.SteeringSensitivity);
 
         internal static Vector2 CameraMotion(Vector2 input) => new(
