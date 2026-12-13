@@ -102,8 +102,9 @@ namespace BrickShift
             // Estimated toy-scale grip. Packed grain supports a slick, while lugs
             // can still transmit shear through wet turf and loose mud.
             TrackSurface.PackedSand => Mathf.Lerp(Sand, Dirt, .72f),
+            // Wet blades on firm turf. Most of the loss occurs after breakaway.
             TrackSurface.WetGrass => Grip(TrackSurface.Grass) * (Material == WheelMaterial.HardPlastic
-                ? .55f : Tread == TreadKind.Offroad ? .82f : Tread == TreadKind.Gravel ? .75f : .68f),
+                ? .75f : Tread == TreadKind.Offroad ? .96f : .90f),
             TrackSurface.Mud => Sand * (Material == WheelMaterial.HardPlastic
                 ? .52f : Tread == TreadKind.Offroad ? .82f : Tread == TreadKind.Gravel ? .69f : .60f),
             TrackSurface.Ice => Material == WheelMaterial.HardPlastic ? .045f :
@@ -156,11 +157,10 @@ namespace BrickShift
         {
             TrackSurface.Dirt => dirtRollingLoss,
             TrackSurface.PackedSand => Mathf.Lerp(dirtRollingLoss, sandRollingLoss, .28f),
-            TrackSurface.WetGrass => Mathf.Lerp(dirtRollingLoss, sandRollingLoss, .60f),
             TrackSurface.Mud => sandRollingLoss * 1.15f,
             TrackSurface.Ice => RollingLoss * .65f,
             TrackSurface.Sand => sandRollingLoss,
-            TrackSurface.Grass => Mathf.Lerp(dirtRollingLoss, sandRollingLoss, .45f),
+            TrackSurface.Grass or TrackSurface.WetGrass => Mathf.Lerp(dirtRollingLoss, sandRollingLoss, .45f),
             TrackSurface.Glass => RollingLoss * .75f,
             TrackSurface.Plastic => RollingLoss * .8f,
             _ => RollingLoss

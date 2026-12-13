@@ -345,7 +345,9 @@ namespace BrickShift
                 // Slip digs into the bed. Use the fraction of travel spent slipping
                 // to interpolate between rolling and full excavation (estimated 2x).
                 float slip = Mathf.Abs(LongitudinalSlip);
-                float digging = slip / (slip + RollingSpeed + .05f * PartSpec.UnitsPerMeter);
+                // On wet turf the tread slides over flattened blades. The root mat
+                // still flexes under load but wheelspin does not excavate loose soil.
+                float digging = track == TrackSurface.WetGrass ? 0 : slip / (slip + RollingSpeed + .05f * PartSpec.UnitsPerMeter);
                 float depth = Mathf.Min(.5f * radius,
                     traction.GroundDepth * Mathf.Pow(relativeLoad, 2f / 3f) * (1 + digging));
                 float compaction = Mathf.Max(0, loss - profile.RollingLoss * resistance);
