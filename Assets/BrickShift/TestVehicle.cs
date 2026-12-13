@@ -390,13 +390,22 @@ namespace BrickShift
             // Only a pedal reversal can request a direction change. The chassis
             // can yaw past its velocity or roll over while the pedal stays down.
             float requestedDirection = Mathf.Abs(throttle) > .01f ? Mathf.Sign(throttle) : 0;
-            // A jump or a momentary loss of support must not shift into reverse.
-            float opposingBrake = requestedDirection * driveDirection < 0 && roadSpeed > ShiftSpeed
-                ? Mathf.Abs(throttle) : 0;
+            bool changingDirection = requestedDirection * driveDirection < 0;
+            float opposingBrake = 0;
+            bool coastInAir = false;
+            if (changingDirection)
+            {
+                // On a slope the car can roll back after the throttle is released.
+                // Brake only against longitudinal travel, never against lateral slip.
+                if (GroundedWheels > 0)
+                {
+                    if (requestedDirection * forwardSpeed < -ShiftSpeed)
+                        opposingBrake = Mathf.Abs(throttle);
+                }
+                else coastInAir = roadSpeed > ShiftSpeed;
+            }
             float reverseBias = Mathf.InverseLerp(0, ShiftSpeed, -forwardSpeed);
-            float driveInput = brake || handbrake || opposingBrake > 0 ? 0 : throttle;
-            // Coast until landing. An explicit brake command still works in flight.
-            if (opposingBrake > 0 && GroundedWheels == 0) opposingBrake = 0;
+            float driveInput = brake || handbrake || coastInAir || opposingBrake > 0 ? 0 : throttle;
             if (driveInput != 0 && requestedDirection != 0) driveDirection = requestedDirection;
             UpdateAxleDrive(driveInput, torqueUnits);
             float shaftSpeed = 0;
