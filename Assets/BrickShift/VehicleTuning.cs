@@ -99,24 +99,31 @@ namespace BrickShift
             TrackSurface.Dirt => Dirt,
             TrackSurface.Sand => Sand,
             TrackSurface.Grass => Mathf.Lerp(Sand, Dirt, .65f) * .9f,
-            TrackSurface.Glass => Asphalt * SurfaceFriction(surface),
+            // Dry, smooth glass: rubber adhesion persists even without asphalt texture.
+            // Use smooth-plastic grip as a reference, not chassis-on-glass friction.
+            TrackSurface.Glass => Material == WheelMaterial.HardPlastic ? .22f :
+                Mathf.Lerp(Plastic, Asphalt, Tread == TreadKind.Slick ? .30f : .15f),
             TrackSurface.Plastic => Plastic,
             _ => Asphalt
         };
 
         internal float SlidingGripOn(TrackSurface surface)
         {
-            if (surface == TrackSurface.Plastic)
-                return Material == WheelMaterial.Rubber ? .82f : .76f;
-            if (surface == TrackSurface.Grass)
-                return SlidingGrip * .92f;
-            // Glass, dirt and slicks on sand use a smaller drop after the peak.
-            // Keep the profile's drop for patterned tread on sand.
-            bool reducedDrop = surface is TrackSurface.Glass or TrackSurface.Dirt ||
-                (surface == TrackSurface.Sand && Tread == TreadKind.Slick);
-            return Material == WheelMaterial.Rubber && reducedDrop ? (1 + SlidingGrip) * .5f : SlidingGrip;
+            // Fraction of the tread's peak-to-slide drop retained by this surface.
+            // A deformable bed continues to resist motion after rubber breaks away.
+            float drop = surface switch
+            {
+                TrackSurface.Glass => .55f,
+                TrackSurface.Plastic => .60f,
+                TrackSurface.Dirt => .45f,
+                TrackSurface.Grass => .70f,
+                TrackSurface.Sand => Tread == TreadKind.Slick ? .40f : .55f,
+                _ => 1
+            };
+            return 1 - (1 - SlidingGrip) * drop;
         }
 
+        // Fallback material for chassis and loose parts, not the tire friction law.
         internal static float SurfaceFriction(TrackSurface surface) => surface switch
         {
             TrackSurface.Dirt => .85f,
@@ -132,6 +139,7 @@ namespace BrickShift
             TrackSurface.Dirt => dirtRollingLoss,
             TrackSurface.Sand => sandRollingLoss,
             TrackSurface.Grass => Mathf.Lerp(dirtRollingLoss, sandRollingLoss, .45f),
+            TrackSurface.Glass => RollingLoss * .75f,
             TrackSurface.Plastic => RollingLoss * .8f,
             _ => RollingLoss
         };
@@ -169,7 +177,8 @@ namespace BrickShift
             };
             float complianceMm = tireComplianceMm + groundComplianceMm;
             LateralGrip = lateralGrip;
-            GroundDepth = groundComplianceMm * PartSpec.Millimeter;
+            GroundDepth = surface is TrackSurface.Dirt or TrackSurface.Grass or TrackSurface.Sand
+                ? groundComplianceMm * PartSpec.Millimeter : 0;
             shearDistance = complianceMm * PartSpec.Millimeter;
             initialGrip = 2.5f / (2.5f + complianceMm);
         }

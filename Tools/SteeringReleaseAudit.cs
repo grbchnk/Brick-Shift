@@ -36,8 +36,15 @@ try
             Run(road, paved ? 2.35f : 1.3f, steer, paved ? 2f : 1f);
         Run(road, 1.3f, .35f, 1f);
     }
-    foreach (var road in new[] {BrickShift.TrackSurface.Asphalt, BrickShift.TrackSurface.Grass,
-        BrickShift.TrackSurface.Dirt, BrickShift.TrackSurface.Sand})
+    // A low-speed start on loose ground can enter a different slip regime
+    // from a turn initiated after accelerating to cruising speed.
+    foreach (var road in new[] {BrickShift.TrackSurface.Dirt, BrickShift.TrackSurface.Glass})
+    {
+        Run(road, 0, 1, 2);
+        Run(road, 0, -1, 2);
+        Run(road, .65f, -1, 2);
+    }
+    foreach (BrickShift.TrackSurface road in System.Enum.GetValues(typeof(BrickShift.TrackSurface)))
         Run(road, 1.3f, 0, 0);
     Run(BrickShift.TrackSurface.Asphalt, 2.35f, 0, 0);
 
@@ -65,7 +72,12 @@ try
             for (int i = 0; i < 50; i++) Step(0, 0);
             for (int i = 0; i < 600 && Speed() < target; i++) Step(1, 0);
             float entry = Speed();
-            for (int i = 0; i < UnityEngine.Mathf.RoundToInt(hold / dt); i++) Step(1, steer);
+            float turnPeak = 0;
+            for (int i = 0; i < UnityEngine.Mathf.RoundToInt(hold / dt); i++)
+            {
+                Step(1, steer);
+                turnPeak = UnityEngine.Mathf.Max(turnPeak, UnityEngine.Mathf.Abs(body.angularVelocity.y));
+            }
             // Release one input at a time. Never reset wheel speeds or chassis velocity.
             bool coast = steer == 0;
             float seconds = 0, distance = 0, degrees = 0, tailSpin = 0, peakSpin = 0;
@@ -88,9 +100,9 @@ try
             // drivetrain coasted at ~0.009 g. This is a test only, never a gameplay clamp.
             float deceleration = coast ? (entry * entry - Speed() * Speed()) / (2 * UnityEngine.Mathf.Max(distance, .001f)) : 0;
             rows.Add(new { surface = road.ToString(), target, entry, steer, hold, seconds, distance,
-                degrees, peakSpin, residual, deceleration, finalSpeed = Speed(),
-                pass = vehicle.GroundedWheels > 0 && entry > .5f &&
-                    (coast ? Speed() <= .05f && deceleration > .015f * 9.81f : peakSpin > .5f && residual < .5f && Speed() > .5f) });
+                degrees, turnPeak, peakSpin, residual, deceleration, finalSpeed = Speed(),
+                pass = vehicle.GroundedWheels > 0 && (target == 0 || entry > .5f) &&
+                    (coast ? Speed() <= .05f && deceleration > .015f * 9.81f : turnPeak > .5f && residual < .5f && Speed() > .5f) });
 
             float Speed() => UnityEngine.Vector3.ProjectOnPlane(body.linearVelocity, UnityEngine.Vector3.up).magnitude / units;
             void Step(float gas, float turn)

@@ -421,6 +421,8 @@ namespace BrickShift
             {
                 TireTuning = TireProfile.ForCatalog(item.officialName ?? item.name, item.rubber,
                     Radius * 2 / Millimeter, TireWidth / Millimeter,
+                    // 50944c02 uses the same smooth 50951 tire as 93595-50951.
+                    item.id == "50944c02" ? TreadKind.Slick :
                     Enum.TryParse(item.tyreTread, out TreadKind tread) ? tread : null)
                     .Sized(Radius * 2 / Millimeter, TireWidth / Millimeter, 0, item.officialName);
                 MassCenter = Bounds.center;
