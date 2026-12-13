@@ -64,6 +64,8 @@ namespace BrickShift
             const float IconSize = 16;
             static readonly PartSpec[] axleParts = PartSpec.Catalog.Where(p => p.Shape == PartShape.Axle).ToArray();
             static readonly float maxMass = PartSpec.Catalog.Where(p => p.Shape is PartShape.Tire or PartShape.Axle).Max(p => p.Mass);
+            static readonly float maxGrip = PartSpec.Catalog.Max(p => Mathf.Max(
+                Mathf.Max(p.TireTuning.Asphalt, p.TireTuning.Plastic), Mathf.Max(p.TireTuning.Dirt, p.TireTuning.Sand)));
             static readonly float maxTorque = axleParts.Max(p => p.AxleTuning.Torque);
             static readonly float maxPower = axleParts.Max(p => p.AxleTuning.PeakPower);
             static readonly float maxBrake = axleParts.Max(p => p.AxleTuning.BrakeTorque);
@@ -79,7 +81,9 @@ namespace BrickShift
             readonly Text title, sizeText, idText, detailText, mass;
             readonly RectTransform massIcon;
             readonly bool compact;
-            readonly float barWidth;
+            const float BarStart = 130, BarGap = 4;
+            readonly float barWidth, columnWidth;
+            readonly RectTransform[] peakBars = new RectTransform[7];
             readonly Text[] peakColumn = new Text[7];
             readonly (RectTransform Root, Text Label, Text Value, RectTransform Fill)[] rows;
 
@@ -88,7 +92,6 @@ namespace BrickShift
             internal PartStats(WorkshopHud hud, RectTransform parent, bool compact = false)
             {
                 this.compact = compact;
-                barWidth = compact ? 68 : 94;
                 rows = new (RectTransform, Text, Text, RectTransform)[compact ? 11 : 12];
                 root = MakeRect(parent, "Part comparison", TopLeft, 0, 0, Width, Height);
                 title = hud.Label(root, "", TopLeft, 13, -8, 300, 23, 17, WorkshopPalette.Ink, TextAnchor.MiddleLeft, true);
@@ -109,22 +112,35 @@ namespace BrickShift
                 }
                 float inset = compact ? Padding : 13;
                 float rowWidth = (compact ? CompactWidth : Width) - 2 * inset;
+                barWidth = rowWidth - BarStart;
+                columnWidth = (barWidth - BarGap) / 2;
+
+                RectTransform Bar(RectTransform parent)
+                {
+                    var track = hud.Block(parent, "Scale", TopLeft, BarStart, -1, barWidth, 16,
+                        Color.Lerp(WorkshopPalette.Panel, WorkshopPalette.Line, .55f), square: true);
+                    track.SetAsFirstSibling();
+                    track.GetComponent<Image>().raycastTarget = false;
+                    var fill = hud.Block(track, "Value", TopLeft, 0, 0, barWidth, 16, StructureColor, square: true);
+                    fill.GetComponent<Image>().raycastTarget = false;
+                    return fill;
+                }
+
                 for (int i = 0; i < rows.Length; i++)
                 {
                     RectTransform row = MakeRect(root, "Specification", TopLeft, inset, -85 - i * 19, rowWidth, 18);
                     Text label = hud.Label(row, "", TopLeft, 0, 0, 128, 18, 13, WorkshopPalette.Ink, TextAnchor.MiddleLeft);
-                    Text value = hud.Label(row, "", TopLeft, rowWidth - 73, 0, 73, 18, 12, WorkshopPalette.Muted, TextAnchor.MiddleRight);
+                    Text value = hud.Label(row, "", TopLeft, BarStart, 0, barWidth, 18, 12, WorkshopPalette.Ink, TextAnchor.MiddleCenter);
                     value.resizeTextForBestFit = true;
                     value.resizeTextMinSize = 10;
                     value.resizeTextMaxSize = 12;
-                    RectTransform track = hud.Block(row, "Scale", TopLeft, 129, -5, barWidth, 8, WorkshopPalette.Line, square: true);
-                    track.GetComponent<Image>().raycastTarget = false;
-                    RectTransform fill = hud.Block(track, "Value", TopLeft, 0, 0, barWidth, 8, StructureColor, square: true);
-                    fill.GetComponent<Image>().raycastTarget = false;
+                    RectTransform fill = Bar(row);
                     if (i < peakColumn.Length)
                     {
-                        peakColumn[i] = hud.Label(row, "", TopLeft, rowWidth - 169, 0, 87, 18, 12,
-                            GripColor, TextAnchor.MiddleRight, i == 0);
+                        peakBars[i] = Bar(row);
+                        peakBars[i].parent.gameObject.SetActive(false);
+                        peakColumn[i] = hud.Label(row, "", TopLeft, BarStart, 0, columnWidth, 18, 12,
+                            WorkshopPalette.Ink, TextAnchor.MiddleCenter, i == 0);
                         peakColumn[i].gameObject.SetActive(false);
                     }
                     rows[i] = (row, label, value, fill);
@@ -235,14 +251,19 @@ namespace BrickShift
                 {
                     // Nominal profile, before global multipliers and contact history.
                     float peak = tire.Grip(surface);
-                    GripRow(row, label, $"{peak:0.00}", $"{peak * tire.SlidingGripOn(surface):0.00}");
+                    float sliding = peak * tire.SlidingGripOn(surface);
+                    GripRow(row, label, $"{peak:0.00}", $"{sliding:0.00}");
+                    DrawBar(peakBars[row], BarStart, columnWidth, peak / maxGrip, GripColor);
+                    DrawBar(rows[row].Fill, BarStart + columnWidth + BarGap, columnWidth, sliding / maxGrip, GripColor);
                 }
 
                 void GripRow(int index, string label, string peak, string sliding)
                 {
                     var row = rows[index];
                     row.Root.gameObject.SetActive(true);
-                    row.Fill.parent.gameObject.SetActive(false);
+                    if (index == 0) row.Fill.parent.gameObject.SetActive(false);
+                    row.Value.rectTransform.anchoredPosition = new Vector2(BarStart + columnWidth + BarGap, 0);
+                    row.Value.rectTransform.sizeDelta = new Vector2(columnWidth, 18);
                     row.Label.text = label;
                     peakColumn[index].gameObject.SetActive(true);
                     peakColumn[index].text = peak;
@@ -303,17 +324,31 @@ namespace BrickShift
                 _ => $"{value:0.##} {milli}"
             };
 
+            static void DrawBar(RectTransform fill, float x, float width, float fraction, Color color)
+            {
+                var track = (RectTransform)fill.parent;
+                track.gameObject.SetActive(true);
+                track.anchoredPosition = new Vector2(x, -1);
+                track.sizeDelta = new Vector2(width, 16);
+                fill.sizeDelta = new Vector2(width * Mathf.Clamp01(fraction), 16);
+                fill.GetComponent<Image>().color = Color.Lerp(WorkshopPalette.Panel, color, .42f);
+            }
+
             void Meter(int index, string label, float value, float maximum, string formatted, Color color)
             {
                 var row = rows[index];
                 if (compact && value <= 0) return;
                 row.Root.gameObject.SetActive(true);
-                row.Fill.parent.gameObject.SetActive(true);
-                if (index < peakColumn.Length) peakColumn[index].gameObject.SetActive(false);
+                if (index < peakColumn.Length)
+                {
+                    peakColumn[index].gameObject.SetActive(false);
+                    peakBars[index].parent.gameObject.SetActive(false);
+                }
                 row.Label.text = label;
+                row.Value.rectTransform.anchoredPosition = new Vector2(BarStart, 0);
+                row.Value.rectTransform.sizeDelta = new Vector2(barWidth, 18);
                 row.Value.text = formatted;
-                row.Fill.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, barWidth * Mathf.Clamp01(value / maximum));
-                row.Fill.GetComponent<Image>().color = color;
+                DrawBar(row.Fill, BarStart, barWidth, maximum > 0 ? value / maximum : 0, color);
             }
         }
     }
