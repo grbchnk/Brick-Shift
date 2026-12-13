@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 
 namespace BrickShift
 {
-    internal enum ToolIcon { Rotate, Copy, Move, Remove, Steering, Drive, Reverse, Undo, Redo, Flip, Folder, Mass, Check, Hide, Isolate, Layers }
+    internal enum ToolIcon { Rotate, Copy, Move, Remove, Steering, Drive, Reverse, Undo, Redo, Flip, Folder, Mass, Ruler, Check, Hide, Isolate, Layers }
 
     internal sealed class WorkshopHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
@@ -38,6 +38,15 @@ namespace BrickShift
                     break;
                 case ToolIcon.Check:
                     Path(pixels, new(.20f,.49f), new(.42f,.27f), new(.81f,.72f));
+                    break;
+                case ToolIcon.Ruler:
+                    Path(pixels, new(.08f,.29f), new(.08f,.71f), new(.92f,.71f),
+                        new(.92f,.29f), new(.08f,.29f));
+                    for (int tick = 1; tick <= 5; tick++)
+                    {
+                        float x = .08f + tick * .14f;
+                        Line(pixels, new(x,.71f), new(x, tick % 2 == 0 ? .48f : .57f));
+                    }
                     break;
                 case ToolIcon.Mass:
                     Arc(pixels, new(.50f, .73f), .13f, 0, 360);

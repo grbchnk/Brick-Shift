@@ -9,11 +9,92 @@ namespace BrickShift
         int worldHoverId;
         float worldHoverStarted;
 
-        static string PartDisplayName(PartSpec part) => part.AxleBaseKind.HasValue ? AxleProfile.ClassName(part.AxleTuning.Class) :
-            !string.IsNullOrWhiteSpace(part.Name) ? part.Name :
-            !string.IsNullOrWhiteSpace(part.OfficialName) ? part.OfficialName : "Деталь";
+        // Keep LDraw metadata intact. Only the workshop needs short Russian titles.
+        static string PartDisplayName(PartSpec part)
+        {
+            if (part.AxleBaseKind.HasValue) return AxleProfile.ClassName(part.AxleTuning.Class);
+            if (part.Category == PartCategory.Figures && part.Articulation != null)
+                return part.Articulation.seated ? "Сидящая фигурка" : "Стоящая фигурка";
+            string name = part.Name;
+            if (string.IsNullOrWhiteSpace(name)) return "Деталь";
+            if (part.Imported == null) return name;
+            if (part.LDrawId == "93595-50951") return "Гоночный слик";
+            if (part.LDrawId == "93595") return "Диск с восемью спицами";
+            if (name[0] >= 'А' && name[0] <= 'я' || name[0] == 'Ё')
+                return System.Text.RegularExpressions.Regex.Replace(name,
+                    @"\s+\d+(?:[.,]\d+)?(?:\s*[×xх]\s*\d+(?:[.,]\d+)?)+", "");
 
-        static string PartDisplaySize(PartSpec part) => part.Imported == null ? part.Format : $"{part.Format} мм";
+            bool Has(string word) => name.Contains(word, System.StringComparison.OrdinalIgnoreCase);
+            switch (part.Category)
+            {
+                case PartCategory.Wheels:
+                    if (part.TireTuning.Material == WheelMaterial.HardPlastic)
+                        return Has("Spokes") ? "Диск со спицами" : Has("Slot") ? "Диск с пазом" : "Колёсный диск";
+                    if (Has("Centre Band")) return "Шина с центральным ребром";
+                    if (Has("ZR")) return Has("20 Spokes") ? "Колесо на 20 спицах" :
+                        Has("Pegholes") ? "Колесо с отверстиями" : "Колесо на 10 спицах";
+                    if (Has("Wide")) return "Широкая шина";
+                    if (Has("Smooth")) return Has("Type 2") ? "Гладкая шина · II" : "Гладкая шина";
+                    if (Has("Offset")) return "Шина со смещённым протектором";
+                    return Has("Spokes") ? "Колесо со спицами" : "Дорожное колесо";
+                case PartCategory.WheelMounts:
+                    return Has("4 Wheel Pins") ? "Основание на 4 колеса" :
+                        Has("Curved") ? "Изогнутое шасси" : Has("Plate") ? "Пластина с осью" : "Кирпич с осью";
+                case PartCategory.Slopes:
+                    return SlopeTitle(name);
+                case PartCategory.Side:
+                    return Has("Hinges") ? "Уголок с петлями" : Has("Cutout") ? "Уголок с вырезом" :
+                        Has(" Up") ? "Обратный уголок" : Has("Rounded") ? "Скруглённый уголок" :
+                        Has("Stud Hole") ? "Уголок с отверстием" : Has("Front Studs") ? "Уголок с шипами" : "Уголок";
+                case PartCategory.Arches:
+                    return Has("Half Arch") ? "Полуарка" : Has("Inverted") ? "Обратная арка" :
+                        Has("Pointed") ? "Стрельчатая арка" : Has("Ornamented") ? "Фигурная арка" :
+                        Has("Raised") ? "Приподнятая арка" : Has("Grooves") ? "Арка с пазами" : "Арка";
+                case PartCategory.Windows:
+                    return Has("Windscreen") ? "Рама лобового стекла" : Has("Shutter") ? "Окно со ставнями" :
+                        Has("Lattice") ? "Оконная решётка" : Has("Bay") ? "Эркерное окно" :
+                        Has("Round") ? "Округлое окно" : Has("Roof") ? "Мансардное окно" :
+                        Has("Frame") ? "Оконная рама" : Has("Slop") ? "Наклонное окно" :
+                        Has("Curved") ? "Арочное окно" : Has("Panorama") ? "Панорамное окно" : "Окно";
+                case PartCategory.Glazing:
+                    return Has("Glass for Window") ? "Оконное стекло" : Has("Helicopter") ? "Стекло вертолёта" :
+                        Has("Hinge") ? "Стекло на петле" : Has("Canopy") ? "Фонарь кабины" :
+                        Has("Curved") ? "Изогнутое стекло" : Has("Inverted") ? "Обратное стекло" : "Лобовое стекло";
+                case PartCategory.Doors:
+                    return Has("Frame") ? "Дверная рама" : Has("Left") ? "Левая дверь" :
+                        Has("Right") ? "Правая дверь" : Has("Barred") ? "Решётчатая дверь" :
+                        Has("Glass") || Has("Panes") ? "Дверь со стеклом" :
+                        Has("Curved") || Has("Circle") ? "Арочная дверь" : "Дверь";
+                case PartCategory.Fenders:
+                    return Has("Headlights") ? "Крыло с фарами" : Has("Arch") ? "Крыло с аркой" :
+                        Has("Curved") || Has("Rounded") ? "Скруглённое крыло" :
+                        Has("without Studs") ? "Гладкое крыло" : "Крыло";
+                case PartCategory.Plates: return "Пластина";
+                case PartCategory.Tiles: return "Плитка";
+                case PartCategory.Bricks: return "Кирпич";
+                default: return "Деталь";
+            }
+        }
+
+        static string SlopeTitle(string name)
+        {
+            bool inverted = name.Contains("Inverted");
+            string shape = name.Contains("Curved") ? inverted ? "Обратный изгиб" : "Закруглённый скос" :
+                name.Contains("Concave") ? "Вогнутый скос" : name.Contains("Convex") ? "Выпуклый скос" :
+                inverted ? "Обратный скос" : name.Contains("Double") ? "Двойной скос" :
+                name.Contains("Corner") ? "Угловой скос" : name.Contains("Grille") ? "Скос с решёткой" : "Скос";
+            var angle = System.Text.RegularExpressions.Regex.Match(name, @"^Slope (?:Brick|Plate) (\d{2}(?:/\d{2})?) (?!x )");
+            return angle.Success ? $"{shape} {angle.Groups[1].Value}°" : shape;
+        }
+
+        static string PartDisplaySize(PartSpec part)
+        {
+            // Assembly envelope in the part's local axes, excluding stud protrusions.
+            Vector3 mm = part.Bounds.size / PartSpec.Millimeter;
+            return part.Shape == PartShape.Tire
+                ? $"Ø{mm.y:0.#} × {mm.x:0.#} мм"
+                : $"{mm.x:0.#} × {mm.z:0.#} × {mm.y:0.#} мм";
+        }
 
         static string PartDisplayId(PartSpec part, PartKind kind) =>
             $"ID {part.LDrawId ?? (part.AxleBaseKind ?? kind).ToString()}";
@@ -36,7 +117,7 @@ namespace BrickShift
             if (!tooltip.gameObject.activeSelf)
             {
                 var axle = part.IsWheel ? game.Assembly.AxleFor(part.Id) : null;
-                hoverSpecs.Show(part.Kind, axle?.Spec.Name ?? "");
+                hoverSpecs.Show(part.Kind, axle == null ? "" : PartDisplayName(axle.Spec));
                 tooltipText.gameObject.SetActive(false);
             }
             PositionTooltip(point, hoverSpecs.Size.x, hoverSpecs.Size.y);
@@ -79,7 +160,7 @@ namespace BrickShift
             static readonly Color StructureColor = new(.24f, .40f, .57f);
             readonly RectTransform root;
             readonly Text title, sizeText, idText, detailText, mass;
-            readonly RectTransform massIcon;
+            readonly RectTransform massIcon, sizeIcon;
             readonly bool compact;
             const float BarStart = 130, BarGap = 4;
             readonly float barWidth, columnWidth;
@@ -95,7 +176,12 @@ namespace BrickShift
                 rows = new (RectTransform, Text, Text, RectTransform)[compact ? 11 : 12];
                 root = MakeRect(parent, "Part comparison", TopLeft, 0, 0, Width, Height);
                 title = hud.Label(root, "", TopLeft, 13, -8, 300, 23, 17, WorkshopPalette.Ink, TextAnchor.MiddleLeft, true);
-                sizeText = hud.Label(root, "", TopLeft, 13, -31, 300, 17, 13, WorkshopPalette.Muted, TextAnchor.MiddleLeft);
+                sizeIcon = MakeRect(root, "Dimensions", TopLeft, 13, -31, IconSize, IconSize);
+                var ruler = sizeIcon.gameObject.AddComponent<WorkshopToolIcon>();
+                ruler.SetShape(ToolIcon.Ruler);
+                ruler.color = StructureColor;
+                ruler.raycastTarget = false;
+                sizeText = hud.Label(root, "", TopLeft, 33, -31, 280, 17, 13, WorkshopPalette.Ink, TextAnchor.MiddleLeft);
                 idText = hud.Label(root, "", TopLeft, 13, -48, 300, 17, 13, WorkshopPalette.Muted, TextAnchor.MiddleLeft);
                 detailText = hud.Label(root, "", TopLeft, 13, -65, 300, 17, 13, WorkshopPalette.Muted, TextAnchor.MiddleLeft);
                 idText.resizeTextForBestFit = true;
@@ -165,19 +251,10 @@ namespace BrickShift
                     part.Shape != PartShape.Tire || tire.Material == WheelMaterial.HardPlastic ? "" :
                     $"{tire.Casing} резина · оценка при 1×";
                 SimulationScale scale = new(GamePreferences.Current.ModelSize);
-                string size = scale.Size > 1 && part.Shape == PartShape.Tire
-                    ? $"Ø{part.Radius * 2 / scale.WorldUnitsPerMeter:0.##} × {part.TireWidth / scale.WorldUnitsPerMeter:0.##} м"
-                    : PartDisplaySize(part);
-                sizeText.text = $"Размер {size}";
+                sizeText.text = PartDisplaySize(part);
                 idText.text = PartDisplayId(part, kind);
                 detailText.text = type;
                 if (!compact && detail.Length > 0) idText.text += " · " + detail;
-                if (compact)
-                {
-                    Vector3 sizeMm = part.Bounds.size / PartSpec.Millimeter;
-                    string dimensions = $"Ш × Г × В   {sizeMm.x:0.#} × {sizeMm.z:0.#} × {sizeMm.y:0.#} мм";
-                    detailText.text = type.Length == 0 ? dimensions : type + "\n" + dimensions;
-                }
                 for (int i = 0; i < rows.Length; i++)
                     rows[i].Root.gameObject.SetActive(false);
                 int next = 0;
@@ -232,7 +309,8 @@ namespace BrickShift
                 {
                     float extra = Mathf.Max(0, Mathf.Ceil(title.preferredHeight) - 23);
                     title.rectTransform.sizeDelta = new Vector2(300, 23 + extra);
-                    sizeText.rectTransform.anchoredPosition = new Vector2(13, -31 - extra);
+                    sizeIcon.anchoredPosition = new Vector2(13, -31 - extra);
+                    sizeText.rectTransform.anchoredPosition = new Vector2(33, -31 - extra);
                     idText.rectTransform.anchoredPosition = new Vector2(13, -48 - extra);
                     detailText.rectTransform.anchoredPosition = new Vector2(13, -65 - extra);
                     float rowsTop = (type.Length == 0 ? 68 : 85) + extra;
@@ -278,7 +356,7 @@ namespace BrickShift
                 const float iconAndGap = IconSize + 4;
                 const float groupGap = 12;
                 float sizeWidth = Mathf.Ceil(sizeText.preferredWidth) + 2;
-                float contentWidth = Mathf.Max(title.preferredWidth + 2, sizeWidth + groupGap + iconAndGap + massWidth,
+                float contentWidth = Mathf.Max(title.preferredWidth + 2, sizeWidth + groupGap + 2 * iconAndGap + massWidth,
                     idText.preferredWidth + 2, detailText.preferredWidth + 2);
                 bool hasMeters = rows.Any(row => row.Root.gameObject.activeSelf);
                 float width = hasMeters ? CompactWidth : Mathf.Clamp(contentWidth + 2 * Padding, 126, CompactWidth);
@@ -294,7 +372,8 @@ namespace BrickShift
                 mass.rectTransform.sizeDelta = new Vector2(massWidth, 18);
                 mass.rectTransform.anchoredPosition = new Vector2(massX, y);
                 massIcon.anchoredPosition = new Vector2(massX - iconAndGap, y - 1);
-                PlaceLine(sizeText, contentWidth - iconAndGap - groupGap - massWidth);
+                sizeIcon.anchoredPosition = new Vector2(Padding, y - 1);
+                PlaceLine(sizeText, contentWidth - 2 * iconAndGap - groupGap - massWidth, iconAndGap);
                 PlaceLine(idText, contentWidth);
                 if (detailText.text.Length > 0) PlaceLine(detailText, contentWidth);
 
@@ -307,12 +386,12 @@ namespace BrickShift
                 }
                 root.sizeDelta = new Vector2(width, -y + 8);
 
-                void PlaceLine(Text line, float lineWidth)
+                void PlaceLine(Text line, float lineWidth, float indent = 0)
                 {
                     line.rectTransform.sizeDelta = new Vector2(lineWidth, 18);
                     float height = Mathf.Max(18, Mathf.Ceil(line.preferredHeight));
                     line.rectTransform.sizeDelta = new Vector2(lineWidth, height);
-                    line.rectTransform.anchoredPosition = new Vector2(Padding, y);
+                    line.rectTransform.anchoredPosition = new Vector2(Padding + indent, y);
                     y -= height;
                 }
             }

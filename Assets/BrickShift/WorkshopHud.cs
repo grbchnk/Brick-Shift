@@ -372,9 +372,8 @@ namespace BrickShift
                     Block((RectTransform)card.transform, "Wheel group", TopLeft, 7, -13, 4, 57, groupColor)
                         .GetComponent<Image>().raycastTarget = false;
                 }
-                CardLine(PartDisplayName(part), -71, 20, 13, WorkshopPalette.Ink, bold: true);
-                CardLine(PartDisplaySize(part), -91, 15, 11, WorkshopPalette.Muted);
-                CardLine(PartDisplayId(part, kind), -106, 15, 11, WorkshopPalette.Muted);
+                CardLine(PartDisplayName(part), -69, 32, 13, WorkshopPalette.Ink, bold: true);
+                CardLine(PartDisplaySize(part), -101, 18, 12, WorkshopPalette.Muted);
                 BindPartHover(card.gameObject, kind);
                 cards.Add(kind, card);
                 index++;
@@ -472,7 +471,7 @@ namespace BrickShift
                 WheelRole role = wheel ? game.Assembly.ResolveWheelRole(game.Selected) : WheelRole.Free;
                 string steeringStatus = (role & WheelRole.Steering) == 0 ? "" :
                     (role & WheelRole.InvertedSteering) != 0 ? " · обратный руль" : " · рулевое";
-                string detail = linkedAxle == null ? "" : linkedAxle.Spec.Name + steeringStatus;
+                string detail = linkedAxle == null ? "" : PartDisplayName(linkedAxle.Spec) + steeringStatus;
                 selectedSpecs.Show(game.Selected.Kind, detail);
             }
             measurement.gameObject.SetActive(run && !strength);
